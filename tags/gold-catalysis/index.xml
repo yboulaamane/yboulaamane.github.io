@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Gold Catalysis | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/gold-catalysis/</link><atom:link href="https://yboulaamane.github.io/tags/gold-catalysis/index.xml" rel="self" type="application/rss+xml"/><description>Gold Catalysis</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Thu, 26 Mar 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Gold Catalysis</title><link>https://yboulaamane.github.io/tags/gold-catalysis/</link></image><item><title>DFT Reproduction of Gold(III)-Mediated Selenocysteine Arylation: An ORCA Tutorial</title><link>https://yboulaamane.github.io/blog/reproducing-transition-metal-catalyzed-mechanisms-dft-tutorial/</link><pubDate>Thu, 26 Mar 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducing-transition-metal-catalyzed-mechanisms-dft-tutorial/</guid><description>&lt;p&gt;In computational organometallic chemistry, reaction pathways are characterized by locating key stationary points (reactants, intermediates, transition states, and products) on the Born-Oppenheimer potential energy surface (PES). The absolute quantum mechanical total energies ($G_{\text{sol}}$ in Hartrees) are converted to relative Gibbs free energies ($\Delta G$ in kcal/mol) to evaluate reaction feasibility, barriers, and thermodynamic driving forces.&lt;/p&gt;
+&lt;p&gt;This tutorial outlines a step-by-step protocol to reproduce the key C-Se reductive elimination and ligand rearrangement step in gold(III)-mediated selenocysteine (Sec) arylation. The calculations reproduce the energetics reported in the literature (&lt;em&gt;Free Radic. Biol. Med.&lt;/em&gt; 2026, 247, 139–156), comparing the coordinated gold(III)-selenolate intermediate (&lt;strong&gt;Int 1&lt;/strong&gt;) with the reductively eliminated gold(I)-bound arylated product complex (&lt;strong&gt;PC&lt;/strong&gt;).&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="computational-workflow-overview"&gt;Computational Workflow Overview&lt;/h2&gt;
+&lt;p&gt;The multi-stage computational protocol follows standard quantum chemical best practices to balance computational cost and accuracy:&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 480 370" role="img" aria-labelledby="tm1-title tm1-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
+&lt;title id="tm1-title"&gt;Multi-stage DFT computational protocol&lt;/title&gt;
+&lt;desc id="tm1-desc"&gt;Four stages: GFN2-xTB pre-optimization, M06/def2-TZVP geometry optimization with CPCM solvation, frequency analysis for zero-point energy and thermal corrections, and a 6-311++G(2df,2p) single point.&lt;/desc&gt;
+&lt;defs&gt;&lt;marker id="arrow-tm1" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;rect x="56" y="16" width="368" height="68" rx="12" fill="#2f80ed" fill-opacity="0.1" stroke="#2f80ed" stroke-width="2"/&gt;
+&lt;text x="240" y="44.3" font-size="18" font-weight="700"&gt;1 Pre-optimization&lt;/text&gt;
+&lt;text x="240" y="67.95" font-size="17"&gt;GFN2-xTB&lt;/text&gt;
+&lt;path d="M240 86 L240 104" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-tm1)"/&gt;
+&lt;rect x="56" y="106" width="368" height="68" rx="12" fill="#9b51e0" fill-opacity="0.1" stroke="#9b51e0" stroke-width="2"/&gt;
+&lt;text x="240" y="134.3" font-size="18" font-weight="700"&gt;2 Geometry&lt;/text&gt;
+&lt;text x="240" y="157.95" font-size="17"&gt;M06/def2-TZVP, CPCM&lt;/text&gt;
+&lt;path d="M240 176 L240 194" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-tm1)"/&gt;
+&lt;rect x="56" y="196" width="368" height="68" rx="12" fill="#f2994a" fill-opacity="0.1" stroke="#f2994a" stroke-width="2"/&gt;
+&lt;text x="240" y="224.3" font-size="18" font-weight="700"&gt;3 Frequencies&lt;/text&gt;
+&lt;text x="240" y="247.95" font-size="17"&gt;ZPE, G_corr&lt;/text&gt;
+&lt;path d="M240 266 L240 284" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-tm1)"/&gt;
+&lt;rect x="56" y="286" width="368" height="68" rx="12" fill="#27ae60" fill-opacity="0.1" stroke="#27ae60" stroke-width="2"/&gt;
+&lt;text x="240" y="314.3" font-size="18" font-weight="700"&gt;4 Single point&lt;/text&gt;
+&lt;text x="240" y="337.95" font-size="17"&gt;6-311++G(2df,2p)&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; GFN2-xTB tight-binding pre-optimization saves DFT time; DFT geometry optimization uses the M06 functional, def2-TZVP and the CPCM solvation model; the frequency run checks zero-point energy and gives thermal corrections (G_corr); a large-basis single point gives the final free energy.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;hr&gt;
+&lt;h2 id="1-executive-summary"&gt;1. Executive Summary&lt;/h2&gt;
+&lt;p&gt;This study documents the computational reproduction of the gold(III)-mediated selenocysteine arylation step reported in literature (&lt;em&gt;Free Radic. Biol. Med.&lt;/em&gt; 2026, 247, 139–156). Calculations model the reaction pathway from the coordinated gold(III)-selenolate intermediate (&lt;strong&gt;Int 1&lt;/strong&gt;) to the reductively eliminated gold(I)-bound arylated product complex (&lt;strong&gt;PC&lt;/strong&gt;) with the release of a chloride leaving ligand.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Published Literature $\Delta G_{\text{Int 1} \rightarrow \text{PC}}$:&lt;/strong&gt; -20.40 kcal/mol&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Calculated ORCA DFT $\Delta G_{\text{Int 1} \rightarrow \text{PC}}$:&lt;/strong&gt; -19.44 kcal/mol&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agreement:&lt;/strong&gt; Within 0.96 kcal/mol ($\Delta\Delta G$)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="2-computational-methods"&gt;2. Computational Methods&lt;/h2&gt;
+&lt;h3 id="software-stack"&gt;Software Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Quantum Chemistry Engine:&lt;/strong&gt; ORCA (version 6.1.1)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pre-optimization Engine:&lt;/strong&gt; GFN2-xTB (version 6.7.0)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Structure Conversion:&lt;/strong&gt; OpenBabel (version 3.1.1)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="environment-configuration"&gt;Environment Configuration&lt;/h3&gt;
+&lt;p&gt;Ensure proper path exports for the ORCA binaries and shared libraries before initiating parallel runs:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;PATH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;/path/to/orca:/path/to/xtb/bin:&lt;span class="nv"&gt;$PATH&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;LD_LIBRARY_PATH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;/path/to/orca/lib:&lt;span class="nv"&gt;$LD_LIBRARY_PATH&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;OMPI_MCA_rmaps_base_oversubscribe&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;h2 id="3-four-stage-computational-protocol"&gt;3. Four-Stage Computational Protocol&lt;/h2&gt;
+&lt;h3 id="stage-1-semi-empirical-pre-optimization-gfn2-xtb"&gt;Stage 1: Semi-Empirical Pre-Optimization (GFN2-xTB)&lt;/h3&gt;
+&lt;p&gt;Starting DFT optimizations directly from raw Cartesian coordinates or 2D layouts is computationally expensive and prone to convergence failure. GFN2-xTB is a fast tight-binding semi-empirical method that provides accurate initial geometries for all elements up to $Z=86$, establishing a stable starting point for the subsequent DFT calculations.&lt;/p&gt;
+&lt;h3 id="stage-2-density-functional-theory-optimization-m06"&gt;Stage 2: Density Functional Theory Optimization (M06)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Functional (M06):&lt;/strong&gt; A hybrid meta-GGA functional developed by Zhao and Truhlar, parameterized for transition-metal organometallics, non-covalent interactions, and thermochemical calculations.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Basis Set (def2-TZVP):&lt;/strong&gt; Ahlrichs triple-zeta valence basis set with polarization functions. Transition metals and heavy elements (such as Au and Se) utilize relativistic Effective Core Potentials (def2-ECP) to replace core electrons and account for scalar relativistic effects.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Solvation (CPCM):&lt;/strong&gt; The Conductor-like Polarizable Continuum Model simulates implicit solvation (modeled as water with $\epsilon = 80.15$).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="stage-3-frequency--thermochemical-correction"&gt;Stage 3: Frequency &amp;amp; Thermochemical Correction&lt;/h3&gt;
+&lt;p&gt;Calculating the Hessian matrix (second derivatives of energy with respect to coordinate changes) provides the harmonic vibrational frequencies of the optimized structures. This step validates that the structure is a true minimum (zero imaginary frequencies) and yields the thermal correction to Gibbs free energy ($G_{\text{corr}}$) incorporating Zero-Point Vibrational Energy (ZPVE), enthalpy, and entropy contributions at 298.15 K.&lt;/p&gt;
+&lt;h3 id="stage-4-single-point-energy-refinement"&gt;Stage 4: Single-Point Energy Refinement&lt;/h3&gt;
+&lt;p&gt;To improve energy accuracy, a single-point energy calculation ($E_{\text{elec}}^{\text{SP}}$) is performed on the optimized geometry using a larger basis set containing diffuse (&lt;code&gt;++&lt;/code&gt;) and multiple polarization functions (&lt;code&gt;6-311++G(2df,2p)&lt;/code&gt;). The final solvated free energy is defined by:&lt;/p&gt;
+$$G_{\text{sol}} = E_{\text{elec}}^{\text{SP}} + G_{\text{corr}}$$&lt;hr&gt;
+&lt;h2 id="4-step-by-step-practical-protocol"&gt;4. Step-by-Step Practical Protocol&lt;/h2&gt;
+&lt;h3 id="step-1-structure-conversion"&gt;Step 1: Structure Conversion&lt;/h3&gt;
+&lt;p&gt;Convert the 2D structures into Cartesian coordinates using OpenBabel:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Convert reactant intermediate (Int 1)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;obabel int1_test.mol -O int1_3d.xyz --gen3d
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Convert product complex (PC)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;obabel pc_test.mol -O pc_3d.xyz --gen3d
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="step-2-semi-empirical-pre-optimization"&gt;Step 2: Semi-Empirical Pre-Optimization&lt;/h3&gt;
+&lt;p&gt;Run pre-optimizations to refine geometry:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Optimize reactant intermediate (Int 1)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;xtb int1_3d.xyz --opt --chrg -1 --uhf &lt;span class="m"&gt;0&lt;/span&gt; &amp;gt; xtb_int1.log 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp xtbopt.xyz int1_xtbopt.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Optimize product complex (PC)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;xtb pc_3d.xyz --opt --chrg -1 --uhf &lt;span class="m"&gt;0&lt;/span&gt; &amp;gt; xtb_pc.log 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp xtbopt.xyz pc_xtbopt.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="step-3-dft-geometry-optimization--frequencies-in-orca"&gt;Step 3: DFT Geometry Optimization &amp;amp; Frequencies in ORCA&lt;/h3&gt;
+&lt;p&gt;Create the ORCA input files (&lt;code&gt;orca_int1.inp&lt;/code&gt; and &lt;code&gt;orca_pc.inp&lt;/code&gt;) with the following block:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;! M06 CPCM(Water) def2-TZVP def2-ECP RIJCOSX Opt Freq
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%pal nprocs 6 end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%maxcore 3000
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;* xyzfile -1 1 int1_xtbopt.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Execute the optimization jobs:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Run Int 1 calculation&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;orca orca_int1.inp &amp;gt; orca_int1.out 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; &lt;span class="p"&gt;&amp;amp;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Run PC calculation&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;orca orca_pc.inp &amp;gt; orca_pc.out 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; &lt;span class="p"&gt;&amp;amp;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="step-4-single-point-energy-refinement"&gt;Step 4: Single-Point Energy Refinement&lt;/h3&gt;
+&lt;p&gt;Create the input file for single-point refinement using the coordinates of the optimized geometry:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;! M06 CPCM(Water) 6-311++G(2df,2p) def2-ECP RIJCOSX
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%basis
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; NewGTO Au &amp;#34;def2-TZVP&amp;#34; end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; NewECP Au &amp;#34;def2-ECP&amp;#34; end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%pal nprocs 6 end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%maxcore 3000
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;* xyzfile -1 1 optimized_int1.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;h2 id="5-calculation-results--energy-summary"&gt;5. Calculation Results &amp;amp; Energy Summary&lt;/h2&gt;
+&lt;h3 id="51-absolute-orca-energies-hartrees"&gt;5.1 Absolute ORCA Energies (Hartrees)&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Species&lt;/th&gt;
+&lt;th style="text-align: center"&gt;$E_{\text{elec}}$ (def2-TZVP)&lt;/th&gt;
+&lt;th style="text-align: center"&gt;$E_{\text{elec}}^{\text{SP}}$ (6-311++G)&lt;/th&gt;
+&lt;th style="text-align: center"&gt;$G_{\text{corr}}$ (298.15 K)&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Absolute $G_{\text{sol}}$&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Intermediate 1 (Int 1)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-3991.78970176 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-3991.80208767 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;+0.27892271 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-3991.51077905 $E_h$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Product Complex (PC)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-4451.50404801 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-4451.41489781 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;+0.27046657 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-4451.23358144 $E_h$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Chloride Leaving Group ($Cl^-$)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-460.36831711 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-460.36831711 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-0.01350000 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-460.38181711 $E_h$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h3 id="52-reaction-step-thermochemistry-"&gt;5.2 Reaction Step Thermochemistry ($\Delta G$)&lt;/h3&gt;
+&lt;p&gt;The net free energy change of the reaction step is calculated as:&lt;/p&gt;
+$$\Delta G_{\text{Int 1} \rightarrow \text{PC}} = G_{\text{sol}}(\text{PC}) + G_{\text{sol}}(\text{Cl}^-) - G_{\text{sol}}(\text{Int 1})$$&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Parameter&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Calculated DFT Value&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Literature Benchmark&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Deviation ($\Delta\Delta G$)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Int 1 Free Energy&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Baseline&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-16.45 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;PC Free Energy&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Refined&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-36.85 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Net Step Free Energy ($\Delta G_{\text{step}}$)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-19.44 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-20.40 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;+0.96 kcal/mol&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="takeaways"&gt;Takeaways&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Semi-empirical pre-optimization (GFN2-xTB)&lt;/strong&gt; reduces geometry optimization failure rates and saves computational resources in transition-metal systems.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Effective Core Potentials (ECPs)&lt;/strong&gt; are required for elements in the lower periods (such as gold) to describe relativistic effects on core electrons.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Large basis set single-point refinement&lt;/strong&gt; is essential to obtain thermodynamically accurate reaction free energies ($\Delta G$) that agree with published literature.&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

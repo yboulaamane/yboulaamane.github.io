@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Bioisosteres | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/bioisosteres/</link><atom:link href="https://yboulaamane.github.io/tags/bioisosteres/index.xml" rel="self" type="application/rss+xml"/><description>Bioisosteres</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Thu, 10 Sep 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Bioisosteres</title><link>https://yboulaamane.github.io/tags/bioisosteres/</link></image><item><title>Bioisosteric Replacement: Change the Liability, Keep the Interaction</title><link>https://yboulaamane.github.io/blog/bioisosteric-replacement/</link><pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bioisosteric-replacement/</guid><description>&lt;p&gt;A lead rarely needs a new scaffold because one property is poor. Sometimes the useful experiment is smaller: change one interaction, one vector, or one metabolic liability, and keep what makes the series work. That is the framing I want for a bioisosteric replacement. The substituent properties, matched pairs, and SwissBioisostere queries behind that search are in the
+. This note is the make-list that comes after the search.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 480 292" role="img" aria-labelledby="bio-scale-title bio-scale-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
+&lt;title id="bio-scale-title"&gt;Three sizes of replacement&lt;/title&gt;
+&lt;desc id="bio-scale-desc"&gt;Three stacked boxes. An R-group change tests one vector. A linker change tests geometry. A scaffold hop changes more than one thing.&lt;/desc&gt;
+&lt;defs&gt;&lt;marker id="arrow-bio-scale" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;rect x="16" y="16" width="448" height="68" rx="12" fill="#2f80ed" fill-opacity="0.1" stroke="#2f80ed" stroke-width="2"/&gt;
+&lt;text x="240" y="44.3" font-size="18" font-weight="700"&gt;R-group&lt;/text&gt;
+&lt;text x="240" y="67.95" font-size="17"&gt;one vector&lt;/text&gt;
+&lt;path d="M240 86 L240 110" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-bio-scale)"/&gt;
+&lt;rect x="16" y="112" width="448" height="68" rx="12" fill="#f2994a" fill-opacity="0.1" stroke="#f2994a" stroke-width="2"/&gt;
+&lt;text x="240" y="140.3" font-size="18" font-weight="700"&gt;Linker&lt;/text&gt;
+&lt;text x="240" y="163.95" font-size="17"&gt;the geometry&lt;/text&gt;
+&lt;path d="M240 182 L240 206" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-bio-scale)"/&gt;
+&lt;rect x="16" y="208" width="448" height="68" rx="12" fill="#9b51e0" fill-opacity="0.1" stroke="#9b51e0" stroke-width="2"/&gt;
+&lt;text x="240" y="236.3" font-size="18" font-weight="700"&gt;Scaffold hop&lt;/text&gt;
+&lt;text x="240" y="259.95" font-size="17"&gt;more than one change&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Start at the top when the local interaction is the question. A scaffold hop is reasonable when the core itself is the limit, and it is harder to interpret because more than one thing moved.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="say-what-has-to-stay-the-same"&gt;Say what has to stay the same&lt;/h2&gt;
+&lt;p&gt;Before searching, name the feature the replacement has to preserve. A donor pointed at one residue, a linker length, a hydrophobic contact, and a set of substituent vectors are different constraints. Then name the liability. &amp;ldquo;Improve the molecule&amp;rdquo; does not rank a list.&lt;/p&gt;
+&lt;p&gt;Similarity here is more than a fingerprint score. Compare shape, size, polarity, the donor and acceptor pattern, and the electronic effect. For a linker or a ring, check where the attachment points point. Two groups can look alike alone and still aim the rest of the molecule somewhere else.&lt;/p&gt;
+&lt;h2 id="separate-a-proposal-from-evidence"&gt;Separate a proposal from evidence&lt;/h2&gt;
+&lt;p&gt;A fragment-neighbor search proposes ideas. A matched molecular pair says whether a related swap has moved a property in the series where it was measured. Those are different kinds of support.
+is one way to organize those pairs across a large table [1].&lt;/p&gt;
+&lt;p&gt;I would keep a few candidates that preserve the feature, can actually be made, and change the liability in different ways. Keep one conservative analogue as the control. If several changes land in the same compound, the assay cannot say which change did the work. A replacement that is common in other pockets is still not guaranteed in this one.&lt;/p&gt;
+&lt;h2 id="use-the-smallest-change-that-answers-the-question"&gt;Use the smallest change that answers the question&lt;/h2&gt;
+&lt;p&gt;Use an R-group change when the local interaction is the question. Use a linker change when the geometry or the conformational preference is the question. Use a scaffold hop when the core itself limits the series. Figure 1 is that order.&lt;/p&gt;
+&lt;p&gt;The table I want has four columns: the replacement, what it preserves, what it tests, and why it is worth making. A hundred nearest fragments is a search result. The table is the experiment.&lt;/p&gt;
+&lt;h2 id="references"&gt;References&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Dalke, A.; Hert, J.; Kramer, C. mmpdb: An Open-Source Matched Molecular Pair Platform for Large Multiproperty Data Sets. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; 2018, 58, 902–910.
+&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>Bioisosteric Replacement In Silico: From Classical Rules to Data-Driven Suggestions</title><link>https://yboulaamane.github.io/blog/bioisosteric-replacement-in-silico/</link><pubDate>Wed, 07 Jan 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bioisosteric-replacement-in-silico/</guid><description>&lt;p&gt;A lead compound rarely fails everywhere at once. More often it is potent and selective enough, and one part of the molecule causes one problem: fast clearance, poor solubility, low permeability, an off-target liability, or a metabolic soft spot. Bioisosteric replacement is the attempt to change that part, and only that part, while keeping the interactions that made the compound active.&lt;/p&gt;
+&lt;p&gt;The idea is old. What has changed is how candidate replacements are found. Instead of relying only on a medicinal chemist&amp;rsquo;s memory of which groups &amp;ldquo;behave alike&amp;rdquo;, we can now describe fragments numerically, mine large compound collections for the swaps chemists actually made, and look at what those swaps did to measured properties.&lt;/p&gt;
+&lt;h2 id="classical-and-non-classical-bioisosteres"&gt;Classical and non-classical bioisosteres&lt;/h2&gt;
+&lt;p&gt;The classical view groups atoms and groups by valence and size: monovalent replacements such as F for H, or Cl for CH₃; divalent swaps such as -O- for -S- or -CH₂-; ring equivalents such as benzene and thiophene [1].&lt;/p&gt;
+&lt;p&gt;Non-classical bioisosteres do not share the same number of atoms or a simple structural relationship, but reproduce the physicochemical role of the original group. The textbook examples are carboxylic acid surrogates such as tetrazoles and acyl sulfonamides, amide replacements, and heterocycles used in place of esters or amides [1, 2]. Meanwell&amp;rsquo;s review is a good catalogue of these tactics and, importantly, of the context-dependent outcomes they produced in real programmes [2].&lt;/p&gt;
+&lt;p&gt;That context dependence is the central lesson. A replacement is not bioisosteric in general; it is bioisosteric for a particular target, binding mode and property problem. A tetrazole can keep the ionic interaction of a carboxylic acid and still change permeability, pKa and distribution in ways that matter more than potency.&lt;/p&gt;
+&lt;h2 id="describing-fragments-by-their-properties"&gt;Describing fragments by their properties&lt;/h2&gt;
+&lt;p&gt;One data-driven approach, developed by Ertl, starts from the substituents that actually appear in large collections of organic and drug-like molecules [3]. Each substituent is described by a small set of calculated properties that capture what a medicinal chemist cares about: size and shape, hydrogen-bond donor and acceptor character, polarity, and electronic effects similar in spirit to Hammett constants.&lt;/p&gt;
+&lt;p&gt;Once substituents live in that property space, bioisostere candidates are simply near neighbours of the group you want to replace. Two practical advantages follow:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The suggestions are explainable.&lt;/strong&gt; You can say why a group was proposed (similar volume, similar acceptor pattern, comparable electron-withdrawing effect), which is more useful in a design meeting than a fingerprint similarity score.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The suggestions are realistic.&lt;/strong&gt; Because the substituents were mined from real compounds, they tend to be groups that chemists know how to make and are willing to put in a molecule.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The same logic extends beyond terminal substituents to linkers and ring systems, which is where it meets scaffold hopping.&lt;/p&gt;
+&lt;h2 id="matched-molecular-pairs-what-the-swap-actually-did"&gt;Matched molecular pairs: what the swap actually did&lt;/h2&gt;
+&lt;p&gt;Property similarity tells you which groups might behave alike. Matched molecular pairs (MMPs) tell you what happened when chemists made the swap. An MMP is a pair of compounds that differ by a single, well-defined structural transformation, for example replacing a phenyl ring with a pyridyl ring at the same position. Collect enough pairs for the same transformation, and you can look at the distribution of changes in potency, solubility, lipophilicity or clearance.&lt;/p&gt;
+&lt;p&gt;Hussain and Rea described a fragmentation-based algorithm that makes MMP identification tractable for large datasets [4], and mmpdb provides an open-source implementation that can be run on in-house or public data with multiple properties [5].&lt;/p&gt;
+&lt;p&gt;Two cautions apply. First, the average effect of a transformation can hide a wide spread; the same swap can help in one series and hurt in another. Second, MMP statistics are only as good as the data behind them, so mixing assays or sources without care will blur the signal.&lt;/p&gt;
+&lt;h2 id="swissbioisostere"&gt;SwissBioisostere&lt;/h2&gt;
+&lt;p&gt;
+is a freely accessible database of molecular replacements derived from matched pairs in bioactivity data, with information on how often each replacement has been made and how it affected activity [6]. It is a convenient starting point when you do not have a large internal dataset: query the fragment you want to replace, inspect the proposed replacements, and look at the evidence behind each one rather than only its rank.&lt;/p&gt;
+&lt;h2 id="a-practical-workflow"&gt;A practical workflow&lt;/h2&gt;
+&lt;p&gt;The computational step is an idea list. The decision is still which idea is worth making for this liability.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;State the problem precisely.&lt;/strong&gt; &amp;ldquo;Improve the compound&amp;rdquo; is not a design objective. &amp;ldquo;Reduce clearance driven by oxidation at this position&amp;rdquo; or &amp;ldquo;lower logD without losing the hydrogen bond to this residue&amp;rdquo; is.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Decide what must be preserved.&lt;/strong&gt; If a structure is available, identify which interactions the fragment makes. A replacement that removes a key hydrogen bond is not a bioisostere for this target, whatever the database says.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Generate candidates from more than one source.&lt;/strong&gt; Property-space neighbours, MMP transformations and SwissBioisostere answer different questions, and their overlap is often the most interesting list.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Filter early.&lt;/strong&gt; Remove candidates that are hard to synthesise, introduce structural alerts, or push calculated properties outside the range you care about.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Check the binding hypothesis.&lt;/strong&gt; Docking or careful visual inspection in the binding site can discard replacements that clash or change the preferred conformation. Treat scores as a filter, not a ranking of potency.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Let a chemist choose.&lt;/strong&gt; The computational output is an idea list. Synthetic feasibility, programme history and intuition about the series still decide what gets made.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="caveats"&gt;Caveats&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Context dominates.&lt;/strong&gt; The same replacement can behave very differently in different series and targets.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Properties move together.&lt;/strong&gt; Changing a group to fix one property usually shifts others, such as pKa, lipophilicity, conformation or metabolic stability.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data bias.&lt;/strong&gt; Mined replacements reflect what chemists have tended to make, not necessarily what would work best. Rare but valuable ideas may be under-represented.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Conformational effects are easy to miss.&lt;/strong&gt; A replacement can look equivalent in 2D and still change the preferred geometry of the molecule.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="the-question-worth-asking"&gt;The question worth asking&lt;/h2&gt;
+&lt;p&gt;Data-driven bioisostere tools widen the list of reasonable ideas and make the reasoning behind each idea visible. They do not remove the need to understand why the original group matters. The useful question is not &amp;ldquo;what is similar to this group?&amp;rdquo; but &amp;ldquo;what is similar to this group in the way that matters for this target and this liability?&amp;rdquo;&lt;/p&gt;
+&lt;h2 id="references"&gt;References&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Patani GA, LaVoie EJ. Bioisosterism: a rational approach in drug design. &lt;em&gt;Chem Rev&lt;/em&gt; 1996;96:3147–3176. doi:
+&lt;/li&gt;
+&lt;li&gt;Meanwell NA. Synopsis of some recent tactical application of bioisosteres in drug design. &lt;em&gt;J Med Chem&lt;/em&gt; 2011;54:2529–2591. doi:
+&lt;/li&gt;
+&lt;li&gt;Ertl P. Cheminformatics analysis of organic substituents: identification of the most common substituents, calculation of substituent properties, and automatic identification of drug-like bioisosteric groups. &lt;em&gt;J Chem Inf Comput Sci&lt;/em&gt; 2003;43:374–380. doi:
+&lt;/li&gt;
+&lt;li&gt;Hussain J, Rea C. Computationally efficient algorithm to identify matched molecular pairs (MMPs) in large data sets. &lt;em&gt;J Chem Inf Model&lt;/em&gt; 2010;50:339–348. doi:
+&lt;/li&gt;
+&lt;li&gt;Dalke A, Hert J, Kramer C. mmpdb: an open-source matched molecular pair platform for large multiproperty data sets. &lt;em&gt;J Chem Inf Model&lt;/em&gt; 2018;58:902–910. doi:
+&lt;/li&gt;
+&lt;li&gt;Wirth M, Zoete V, Michielin O, Sauer WHB. SwissBioisostere: a database of molecular replacements for ligand design. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2013;41:D1137–D1143. doi:
+&lt;/li&gt;
+&lt;/ol&gt;</description></item></channel></rss>
