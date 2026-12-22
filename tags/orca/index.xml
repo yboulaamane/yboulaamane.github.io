@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ORCA | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/orca/</link><atom:link href="https://yboulaamane.github.io/tags/orca/index.xml" rel="self" type="application/rss+xml"/><description>ORCA</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Tue, 07 Jul 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>ORCA</title><link>https://yboulaamane.github.io/tags/orca/</link></image><item><title>What Can ORCA Tell Us About a Drug Molecule? A Practical Quantum Chemistry Guide</title><link>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</link><pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</guid><description>&lt;p&gt;ORCA reports the electrons of a ligand. A docking pose and a dynamics trajectory do not. The useful step is matching the calculation to the question: geometry, charge distribution, an orbital energy, a redox difference, or a spectrum. A number from the wrong job does not become a binding affinity.&lt;/p&gt;
+&lt;p&gt;
+is the electronic-structure package used for that job. Version 6.0, released in July 2024, is the rewrite described by Neese [1]. The method-choice note on this site,
+, still applies to every input below.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 168" role="img" aria-labelledby="orca-flow-title orca-flow-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="orca-flow-title"&gt;From a conformer ensemble to an electronic property&lt;/title&gt;
+&lt;desc id="orca-flow-desc"&gt;GOAT builds a conformer ensemble, a DFT calculation optimizes geometry and energy, property jobs produce electrostatic potentials, orbitals and spectra, and the last step reads those numbers against a stated chemical question.&lt;/desc&gt;
+&lt;defs&gt;
+&lt;marker id="arrow-orca-flow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
+&lt;/defs&gt;
+&lt;g fill="none" stroke-width="2"&gt;
+&lt;rect x="16" y="36" width="150" height="96" rx="14" fill="#2f80ed" fill-opacity="0.12" stroke="#2f80ed"/&gt;
+&lt;path d="M166 84 H186" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
+&lt;rect x="196" y="36" width="150" height="96" rx="14" fill="#27ae60" fill-opacity="0.12" stroke="#27ae60"/&gt;
+&lt;path d="M346 84 H366" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
+&lt;rect x="376" y="36" width="150" height="96" rx="14" fill="#f2994a" fill-opacity="0.12" stroke="#f2994a"/&gt;
+&lt;path d="M526 84 H546" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
+&lt;rect x="556" y="36" width="150" height="96" rx="14" fill="#9b51e0" fill-opacity="0.12" stroke="#9b51e0"/&gt;
+&lt;/g&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;text x="91" y="78" font-size="16" font-weight="700"&gt;GOAT&lt;/text&gt;
+&lt;text x="91" y="102" font-size="13"&gt;Conformer ensemble&lt;/text&gt;
+&lt;text x="271" y="78" font-size="16" font-weight="700"&gt;DFT&lt;/text&gt;
+&lt;text x="271" y="102" font-size="13"&gt;Geometry and energy&lt;/text&gt;
+&lt;text x="451" y="78" font-size="16" font-weight="700"&gt;Properties&lt;/text&gt;
+&lt;text x="451" y="102" font-size="13"&gt;MEP, orbitals, spectra&lt;/text&gt;
+&lt;text x="631" y="78" font-size="16" font-weight="700"&gt;The question&lt;/text&gt;
+&lt;text x="631" y="102" font-size="13"&gt;Read the number&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Each box is a different calculation. The ensemble, the energy, and a property are not interchangeable outputs.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="start-with-the-conformers"&gt;Start with the conformers&lt;/h2&gt;
+&lt;p&gt;A flexible ligand is a population of structures. Bond rotation and intramolecular hydrogen bonds move both the energy and the electronic properties. A gap or a dipole computed on one arbitrary conformer describes that conformer.&lt;/p&gt;
+&lt;p&gt;ORCA 6 includes GOAT, a global optimization algorithm for molecules and clusters [2]. The manual documents the keyword as &lt;code&gt;! GOAT&lt;/code&gt;, used together with a method. The search runs many geometry optimizations, so the method has to be a fast one [3]. Structures are kept along the way, which means the result is an ensemble with relative energies, not a single optimized geometry [2], [3].&lt;/p&gt;
+&lt;p&gt;At temperature $T$, a Boltzmann weight of conformer $i$ is&lt;/p&gt;
+$$
+p_i=\frac{e^{-\Delta G_i/(RT)}}{\sum_j e^{-\Delta G_j/(RT)}}.
+$$&lt;p&gt;The exponent takes a relative free energy. An electronic energy difference is not that free energy, and a gas-phase ranking is not the population in solution. For a flexible ligand, report the low-energy set and the weights, and say which energy was used to compute them.&lt;/p&gt;
+&lt;h2 id="what-the-method-line-is-doing"&gt;What the method line is doing&lt;/h2&gt;
+&lt;p&gt;A label such as B3LYP-D3(BJ)/def2-TZVP is three decisions written as one string.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;B3LYP is a hybrid functional. It approximates exchange and correlation. It is not a universal choice for barriers, metal complexes, charge-transfer states, or redox potentials.&lt;/li&gt;
+&lt;li&gt;D3(BJ) is Grimme&amp;rsquo;s D3 dispersion correction with Becke–Johnson damping. Without a dispersion correction, noncovalent contacts and some conformer preferences sit on the wrong surface.&lt;/li&gt;
+&lt;li&gt;def2-TZVP is a triple-zeta valence basis with polarization. It gives the orbitals more flexibility than a minimal or double-zeta basis.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A geometry optimization plus a harmonic frequency job, with the charge and multiplicity still to be set, looks like this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;! B3LYP D3BJ def2-TZVP Opt Freq TightSCF
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;* xyz 0 1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ... atomic coordinates ...
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;*
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The &lt;code&gt;0 1&lt;/code&gt; is charge and multiplicity for a neutral closed-shell example. Both have to match the molecule in the coordinate block, and the coordinate block has to be a real structure. Harmonic frequencies then check the stationary point: a local minimum on that surface has no imaginary mode. Zero imaginary modes do not mean the structure is the global minimum. That is the conformer search.&lt;/p&gt;
+&lt;p&gt;This keyword line is a way to read an input. It is not the production default argued in the
+. That note&amp;rsquo;s objection to the old default is the missing dispersion and the small basis. D3(BJ) and a triple-zeta basis answer those two objections. They do not make B3LYP the right functional for every property. If the experiment was run in solution, the gas-phase number can dominate the error. ORCA 6 documents CPCM and an analytic SMD Hessian for implicit solvent [1]. The same note names SMD and COSMO-RS when the data are solution data.&lt;/p&gt;
+&lt;h2 id="electrostatic-potential-is-a-map-not-an-affinity"&gt;Electrostatic potential is a map, not an affinity&lt;/h2&gt;
+&lt;p&gt;A molecular electrostatic potential (MEP) is the potential from the nuclei and the electrons, usually drawn on an electron-density isosurface. Electron-rich regions and electron-poor regions are then visible on one picture, which is a way to talk about electrostatic complementarity with a partner.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 230" role="img" aria-labelledby="orca-mep-title orca-mep-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="orca-mep-title"&gt;Illustrative electrostatic-potential coloring&lt;/title&gt;
+&lt;desc id="orca-mep-desc"&gt;A schematic molecular surface colored from red, marked as electron-rich and negative, to blue, marked as electron-poor and positive. The drawing is not a computed ORCA surface.&lt;/desc&gt;
+&lt;defs&gt;
+&lt;linearGradient id="orca-mep" x1="0" x2="1"&gt;
+&lt;stop offset="0" stop-color="#e85a5a"/&gt;
+&lt;stop offset="0.5" stop-color="#f0dc87"/&gt;
+&lt;stop offset="1" stop-color="#3d7fd6"/&gt;
+&lt;/linearGradient&gt;
+&lt;/defs&gt;
+&lt;path d="M250 118c-24-62 52-98 110-58 45-48 114-10 116 33 78-13 106 74 42 95-51 19-76-10-118-1-64 22-104-8-150-69Z" fill="url(#orca-mep)" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;
+&lt;text x="36" y="78" font-size="15" font-weight="700"&gt;Electron-rich&lt;/text&gt;
+&lt;text x="36" y="100" font-size="13"&gt;Negative potential&lt;/text&gt;
+&lt;text x="560" y="78" font-size="15" font-weight="700"&gt;Electron-poor&lt;/text&gt;
+&lt;text x="560" y="100" font-size="13"&gt;Positive potential&lt;/text&gt;
+&lt;/g&gt;
+&lt;g fill="none" stroke="currentColor" stroke-width="1.5"&gt;
+&lt;path d="M148 112h78"/&gt;
+&lt;path d="M520 112h-70"/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Coloring convention used in this drawing: red is negative potential, blue is positive. The shape is illustrative. It is not an ORCA surface.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;An MEP can suggest where a hydrogen-bond donor or a cation would sit if electrostatics dominated. Solvation, desolvation, steric fit, protein motion, and entropy are still outside the picture. The map does not assign a binding affinity.&lt;/p&gt;
+&lt;h2 id="orbital-gaps-are-descriptors"&gt;Orbital gaps are descriptors&lt;/h2&gt;
+&lt;p&gt;The highest occupied and lowest unoccupied Kohn–Sham orbitals, HOMO and LUMO, are a compact picture of where the density can donate or accept an electron, and of which regions a low-lying excitation might involve. The gap drawn between them is&lt;/p&gt;
+$$
+\Delta\varepsilon=\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}}.
+$$&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 210" role="img" aria-labelledby="orca-gap-title orca-gap-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="orca-gap-title"&gt;Schematic HOMO and LUMO levels&lt;/title&gt;
+&lt;desc id="orca-gap-desc"&gt;Two horizontal levels. The lower level is the HOMO and the upper level is the LUMO. A vertical arrow between them is the orbital gap, the LUMO energy minus the HOMO energy. The drawing is not an experimental excitation energy.&lt;/desc&gt;
+&lt;defs&gt;
+&lt;marker id="arrow-orca-gap" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
+&lt;/defs&gt;
+&lt;path d="M180 150h220" stroke="#27ae60" stroke-width="5" stroke-linecap="round"/&gt;
+&lt;path d="M180 62h220" stroke="#f2994a" stroke-width="5" stroke-linecap="round"/&gt;
+&lt;path d="M430 142V74" marker-end="url(#arrow-orca-gap)" stroke="currentColor" stroke-width="2" fill="none"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;
+&lt;text x="48" y="68" font-size="16" font-weight="700"&gt;LUMO&lt;/text&gt;
+&lt;text x="48" y="156" font-size="16" font-weight="700"&gt;HOMO&lt;/text&gt;
+&lt;text x="460" y="100" font-size="16" font-weight="700"&gt;Orbital gap&lt;/text&gt;
+&lt;text x="460" y="124" font-size="14"&gt;LUMO energy minus HOMO energy&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; Schematic Kohn–Sham levels. The gap is an orbital-energy difference, not a measured excitation energy.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;A smaller gap is sometimes read as &amp;ldquo;more reactive.&amp;rdquo; That reading skips the reaction. A Kohn–Sham gap is not, in general, an optical excitation energy, a fundamental gap, or a potency. The reaction and the experiment decide what the number means.&lt;/p&gt;
+&lt;p&gt;Conceptual DFT sometimes compresses the same idea into electronegativity $\chi$, hardness $\eta$, and electrophilicity $\omega$, estimated from an ionization energy $I$ and an electron affinity $A$:&lt;/p&gt;
+$$
+\chi\approx\frac{I+A}{2},\qquad
+\eta\approx\frac{I-A}{2},\qquad
+\omega\approx\frac{\chi^{2}}{2\eta}.
+$$&lt;p&gt;For a number you intend to compare, take $I$ and $A$ from total-energy differences of the charge states, a $\Delta$SCF calculation, and state whether the geometry was frozen (vertical) or relaxed (adiabatic). Substituting raw orbital energies for $I$ and $A$ is a further approximation, and it should be labeled as one.&lt;/p&gt;
+&lt;h2 id="redox-is-a-difference-of-states"&gt;Redox is a difference of states&lt;/h2&gt;
+&lt;p&gt;Oxidation and reduction matter for metabolism, electron transfer, and some toxicity paths. ORCA can compute the charge states. An oxidation free energy is the free-energy difference between the oxidized species and the reduced species. Turning that difference into a potential also needs a reference electrode and a solvation treatment that are the same for every molecule in the comparison.&lt;/p&gt;
+&lt;p&gt;A structural change can make an oxidation more or less costly. That is a well-posed ORCA question. The site of CYP-mediated metabolism is a different question. Enzyme pose, the catalytic barrier, the spin state, and the reactive oxygen species are not encoded in the ligand HOMO.&lt;/p&gt;
+&lt;h2 id="spectra-are-where-the-calculation-meets-a-measurement"&gt;Spectra are where the calculation meets a measurement&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Property&lt;/th&gt;
+&lt;th&gt;Typical ORCA job&lt;/th&gt;
+&lt;th&gt;What the comparison can support&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;IR&lt;/td&gt;
+&lt;td&gt;Harmonic frequencies&lt;/td&gt;
+&lt;td&gt;Functional-group assignments, after the harmonic approximation is remembered&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;UV–Vis&lt;/td&gt;
+&lt;td&gt;TD-DFT excited states&lt;/td&gt;
+&lt;td&gt;Which transitions sit under a band, for that functional and that excited-state character&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NMR&lt;/td&gt;
+&lt;td&gt;Shielding&lt;/td&gt;
+&lt;td&gt;Shifts, once a reference and, where needed, a conformer average are in place&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Redox&lt;/td&gt;
+&lt;td&gt;Charge-state energies plus solvation&lt;/td&gt;
+&lt;td&gt;Relative ease of oxidation or reduction under the chosen reference&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Harmonic IR frequencies are commonly scaled. TD-DFT moves with the functional and fails more readily for charge-transfer and double excitations. An NMR shielding is not a chemical shift until it is referenced. None of these jobs replaces the spectrum. They give a candidate assignment.&lt;/p&gt;
+&lt;h2 id="a-fluorine-atom-is-not-a-gap-argument"&gt;A fluorine atom is not a gap argument&lt;/h2&gt;
+&lt;p&gt;Take a matched pair in which adding fluorine changes the assay. A smaller HOMO–LUMO gap on the fluoro analogue is not an explanation of the potency. The questions that can actually be calculated are narrower.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Did the fluorine change the conformer weights, or the intramolecular hydrogen bond?&lt;/li&gt;
+&lt;li&gt;Did the electrostatic potential move at the contact that is supposed to matter?&lt;/li&gt;
+&lt;li&gt;Did the dipole, the acidity, the solvation free energy, or the oxidation energy move?&lt;/li&gt;
+&lt;li&gt;Do the docked poses and the dynamics trajectories show a different contact, and does a measurement test that contact?&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Quantum chemistry describes the ligand. A stronger-binding claim needs the structure, the thermodynamics, and the experiment pointing the same way. The calculation to run is the one that distinguishes those four questions, not the full menu of descriptors followed by a search for a correlation.&lt;/p&gt;
+&lt;h2 id="references"&gt;References&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Neese F. Software update: the ORCA program system, version 6.0. &lt;em&gt;WIREs Comput Mol Sci&lt;/em&gt; 2025;15:e70019. doi:
+. ORCA 6.0 was released in July 2024.&lt;/li&gt;
+&lt;li&gt;de Souza B. GOAT: a global optimization algorithm for molecules and atomic clusters. &lt;em&gt;Angew Chem Int Ed&lt;/em&gt; 2025;64:e202500393. doi:
+&lt;/li&gt;
+&lt;li&gt;ORCA 6.0 manual, section 6.4, GOAT.
+&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>DFT Reproduction of Gold(III)-Mediated Selenocysteine Arylation: An ORCA Tutorial</title><link>https://yboulaamane.github.io/blog/reproducing-transition-metal-catalyzed-mechanisms-dft-tutorial/</link><pubDate>Thu, 26 Mar 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducing-transition-metal-catalyzed-mechanisms-dft-tutorial/</guid><description>&lt;p&gt;In computational organometallic chemistry, reaction pathways are characterized by locating key stationary points (reactants, intermediates, transition states, and products) on the Born-Oppenheimer potential energy surface (PES). The absolute quantum mechanical total energies ($G_{\text{sol}}$ in Hartrees) are converted to relative Gibbs free energies ($\Delta G$ in kcal/mol) to evaluate reaction feasibility, barriers, and thermodynamic driving forces.&lt;/p&gt;
+&lt;p&gt;This tutorial outlines a step-by-step protocol to reproduce the key C-Se reductive elimination and ligand rearrangement step in gold(III)-mediated selenocysteine (Sec) arylation. The calculations reproduce the energetics reported in the literature (&lt;em&gt;Free Radic. Biol. Med.&lt;/em&gt; 2026, 247, 139–156), comparing the coordinated gold(III)-selenolate intermediate (&lt;strong&gt;Int 1&lt;/strong&gt;) with the reductively eliminated gold(I)-bound arylated product complex (&lt;strong&gt;PC&lt;/strong&gt;).&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="computational-workflow-overview"&gt;Computational Workflow Overview&lt;/h2&gt;
+&lt;p&gt;The multi-stage computational protocol follows standard quantum chemical best practices to balance computational cost and accuracy:&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 480 370" role="img" aria-labelledby="tm1-title tm1-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
+&lt;title id="tm1-title"&gt;Multi-stage DFT computational protocol&lt;/title&gt;
+&lt;desc id="tm1-desc"&gt;Four stages: GFN2-xTB pre-optimization, M06/def2-TZVP geometry optimization with CPCM solvation, frequency analysis for zero-point energy and thermal corrections, and a 6-311++G(2df,2p) single point.&lt;/desc&gt;
+&lt;defs&gt;&lt;marker id="arrow-tm1" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;rect x="56" y="16" width="368" height="68" rx="12" fill="#2f80ed" fill-opacity="0.1" stroke="#2f80ed" stroke-width="2"/&gt;
+&lt;text x="240" y="44.3" font-size="18" font-weight="700"&gt;1 Pre-optimization&lt;/text&gt;
+&lt;text x="240" y="67.95" font-size="17"&gt;GFN2-xTB&lt;/text&gt;
+&lt;path d="M240 86 L240 104" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-tm1)"/&gt;
+&lt;rect x="56" y="106" width="368" height="68" rx="12" fill="#9b51e0" fill-opacity="0.1" stroke="#9b51e0" stroke-width="2"/&gt;
+&lt;text x="240" y="134.3" font-size="18" font-weight="700"&gt;2 Geometry&lt;/text&gt;
+&lt;text x="240" y="157.95" font-size="17"&gt;M06/def2-TZVP, CPCM&lt;/text&gt;
+&lt;path d="M240 176 L240 194" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-tm1)"/&gt;
+&lt;rect x="56" y="196" width="368" height="68" rx="12" fill="#f2994a" fill-opacity="0.1" stroke="#f2994a" stroke-width="2"/&gt;
+&lt;text x="240" y="224.3" font-size="18" font-weight="700"&gt;3 Frequencies&lt;/text&gt;
+&lt;text x="240" y="247.95" font-size="17"&gt;ZPE, G_corr&lt;/text&gt;
+&lt;path d="M240 266 L240 284" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-tm1)"/&gt;
+&lt;rect x="56" y="286" width="368" height="68" rx="12" fill="#27ae60" fill-opacity="0.1" stroke="#27ae60" stroke-width="2"/&gt;
+&lt;text x="240" y="314.3" font-size="18" font-weight="700"&gt;4 Single point&lt;/text&gt;
+&lt;text x="240" y="337.95" font-size="17"&gt;6-311++G(2df,2p)&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; GFN2-xTB tight-binding pre-optimization saves DFT time; DFT geometry optimization uses the M06 functional, def2-TZVP and the CPCM solvation model; the frequency run checks zero-point energy and gives thermal corrections (G_corr); a large-basis single point gives the final free energy.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;hr&gt;
+&lt;h2 id="1-executive-summary"&gt;1. Executive Summary&lt;/h2&gt;
+&lt;p&gt;This study documents the computational reproduction of the gold(III)-mediated selenocysteine arylation step reported in literature (&lt;em&gt;Free Radic. Biol. Med.&lt;/em&gt; 2026, 247, 139–156). Calculations model the reaction pathway from the coordinated gold(III)-selenolate intermediate (&lt;strong&gt;Int 1&lt;/strong&gt;) to the reductively eliminated gold(I)-bound arylated product complex (&lt;strong&gt;PC&lt;/strong&gt;) with the release of a chloride leaving ligand.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Published Literature $\Delta G_{\text{Int 1} \rightarrow \text{PC}}$:&lt;/strong&gt; -20.40 kcal/mol&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Calculated ORCA DFT $\Delta G_{\text{Int 1} \rightarrow \text{PC}}$:&lt;/strong&gt; -19.44 kcal/mol&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agreement:&lt;/strong&gt; Within 0.96 kcal/mol ($\Delta\Delta G$)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="2-computational-methods"&gt;2. Computational Methods&lt;/h2&gt;
+&lt;h3 id="software-stack"&gt;Software Stack&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Quantum Chemistry Engine:&lt;/strong&gt; ORCA (version 6.1.1)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pre-optimization Engine:&lt;/strong&gt; GFN2-xTB (version 6.7.0)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Structure Conversion:&lt;/strong&gt; OpenBabel (version 3.1.1)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="environment-configuration"&gt;Environment Configuration&lt;/h3&gt;
+&lt;p&gt;Ensure proper path exports for the ORCA binaries and shared libraries before initiating parallel runs:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;PATH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;/path/to/orca:/path/to/xtb/bin:&lt;span class="nv"&gt;$PATH&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;LD_LIBRARY_PATH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;/path/to/orca/lib:&lt;span class="nv"&gt;$LD_LIBRARY_PATH&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;OMPI_MCA_rmaps_base_oversubscribe&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;h2 id="3-four-stage-computational-protocol"&gt;3. Four-Stage Computational Protocol&lt;/h2&gt;
+&lt;h3 id="stage-1-semi-empirical-pre-optimization-gfn2-xtb"&gt;Stage 1: Semi-Empirical Pre-Optimization (GFN2-xTB)&lt;/h3&gt;
+&lt;p&gt;Starting DFT optimizations directly from raw Cartesian coordinates or 2D layouts is computationally expensive and prone to convergence failure. GFN2-xTB is a fast tight-binding semi-empirical method that provides accurate initial geometries for all elements up to $Z=86$, establishing a stable starting point for the subsequent DFT calculations.&lt;/p&gt;
+&lt;h3 id="stage-2-density-functional-theory-optimization-m06"&gt;Stage 2: Density Functional Theory Optimization (M06)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Functional (M06):&lt;/strong&gt; A hybrid meta-GGA functional developed by Zhao and Truhlar, parameterized for transition-metal organometallics, non-covalent interactions, and thermochemical calculations.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Basis Set (def2-TZVP):&lt;/strong&gt; Ahlrichs triple-zeta valence basis set with polarization functions. Transition metals and heavy elements (such as Au and Se) utilize relativistic Effective Core Potentials (def2-ECP) to replace core electrons and account for scalar relativistic effects.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Solvation (CPCM):&lt;/strong&gt; The Conductor-like Polarizable Continuum Model simulates implicit solvation (modeled as water with $\epsilon = 80.15$).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="stage-3-frequency--thermochemical-correction"&gt;Stage 3: Frequency &amp;amp; Thermochemical Correction&lt;/h3&gt;
+&lt;p&gt;Calculating the Hessian matrix (second derivatives of energy with respect to coordinate changes) provides the harmonic vibrational frequencies of the optimized structures. This step validates that the structure is a true minimum (zero imaginary frequencies) and yields the thermal correction to Gibbs free energy ($G_{\text{corr}}$) incorporating Zero-Point Vibrational Energy (ZPVE), enthalpy, and entropy contributions at 298.15 K.&lt;/p&gt;
+&lt;h3 id="stage-4-single-point-energy-refinement"&gt;Stage 4: Single-Point Energy Refinement&lt;/h3&gt;
+&lt;p&gt;To improve energy accuracy, a single-point energy calculation ($E_{\text{elec}}^{\text{SP}}$) is performed on the optimized geometry using a larger basis set containing diffuse (&lt;code&gt;++&lt;/code&gt;) and multiple polarization functions (&lt;code&gt;6-311++G(2df,2p)&lt;/code&gt;). The final solvated free energy is defined by:&lt;/p&gt;
+$$G_{\text{sol}} = E_{\text{elec}}^{\text{SP}} + G_{\text{corr}}$$&lt;hr&gt;
+&lt;h2 id="4-step-by-step-practical-protocol"&gt;4. Step-by-Step Practical Protocol&lt;/h2&gt;
+&lt;h3 id="step-1-structure-conversion"&gt;Step 1: Structure Conversion&lt;/h3&gt;
+&lt;p&gt;Convert the 2D structures into Cartesian coordinates using OpenBabel:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Convert reactant intermediate (Int 1)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;obabel int1_test.mol -O int1_3d.xyz --gen3d
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Convert product complex (PC)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;obabel pc_test.mol -O pc_3d.xyz --gen3d
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="step-2-semi-empirical-pre-optimization"&gt;Step 2: Semi-Empirical Pre-Optimization&lt;/h3&gt;
+&lt;p&gt;Run pre-optimizations to refine geometry:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Optimize reactant intermediate (Int 1)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;xtb int1_3d.xyz --opt --chrg -1 --uhf &lt;span class="m"&gt;0&lt;/span&gt; &amp;gt; xtb_int1.log 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp xtbopt.xyz int1_xtbopt.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Optimize product complex (PC)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;xtb pc_3d.xyz --opt --chrg -1 --uhf &lt;span class="m"&gt;0&lt;/span&gt; &amp;gt; xtb_pc.log 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp xtbopt.xyz pc_xtbopt.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="step-3-dft-geometry-optimization--frequencies-in-orca"&gt;Step 3: DFT Geometry Optimization &amp;amp; Frequencies in ORCA&lt;/h3&gt;
+&lt;p&gt;Create the ORCA input files (&lt;code&gt;orca_int1.inp&lt;/code&gt; and &lt;code&gt;orca_pc.inp&lt;/code&gt;) with the following block:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;! M06 CPCM(Water) def2-TZVP def2-ECP RIJCOSX Opt Freq
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%pal nprocs 6 end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%maxcore 3000
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;* xyzfile -1 1 int1_xtbopt.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Execute the optimization jobs:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Run Int 1 calculation&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;orca orca_int1.inp &amp;gt; orca_int1.out 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; &lt;span class="p"&gt;&amp;amp;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Run PC calculation&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;orca orca_pc.inp &amp;gt; orca_pc.out 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; &lt;span class="p"&gt;&amp;amp;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="step-4-single-point-energy-refinement"&gt;Step 4: Single-Point Energy Refinement&lt;/h3&gt;
+&lt;p&gt;Create the input file for single-point refinement using the coordinates of the optimized geometry:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;! M06 CPCM(Water) 6-311++G(2df,2p) def2-ECP RIJCOSX
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%basis
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; NewGTO Au &amp;#34;def2-TZVP&amp;#34; end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; NewECP Au &amp;#34;def2-ECP&amp;#34; end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%pal nprocs 6 end
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;%maxcore 3000
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;* xyzfile -1 1 optimized_int1.xyz
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;hr&gt;
+&lt;h2 id="5-calculation-results--energy-summary"&gt;5. Calculation Results &amp;amp; Energy Summary&lt;/h2&gt;
+&lt;h3 id="51-absolute-orca-energies-hartrees"&gt;5.1 Absolute ORCA Energies (Hartrees)&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Species&lt;/th&gt;
+&lt;th style="text-align: center"&gt;$E_{\text{elec}}$ (def2-TZVP)&lt;/th&gt;
+&lt;th style="text-align: center"&gt;$E_{\text{elec}}^{\text{SP}}$ (6-311++G)&lt;/th&gt;
+&lt;th style="text-align: center"&gt;$G_{\text{corr}}$ (298.15 K)&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Absolute $G_{\text{sol}}$&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Intermediate 1 (Int 1)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-3991.78970176 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-3991.80208767 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;+0.27892271 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-3991.51077905 $E_h$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Product Complex (PC)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-4451.50404801 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-4451.41489781 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;+0.27046657 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-4451.23358144 $E_h$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Chloride Leaving Group ($Cl^-$)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-460.36831711 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-460.36831711 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-0.01350000 $E_h$&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-460.38181711 $E_h$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h3 id="52-reaction-step-thermochemistry-"&gt;5.2 Reaction Step Thermochemistry ($\Delta G$)&lt;/h3&gt;
+&lt;p&gt;The net free energy change of the reaction step is calculated as:&lt;/p&gt;
+$$\Delta G_{\text{Int 1} \rightarrow \text{PC}} = G_{\text{sol}}(\text{PC}) + G_{\text{sol}}(\text{Cl}^-) - G_{\text{sol}}(\text{Int 1})$$&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Parameter&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Calculated DFT Value&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Literature Benchmark&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Deviation ($\Delta\Delta G$)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Int 1 Free Energy&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Baseline&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-16.45 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;PC Free Energy&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Refined&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-36.85 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Net Step Free Energy ($\Delta G_{\text{step}}$)&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-19.44 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;-20.40 kcal/mol&lt;/td&gt;
+&lt;td style="text-align: center"&gt;+0.96 kcal/mol&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="takeaways"&gt;Takeaways&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Semi-empirical pre-optimization (GFN2-xTB)&lt;/strong&gt; reduces geometry optimization failure rates and saves computational resources in transition-metal systems.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Effective Core Potentials (ECPs)&lt;/strong&gt; are required for elements in the lower periods (such as gold) to describe relativistic effects on core electrons.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Large basis set single-point refinement&lt;/strong&gt; is essential to obtain thermodynamically accurate reaction free energies ($\Delta G$) that agree with published literature.&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

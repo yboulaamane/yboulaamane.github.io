@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Free Energy | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/free-energy/</link><atom:link href="https://yboulaamane.github.io/tags/free-energy/index.xml" rel="self" type="application/rss+xml"/><description>Free Energy</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Free Energy</title><link>https://yboulaamane.github.io/tags/free-energy/</link></image><item><title>Mapping Molecular Free Energy Landscapes Using PCA and GROMACS</title><link>https://yboulaamane.github.io/blog/mapping-molecular-free-energy-landscapes-using-pca-and-gromacs/</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/mapping-molecular-free-energy-landscapes-using-pca-and-gromacs/</guid><description>&lt;p&gt;Molecular dynamics (MD) simulations generate thousands of conformations, but identifying the most relevant molecular states from these trajectories is not always straightforward.&lt;/p&gt;
+&lt;p&gt;Combining Principal Component Analysis (PCA) with Free Energy Landscapes (FELs) provides a powerful approach to reducing conformational complexity and characterizing the underlying thermodynamic landscape of a molecular system.&lt;/p&gt;
+&lt;h2 id="1-understanding-free-energy-landscapes"&gt;1. Understanding Free Energy Landscapes&lt;/h2&gt;
+&lt;p&gt;A Free Energy Landscape describes the relative free energy of molecular conformations along selected collective variables. These variables can be structural descriptors, such as RMSD, interatomic distances, or principal components obtained through PCA.&lt;/p&gt;
+&lt;p&gt;When using PCA, the first two principal components (PC1 and PC2) commonly define the conformational space.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PC1:&lt;/strong&gt; Direction of the largest positional variance.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PC2:&lt;/strong&gt; Direction of the second-largest positional variance, orthogonal to PC1.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Free energy:&lt;/strong&gt; Relative thermodynamic accessibility of the sampled conformations.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The resulting landscape can reveal:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Global minima corresponding to the most populated conformational states.&lt;/li&gt;
+&lt;li&gt;Local minima representing potentially metastable states.&lt;/li&gt;
+&lt;li&gt;Conformational heterogeneity and ligand flexibility.&lt;/li&gt;
+&lt;li&gt;Potential changes in ligand binding modes.&lt;/li&gt;
+&lt;li&gt;Apparent barriers between conformational states.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;However, the first two principal components do not necessarily capture the slowest or most biologically relevant motions.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 480 384" role="img" aria-labelledby="fel-workflow-title fel-workflow-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
+&lt;title id="fel-workflow-title"&gt;Workflow from MD trajectory to representative minimum-energy conformation&lt;/title&gt;
+&lt;desc id="fel-workflow-desc"&gt;Four sequential GROMACS stages: trajectory preparation with trjconv, covariance diagonalization with gmx covar, PC1-PC2 projection and Boltzmann inversion with gmx sham, and extracting representative basin frames.&lt;/desc&gt;
+&lt;defs&gt;&lt;marker id="arrow-fel-workflow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;rect x="16" y="16" width="448" height="70" rx="12" fill="#2f80ed" fill-opacity="0.1" stroke="#2f80ed" stroke-width="2"/&gt;
+&lt;text x="240" y="45.3" font-size="18" font-weight="700"&gt;1. Trajectory preparation&lt;/text&gt;
+&lt;text x="240" y="68.95" font-size="17"&gt;Remove PBC jumps and center&lt;/text&gt;
+&lt;path d="M240 88 L240 108" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-fel-workflow)"/&gt;
+&lt;rect x="16" y="110" width="448" height="70" rx="12" fill="#9b51e0" fill-opacity="0.1" stroke="#9b51e0" stroke-width="2"/&gt;
+&lt;text x="240" y="139.3" font-size="18" font-weight="700"&gt;2. Covariance analysis&lt;/text&gt;
+&lt;text x="240" y="162.95" font-size="17"&gt;Compute eigenvectors with gmx covar&lt;/text&gt;
+&lt;path d="M240 182 L240 202" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-fel-workflow)"/&gt;
+&lt;rect x="16" y="204" width="448" height="70" rx="12" fill="#f2994a" fill-opacity="0.1" stroke="#f2994a" stroke-width="2"/&gt;
+&lt;text x="240" y="233.3" font-size="18" font-weight="700"&gt;3. Projection and SHAM&lt;/text&gt;
+&lt;text x="240" y="256.95" font-size="17"&gt;Bin PC1 and PC2 into free energy&lt;/text&gt;
+&lt;path d="M240 276 L240 296" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-fel-workflow)"/&gt;
+&lt;rect x="16" y="298" width="448" height="70" rx="12" fill="#27ae60" fill-opacity="0.1" stroke="#27ae60" stroke-width="2"/&gt;
+&lt;text x="240" y="327.3" font-size="18" font-weight="700"&gt;4. Basin representative&lt;/text&gt;
+&lt;text x="240" y="350.95" font-size="17"&gt;Extract minimum frame with trjconv&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; End-to-end GROMACS workflow linking trajectory preprocessing and PCA diagonalization to free energy landscape construction and representative structure extraction.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="2-trajectory-preparation"&gt;2. Trajectory preparation&lt;/h2&gt;
+&lt;p&gt;Before performing PCA, correct periodic boundary conditions and remove irrelevant translational and rotational motions.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx trjconv -s step5.tpr -f step5.xtc &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -o md_nojump.xtc -pbc nojump
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx trjconv -s step5.tpr -f md_nojump.xtc &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -o md_centered.xtc -pbc mol -center
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The choice of alignment and analysis groups depends on the scientific question:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Objective&lt;/th&gt;
+&lt;th&gt;Alignment group&lt;/th&gt;
+&lt;th&gt;PCA group&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Protein conformational dynamics&lt;/td&gt;
+&lt;td&gt;Protein backbone&lt;/td&gt;
+&lt;td&gt;Cα or backbone&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Ligand binding-pose dynamics&lt;/td&gt;
+&lt;td&gt;Protein backbone&lt;/td&gt;
+&lt;td&gt;Ligand heavy atoms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Internal ligand flexibility&lt;/td&gt;
+&lt;td&gt;Ligand heavy atoms&lt;/td&gt;
+&lt;td&gt;Ligand heavy atoms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Binding-site flexibility&lt;/td&gt;
+&lt;td&gt;Protein backbone&lt;/td&gt;
+&lt;td&gt;Binding-site residues&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;For ligand binding-pose analysis, alignment to the protein is particularly important because fitting directly to the ligand removes its rigid-body motion relative to the binding pocket.&lt;/p&gt;
+&lt;h2 id="3-covariance-matrix-and-eigenvector-calculation"&gt;3. Covariance matrix and eigenvector calculation&lt;/h2&gt;
+&lt;p&gt;Calculate the covariance matrix of atomic positional fluctuations and diagonalize it to obtain eigenvalues and eigenvectors.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx covar -s step5.tpr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -f md_centered.xtc &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -o eigenvalues.xvg &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v eigenvectors.trr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -av average.pdb &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -xpma covar.xpm
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The covariance matrix is defined as:&lt;/p&gt;
+$$
+C_{ij} = \left\langle
+(x_i-\langle x_i\rangle)
+(x_j-\langle x_j\rangle)
+\right\rangle
+$$&lt;p&gt;Diagonalization produces eigenvectors representing the principal directions of motion and eigenvalues quantifying their associated variance.&lt;/p&gt;
+&lt;h2 id="4-explained-and-cumulative-variance"&gt;4. Explained and cumulative variance&lt;/h2&gt;
+&lt;p&gt;The total positional variance is calculated as the sum of all eigenvalues:&lt;/p&gt;
+$$
+V_{\mathrm{total}} = \sum_{i=1}^{n}\lambda_i
+$$&lt;p&gt;The percentage of variance explained by principal component $i$ is:&lt;/p&gt;
+$$
+V_{\mathrm{expl}}(i) =
+\frac{\lambda_i}{V_{\mathrm{total}}}
+\times 100
+$$&lt;p&gt;The cumulative variance explained by the first $k$ principal components is:&lt;/p&gt;
+$$
+V_{\mathrm{cum}}(k) =
+\sum_{i=1}^{k}V_{\mathrm{expl}}(i)
+$$&lt;p&gt;A practical starting point is to identify the smallest number of principal components explaining at least 50% of the total variance.&lt;/p&gt;
+&lt;p&gt;This threshold is a heuristic rather than a universal criterion. The suitability of the selected components should also be assessed through convergence, structural interpretation, and the eigenvalue spectrum.&lt;/p&gt;
+&lt;h2 id="5-projection-onto-principal-components"&gt;5. Projection onto principal components&lt;/h2&gt;
+&lt;p&gt;Project the trajectory onto the first five principal components:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx anaeig -f md_centered.xtc &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -s step5.tpr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v eigenvectors.trr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -first &lt;span class="m"&gt;1&lt;/span&gt; -last &lt;span class="m"&gt;5&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -proj pc15.xvg &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -tu ns
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Generate a two-dimensional projection using PC1 and PC2:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx anaeig -f md_centered.xtc &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -s step5.tpr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -v eigenvectors.trr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -first &lt;span class="m"&gt;1&lt;/span&gt; -last &lt;span class="m"&gt;2&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -proj pc12.xvg &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -2d project2d.xvg &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -tu ps
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The projection describes how the molecular system explores its dominant conformational space throughout the simulation.&lt;/p&gt;
+&lt;h2 id="6-constructing-the-free-energy-landscape"&gt;6. Constructing the Free Energy Landscape&lt;/h2&gt;
+&lt;p&gt;The relative free energy associated with a particular region of conformational space is obtained through Boltzmann inversion:&lt;/p&gt;
+$$
+\Delta G(x,y) =
+-k_BT\ln\left(
+\frac{P(x,y)}{P_{\max}}
+\right)
+$$&lt;p&gt;For molar free energies:&lt;/p&gt;
+$$
+\Delta G(x,y) =
+-RT\ln\left(
+\frac{P(x,y)}{P_{\max}}
+\right)
+$$&lt;p&gt;Where:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;$k_B$ is the Boltzmann constant.&lt;/li&gt;
+&lt;li&gt;$R$ is the molar gas constant.&lt;/li&gt;
+&lt;li&gt;$T$ is the simulation temperature.&lt;/li&gt;
+&lt;li&gt;$P(x,y)$ is the probability density at a given position in conformational space.&lt;/li&gt;
+&lt;li&gt;$P_{\max}$ is the maximum sampled probability density.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Normalizing against the maximum probability sets the global free energy minimum to zero.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 480 324" role="img" aria-labelledby="fel-basins-title fel-basins-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
+&lt;title id="fel-basins-title"&gt;Schematic PC1-PC2 free energy landscape showing global and local minima&lt;/title&gt;
+&lt;desc id="fel-basins-desc"&gt;Two-dimensional schematic projection onto PC1 and PC2 showing concentric green contours around a global free energy minimum at delta G equals zero, concentric orange contours around a local metastable basin, and a dashed path between them.&lt;/desc&gt;
+&lt;defs&gt;&lt;marker id="arrow-fel-basins" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;path d="M56 242 L56 22" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-fel-basins)"/&gt;
+&lt;path d="M56 242 L456 242" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-fel-basins)"/&gt;
+&lt;text x="256" y="270" font-size="17"&gt;PC1&lt;/text&gt;
+&lt;text x="26" y="132" font-size="17" transform="rotate(-90 26 132)"&gt;PC2&lt;/text&gt;
+&lt;ellipse cx="176" cy="176" rx="84" ry="48" fill="#27ae60" fill-opacity="0.07" stroke="#27ae60" stroke-opacity="0.45" stroke-width="1.5"/&gt;
+&lt;ellipse cx="176" cy="176" rx="52" ry="30" fill="#27ae60" fill-opacity="0.12" stroke="#27ae60" stroke-opacity="0.7" stroke-width="1.5"/&gt;
+&lt;circle cx="176" cy="176" r="7" fill="#27ae60"/&gt;
+&lt;text x="176" y="114" font-size="17" font-weight="700" fill="#27ae60"&gt;Global minimum&lt;/text&gt;
+&lt;ellipse cx="354" cy="96" rx="64" ry="38" fill="#f2994a" fill-opacity="0.08" stroke="#f2994a" stroke-opacity="0.5" stroke-width="1.5"/&gt;
+&lt;ellipse cx="354" cy="96" rx="38" ry="22" fill="#f2994a" fill-opacity="0.14" stroke="#f2994a" stroke-opacity="0.8" stroke-width="1.5"/&gt;
+&lt;circle cx="354" cy="96" r="6.5" fill="#f2994a"/&gt;
+&lt;text x="354" y="44" font-size="17" font-weight="700" fill="#f2994a"&gt;Local basin&lt;/text&gt;
+&lt;path d="M250 144 L296 118" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.6"/&gt;
+&lt;circle cx="66" cy="298" r="6" fill="#27ae60"/&gt;
+&lt;text x="78" y="304" font-size="17" text-anchor="start"&gt;ΔG = 0&lt;/text&gt;
+&lt;circle cx="176" cy="298" r="6" fill="#f2994a"/&gt;
+&lt;text x="188" y="304" font-size="17" text-anchor="start"&gt;Metastable&lt;/text&gt;
+&lt;path d="M296 298 H324" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.6"/&gt;
+&lt;text x="332" y="304" font-size="17" text-anchor="start"&gt;Apparent path&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Schematic PC1-PC2 free energy landscape. Highly populated basins yield representative minima, whereas unsampled background space should be masked rather than treated as an evaluated barrier.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h3 id="using-gromacs-sham"&gt;Using GROMACS SHAM&lt;/h3&gt;
+&lt;p&gt;The PC1 and PC2 projections can be directly processed using &lt;code&gt;gmx sham&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx sham -f pc12.xvg &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -ls FES.xpm &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -tsham &lt;span class="m"&gt;300&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -ngrid &lt;span class="m"&gt;100&lt;/span&gt; &lt;span class="m"&gt;100&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Adjust the temperature to match the simulation conditions.&lt;/p&gt;
+&lt;p&gt;The output XPM file contains the discretized free energy surface.&lt;/p&gt;
+&lt;h2 id="7-visualizing-the-free-energy-landscape"&gt;7. Visualizing the Free Energy Landscape&lt;/h2&gt;
+&lt;p&gt;Convert the XPM matrix into numerical data using an appropriate XPM parser:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;python xpm2txt.py -f FES.xpm -o fel.dat
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The resulting data can be visualized using Matplotlib, Origin, GNUplot, or another scientific plotting library.&lt;/p&gt;
+&lt;p&gt;Typical representations include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Two-dimensional filled contour maps.&lt;/li&gt;
+&lt;li&gt;Three-dimensional free energy surfaces.&lt;/li&gt;
+&lt;li&gt;Density maps with annotated conformational minima.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Unsampled regions should be masked rather than interpreted as experimentally or computationally established high-energy states.&lt;/p&gt;
+&lt;h2 id="8-extracting-representative-conformations"&gt;8. Extracting representative conformations&lt;/h2&gt;
+&lt;p&gt;Once a free energy minimum has been identified, locate the corresponding trajectory frame by matching its PC1 and PC2 coordinates against the original PCA projections.&lt;/p&gt;
+&lt;p&gt;For example, if the representative frame corresponds to 520 ps:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx trjconv -s step5.tpr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -f md_centered.xtc &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -o min_energy_conf.pdb &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -dump &lt;span class="m"&gt;520&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;For multiple free energy basins, extract representative conformations from each basin and compare their structural characteristics.&lt;/p&gt;
+&lt;p&gt;Potential analyses include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Ligand binding orientations.&lt;/li&gt;
+&lt;li&gt;Hydrogen-bond networks.&lt;/li&gt;
+&lt;li&gt;Protein–ligand interaction fingerprints.&lt;/li&gt;
+&lt;li&gt;Binding-pocket geometry.&lt;/li&gt;
+&lt;li&gt;Catalytically relevant distances.&lt;/li&gt;
+&lt;li&gt;Conformational changes in flexible protein regions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A representative structure from a highly populated basin is often more informative than simply selecting the final frame of a simulation.&lt;/p&gt;
+&lt;h2 id="9-important-considerations-for-enhanced-sampling"&gt;9. Important considerations for enhanced sampling&lt;/h2&gt;
+&lt;p&gt;For conventional equilibrium MD simulations, conformational probabilities can be estimated directly from sufficiently converged trajectory populations.&lt;/p&gt;
+&lt;p&gt;For biased simulations, including Gaussian accelerated Molecular Dynamics (GaMD), accelerated MD (aMD), and metadynamics, raw populations generally do not represent the unbiased Boltzmann distribution.&lt;/p&gt;
+&lt;p&gt;Appropriate reweighting is therefore required before reconstructing a thermodynamically meaningful free energy landscape.&lt;/p&gt;
+&lt;p&gt;For GaMD, this commonly involves cumulant expansion of the boost potential.&lt;/p&gt;
+&lt;p&gt;Without reweighting, the resulting landscape should be described as a biased conformational population landscape rather than an unbiased free energy surface.&lt;/p&gt;
+&lt;h2 id="conclusion"&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Combining PCA and free energy analysis provides a useful framework for understanding molecular conformational dynamics beyond conventional RMSD and RMSF analyses.&lt;/p&gt;
+&lt;p&gt;By identifying populated conformational basins and extracting representative structures, this approach connects trajectory statistics with structural and mechanistic interpretation.&lt;/p&gt;
+&lt;p&gt;Nevertheless, projected free energy landscapes remain dependent on sampling quality, collective variable selection, histogram resolution, and convergence. Apparent barriers should not automatically be interpreted as physical kinetic barriers.&lt;/p&gt;
+&lt;p&gt;The objective is not simply to generate an attractive free energy surface, but to understand which molecular states are accessible, how they differ structurally, and why they matter biologically.&lt;/p&gt;</description></item></channel></rss>
