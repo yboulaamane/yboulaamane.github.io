@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="355" viewBox="0 0 1000 355" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative energy correction</title>
+  <desc id="desc">An energy baseline of minus 8.0 and reference of minus 11.2 give a residual of minus 3.2 kilocalories per mole.</desc>
+  <defs>
+    <marker id="down" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5 0 9" fill="#8055b8"/></marker>
+    <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#1e293b}
+    .tick{font-size:15px;fill:#64748b}
+    .label{font-size:18px;font-weight:600}
+    .value{font-size:29px;font-weight:600}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="353" rx="18" fill="#fff" stroke="#e0e4eb"/>
+  <text x="34" y="33" class="tick">Energy (kcal/mol)</text>
+  <!-- scale: -6 at y=66, -8 at y=127, -10 at y=188, -12 at y=249 -->
+  <path d="M116 66V249" stroke="#a5adba" stroke-width="1.5"/>
+  <g stroke="#e7eaf0" stroke-width="1">
+    <path d="M116 66H949"/><path d="M116 127H949"/><path d="M116 188H949"/><path d="M116 249H949"/>
+  </g>
+  <g text-anchor="end" class="tick">
+    <text x="102" y="71">−6</text><text x="102" y="132">−8</text><text x="102" y="193">−10</text><text x="102" y="254">−12</text>
+  </g>
+  <path d="M154 127H394" stroke="#6399e9" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="274" cy="127" r="6" fill="#3972c4" stroke="#fff" stroke-width="2"/>
+  <text class="label" x="274" y="80" text-anchor="middle" fill="#3972c4">Baseline</text>
+  <text class="value" x="274" y="110" text-anchor="middle" style="fill:#3972c4">−8.0</text>
+  <path d="M664 224.6H904" stroke="#70b990" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="784" cy="224.6" r="6" fill="#31875b" stroke="#fff" stroke-width="2"/>
+  <text class="label" x="784" y="175" text-anchor="middle">Reference</text>
+  <text class="value" x="784" y="207" text-anchor="middle" style="fill:#31875b">−11.2</text>
+  <path d="M394 127H495M505 224.6H664" stroke="#bba9d5" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M500 134V218" stroke="#8055b8" stroke-width="2.5" marker-end="url(#down)"/>
+  <rect x="520" y="151" width="118" height="57" rx="9" fill="#f0ebfb" stroke="#d8c8ed"/>
+  <text x="579" y="170" class="tick" text-anchor="middle" style="fill:#7952a8">Residual</text>
+  <text x="579" y="193" text-anchor="middle" style="font-size:22px;font-weight:600;fill:#7952a8">−3.2</text>
+  <rect x="307" y="280" width="386" height="50" rx="10" fill="#f5f7fa" stroke="#e0e4eb"/>
+  <text x="500" y="312" text-anchor="middle" style="font-size:22px;font-weight:500;">−8.0 + (−3.2) = −11.2</text>
+</svg>

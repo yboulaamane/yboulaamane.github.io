@@ -1,4 +1,175 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Drug Discovery | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/drug-discovery/</link><atom:link href="https://yboulaamane.github.io/tags/drug-discovery/index.xml" rel="self" type="application/rss+xml"/><description>Drug Discovery</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Drug Discovery</title><link>https://yboulaamane.github.io/tags/drug-discovery/</link></image><item><title>SARscope</title><link>https://yboulaamane.github.io/project/sarscope/</link><pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/sarscope/</guid><description>&lt;p&gt;Explore structure–activity relationships using ChEMBL data. Curate potency measurements, map scaffolds and R-groups, identify activity cliffs and validate QSAR models in your browser.&lt;/p&gt;</description></item><item><title>BioLatent</title><link>https://yboulaamane.github.io/project/biolatent/</link><pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/biolatent/</guid><description>&lt;p&gt;An open-access registry, selection wizard, and interactive benchmark dashboard for chemical and biological vector representations. Indexes foundation models across five modalities: small molecules, proteins, complexes, chemical reactions, and nucleic acids, with a programmatic JSON API.&lt;/p&gt;</description></item><item><title>Assayer</title><link>https://yboulaamane.github.io/project/assayer/</link><pubDate>Sun, 13 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/assayer/</guid><description>&lt;p&gt;A curated catalogue of 3,973 tools for medicinal and computational chemistry, paired with 27 actionable protocols guiding step-by-step drug discovery workflows, target validation against UniProt, and real-time PDB structure prioritization.&lt;/p&gt;</description></item><item><title>Sorbent</title><link>https://yboulaamane.github.io/project/sorbent/</link><pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/sorbent/</guid><description>&lt;p&gt;A deterministic compound triage service for molecular libraries. Ranks, deduplicates, and flags structural liabilities from SMILES inputs using transparent, citable RDKit descriptors and published structural alert catalogs.&lt;/p&gt;</description></item><item><title>Awesome Drug Discovery</title><link>https://yboulaamane.github.io/project/awesomedrugdiscovery/</link><pubDate>Tue, 16 Jan 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/awesomedrugdiscovery/</guid><description>&lt;p&gt;A curated resource list of computational methods for drug discovery, covering molecular modeling tools, machine learning frameworks, databases, and open-source pipelines organized by application area.&lt;/p&gt;</description></item><item><title>Learn CADD</title><link>https://yboulaamane.github.io/project/learncadd/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/learncadd/</guid><description>&lt;p&gt;An interactive, visual, first-principles web guide to computer-aided drug design. Covers 18 modules across ligand-receptor binding, molecular docking, pharmacophore modeling, QSAR, molecular dynamics, generative design, and ADMET prediction, each with hands-on browser playgrounds.&lt;/p&gt;</description></item><item><title>Beyond Static Structures: Seven of the Most Challenging Proteins in Computational Chemistry</title><link>https://yboulaamane.github.io/blog/protein-modelling/</link><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/protein-modelling/</guid><description>&lt;p&gt;Protein size alone does not decide how hard a protein is to model. Conformational heterogeneity, coupling to the environment, chemical reactivity, and functional dynamics can make even a relatively small protein exceptionally challenging. A structure may show where the atoms are. It does not necessarily show which conformations are populated, how transitions occur, or how molecular recognition produces biological function.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Drug Discovery | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/drug-discovery/</link><atom:link href="https://yboulaamane.github.io/tags/drug-discovery/index.xml" rel="self" type="application/rss+xml"/><description>Drug Discovery</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Thu, 24 Dec 2026 09:56:00 +0100</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Drug Discovery</title><link>https://yboulaamane.github.io/tags/drug-discovery/</link></image><item><title>SARscope</title><link>https://yboulaamane.github.io/project/sarscope/</link><pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/sarscope/</guid><description>&lt;p&gt;Explore structure–activity relationships using ChEMBL data. Curate potency measurements, map scaffolds and R-groups, identify activity cliffs and validate QSAR models in your browser.&lt;/p&gt;</description></item><item><title>BioLatent</title><link>https://yboulaamane.github.io/project/biolatent/</link><pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/biolatent/</guid><description>&lt;p&gt;An open-access registry, selection wizard, and interactive benchmark dashboard for chemical and biological vector representations. Indexes foundation models across five modalities: small molecules, proteins, complexes, chemical reactions, and nucleic acids, with a programmatic JSON API.&lt;/p&gt;</description></item><item><title>Assayer</title><link>https://yboulaamane.github.io/project/assayer/</link><pubDate>Sun, 13 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/assayer/</guid><description>&lt;p&gt;A curated catalogue of 3,973 tools for medicinal and computational chemistry, paired with 27 actionable protocols guiding step-by-step drug discovery workflows, target validation against UniProt, and real-time PDB structure prioritization.&lt;/p&gt;</description></item><item><title>Sorbent</title><link>https://yboulaamane.github.io/project/sorbent/</link><pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/sorbent/</guid><description>&lt;p&gt;A deterministic compound triage service for molecular libraries. Ranks, deduplicates, and flags structural liabilities from SMILES inputs using transparent, citable RDKit descriptors and published structural alert catalogs.&lt;/p&gt;</description></item><item><title>Awesome Drug Discovery</title><link>https://yboulaamane.github.io/project/awesomedrugdiscovery/</link><pubDate>Tue, 16 Jan 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/awesomedrugdiscovery/</guid><description>&lt;p&gt;A curated resource list of computational methods for drug discovery, covering molecular modeling tools, machine learning frameworks, databases, and open-source pipelines organized by application area.&lt;/p&gt;</description></item><item><title>Learn CADD</title><link>https://yboulaamane.github.io/project/learncadd/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/learncadd/</guid><description>&lt;p&gt;An interactive, visual, first-principles web guide to computer-aided drug design. Covers 18 modules across ligand-receptor binding, molecular docking, pharmacophore modeling, QSAR, molecular dynamics, generative design, and ADMET prediction, each with hands-on browser playgrounds.&lt;/p&gt;</description></item><item><title>Delta machine learning: Learning what physics gets wrong</title><link>https://yboulaamane.github.io/blog/delta-machine-learning/</link><pubDate>Thu, 24 Dec 2026 09:56:00 +0100</pubDate><guid>https://yboulaamane.github.io/blog/delta-machine-learning/</guid><description>&lt;p&gt;&lt;em&gt;Why predicting the error of a computational method can be more useful than predicting the property itself.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;One of the problems we keep running into in computational chemistry is the trade-off between accuracy and computational cost. We can evaluate thousands of molecular structures using an approximate method, or spend considerably more resources obtaining higher-quality results for a smaller set.&lt;/p&gt;
+&lt;p&gt;Machine learning offers an interesting middle ground. Instead of asking a model to predict everything from scratch, we can give it a starting point: the prediction of an existing computational method.&lt;/p&gt;
+&lt;p&gt;The model then learns what that method gets wrong.&lt;/p&gt;
+&lt;p&gt;This is the idea behind &lt;strong&gt;delta machine learning (Δ-ML)&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id="learning-the-difference"&gt;Learning the difference&lt;/h2&gt;
+&lt;p&gt;In conventional machine learning, we train a model to predict a property $y$ directly from a representation $x$ of a chemical system. In delta learning, the target is instead the difference between a reference calculation and a cheaper baseline:&lt;/p&gt;
+$$
+\Delta y = y_{\mathrm{ref}} - y_{\mathrm{low}}
+$$&lt;p&gt;For a new molecule, the prediction becomes:&lt;/p&gt;
+$$
+\hat{y} = y_{\mathrm{low}} + f_\theta(x)
+$$&lt;p&gt;Here, $f_\theta(x)$ is the machine-learned correction. The reference method is needed to generate training labels, but not to make a prediction for every new structure.&lt;/p&gt;
+&lt;p&gt;
+&lt;figure &gt;
+&lt;div class="flex justify-center "&gt;
+&lt;div class="w-full" &gt;&lt;img alt="Training and inference in delta machine learning. Paired baseline and reference calculations form residual training labels; the trained model predicts a correction to the baseline for new structures."
+src="https://yboulaamane.github.io/blog/delta-machine-learning/figures/delta-learning-workflow.svg"
+loading="lazy" data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;Consider a simple example. A low-cost method predicts a molecular interaction energy of −8.0 kcal/mol, while a more accurate method gives −11.2 kcal/mol for the same system and energy definition.&lt;/p&gt;
+&lt;p&gt;The residual is −3.2 kcal/mol. Rather than learning the interaction energy directly, the model learns to predict that residual.&lt;/p&gt;
+&lt;p&gt;
+&lt;figure &gt;
+&lt;div class="flex justify-center "&gt;
+&lt;div class="w-full" &gt;&lt;img alt="Illustrative interaction energies: a baseline of minus 8.0 kcal per mole, a reference of minus 11.2, and the difference of minus 3.2."
+src="https://yboulaamane.github.io/blog/delta-machine-learning/figures/energy-correction.svg"
+loading="lazy" data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;The distinction may seem small, but it changes the learning problem. The baseline already encodes some of the physics; the model only needs to learn the discrepancy. In an ideal situation, that discrepancy is simpler and easier to learn than the full property.&lt;/p&gt;
+&lt;h2 id="from-quantum-chemistry-to-drug-discovery"&gt;From quantum chemistry to drug discovery&lt;/h2&gt;
+&lt;p&gt;Imagine wanting to calculate coupled-cluster-quality energies for thousands of molecular structures. Running CCSD(T) for every structure could be prohibitively expensive. We could instead obtain DFT energies for a large set and calculate coupled-cluster reference energies for a smaller, representative training subset.&lt;/p&gt;
+&lt;p&gt;The correction would be:&lt;/p&gt;
+$$
+\Delta E = E_{\mathrm{CCSD(T)}} - E_{\mathrm{DFT}}
+$$&lt;p&gt;Once trained, the model could approximate the coupled-cluster energies of new structures by correcting their DFT energies. Whether that approximation is reliable depends on the chemical space represented in the training data.&lt;/p&gt;
+&lt;p&gt;The same idea can be applied at different levels of molecular modelling.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Application&lt;/th&gt;
+&lt;th&gt;Baseline&lt;/th&gt;
+&lt;th&gt;Reference&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Electronic energies&lt;/td&gt;
+&lt;td&gt;DFT&lt;/td&gt;
+&lt;td&gt;CCSD(T)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Molecular properties&lt;/td&gt;
+&lt;td&gt;GFN2-xTB&lt;/td&gt;
+&lt;td&gt;DFT&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Molecular dynamics&lt;/td&gt;
+&lt;td&gt;Classical force field&lt;/td&gt;
+&lt;td&gt;Quantum mechanical potential&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Reaction barriers&lt;/td&gt;
+&lt;td&gt;Semiempirical methods&lt;/td&gt;
+&lt;td&gt;Higher-level quantum chemistry&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Binding affinity&lt;/td&gt;
+&lt;td&gt;Calibrated docking scores&lt;/td&gt;
+&lt;td&gt;Experimental binding free energies&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Relative binding affinity&lt;/td&gt;
+&lt;td&gt;MM/GBSA differences&lt;/td&gt;
+&lt;td&gt;Relative FEP free energies&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;In structure-based drug design, molecular docking already provides an inexpensive estimate of protein–ligand binding. Scoring functions, however, only approximate several important contributions to binding, including solvation, entropy, protein flexibility and conformational rearrangements.&lt;/p&gt;
+&lt;p&gt;Rather than training a neural network to predict affinity from scratch, we could use a calibrated scoring function as a starting point:&lt;/p&gt;
+$$
+\widehat{\Delta G}_{\mathrm{bind}}
+= S_{\mathrm{baseline}} + f_\theta(G)
+$$&lt;p&gt;Here, $G$ is a representation of the protein–ligand complex, for example a molecular interaction graph. The baseline must be on the same scale as the reference affinity before an additive correction is meaningful.&lt;/p&gt;
+&lt;p&gt;A graph neural network could learn systematic deviations associated with the local chemical environment, interaction geometry or binding-site features. It would not necessarily separate those errors into individual physical contributions, but it could potentially improve the overall prediction.&lt;/p&gt;
+&lt;p&gt;In other words, we would be learning a correction to an existing scoring function rather than replacing it entirely.&lt;/p&gt;
+&lt;h2 id="what-happens-when-proteins-are-flexible"&gt;What happens when proteins are flexible?&lt;/h2&gt;
+&lt;p&gt;This is a particularly interesting direction for protein targets that undergo substantial conformational rearrangements upon ligand binding.&lt;/p&gt;
+&lt;p&gt;An approach that combines enhanced molecular dynamics, ensemble docking and delta learning could use Gaussian accelerated molecular dynamics (GaMD) to generate receptor conformations. Ligands would be docked against representative structures, and the resulting protein–ligand complexes would provide both baseline scores and structural features.&lt;/p&gt;
+&lt;p&gt;A model could then combine information across the ensemble and learn a correction to a ligand-level baseline prediction.&lt;/p&gt;
+&lt;p&gt;
+&lt;figure &gt;
+&lt;div class="flex justify-center "&gt;
+&lt;div class="w-full" &gt;&lt;img alt="A proposed ensemble delta-learning framework. Structures from GaMD are docked and represented as molecular graphs; baseline scores and structural features are aggregated at ligand level before learning a correction against a matched reference affinity."
+src="https://yboulaamane.github.io/blog/delta-machine-learning/figures/ensemble-delta-learning.svg"
+loading="lazy" data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;This is not as simple as computing a correction for each docking pose. Experimental binding free energy is an ensemble-level thermodynamic property, whereas a docking score describes an approximate assessment of an individual pose. Relative FEP also produces free-energy differences between ligands, rather than individual pose energies.&lt;/p&gt;
+&lt;p&gt;The reference target, the baseline and the method used to combine conformations must therefore be defined consistently. A weighted average of docking scores is not automatically a binding free energy, and no single aggregation scheme can be assumed to reproduce the underlying thermodynamics.&lt;/p&gt;
+&lt;p&gt;If done carefully, however, this framework could allow a model to benefit from conformational sampling while learning the systematic limitations of an inexpensive scoring method.&lt;/p&gt;
+&lt;h2 id="is-delta-learning-always-better"&gt;Is delta learning always better?&lt;/h2&gt;
+&lt;p&gt;Not necessarily.&lt;/p&gt;
+&lt;p&gt;If the baseline is poorly correlated with the reference property, the correction may be just as difficult to learn as the property itself. The model can also inherit biases from the baseline or fail when applied outside the chemical space represented during training.&lt;/p&gt;
+&lt;p&gt;The most informative comparison would therefore include three models: the uncorrected baseline, a direct machine learning model and a delta learning model.&lt;/p&gt;
+&lt;p&gt;All three should be evaluated on the same data splits, with particular attention to unseen chemical scaffolds, and, for claims of cross-target transferability, unseen protein targets.&lt;/p&gt;
+&lt;p&gt;The question is not simply whether the correction improves predictions on a random test set, but whether it improves predictions for chemical systems the model has never encountered.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;What I find compelling about delta machine learning is that it provides a way to build on physical models rather than discarding them. We can retain a computationally efficient approximation, use high-quality data where it matters most, and let machine learning address the remaining discrepancy.&lt;/p&gt;
+&lt;p&gt;Perhaps the most useful role of AI in computational chemistry is not always to replace our physical models, but to learn where they fall short.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Keep the physics. Learn the error.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Further reading:&lt;/em&gt; Ramakrishnan, R. et al. (2015).
+. &lt;em&gt;Journal of Chemical Theory and Computation&lt;/em&gt;, 11, 2087–2096.&lt;/p&gt;</description></item><item><title>Mixing molecular embeddings: why one representation may not be enough</title><link>https://yboulaamane.github.io/blog/mixing-molecular-embeddings/</link><pubDate>Thu, 24 Dec 2026 09:55:00 +0100</pubDate><guid>https://yboulaamane.github.io/blog/mixing-molecular-embeddings/</guid><description>&lt;p&gt;&lt;em&gt;What multimodal learning tells us about representing molecules for drug discovery.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;One of the interesting things about machine learning in chemistry is that a molecule does not have a single obvious representation. We can describe it as a SMILES string, as a graph of atoms and bonds, as a three-dimensional structure, or through a set of physicochemical descriptors. All of these describe the same molecule, but they make different information easier for a learning algorithm to access.&lt;/p&gt;
+&lt;p&gt;This raises a fairly natural question: rather than trying to find the best molecular representation, why not use several of them together?&lt;/p&gt;
+&lt;p&gt;The idea is sometimes loosely described as a &amp;ldquo;mixture of embeddings&amp;rdquo;, although the established terms are &lt;strong&gt;embedding fusion&lt;/strong&gt;, &lt;strong&gt;multimodal molecular learning&lt;/strong&gt;, and &lt;strong&gt;multi-view representation learning&lt;/strong&gt;. It is not a new idea, but the availability of pretrained molecular foundation models makes it increasingly practical.&lt;/p&gt;
+&lt;h2 id="what-does-each-representation-bring-to-the-table"&gt;What does each representation bring to the table?&lt;/h2&gt;
+&lt;p&gt;Consider a small molecule whose binding affinity we want to predict. A SMILES-based language model encodes patterns learned from chemical strings. A graph neural network learns features based on connectivity and atomic environments. A 3D model can account for spatial relationships and conformational geometry. Conventional descriptors directly encode properties such as polarity, lipophilicity and molecular size.&lt;/p&gt;
+&lt;p&gt;A SMILES string and a molecular graph may encode much of the same chemical information. Their respective neural networks, however, have different inductive biases: they learn to organize that information differently. A 3D representation additionally provides a particular geometry, which connectivity alone does not specify.&lt;/p&gt;
+&lt;p&gt;Rather than asking a single model to learn every relevant property of a molecule, we can combine the representations it obtains from several encoders. In the simplest implementation, the pretrained encoders can remain frozen while a small downstream model learns to make predictions.&lt;/p&gt;
+&lt;p&gt;This is not entirely different from what cheminformaticians have been doing for years with combinations of fingerprints and descriptors. In 2019,
+investigated a hybrid model that combined graph-based learned features with conventional descriptors. More recently,
+combined molecular graph and SMILES representations in a neural fusion architecture.&lt;/p&gt;
+&lt;p&gt;What has changed is that we now have a growing collection of pretrained encoders that can be used as building blocks.&lt;/p&gt;
+&lt;h2 id="how-should-we-combine-them"&gt;How should we combine them?&lt;/h2&gt;
+&lt;p&gt;Suppose we obtain an embedding from a SMILES model, a graph neural network, and a 3D molecular model.&lt;/p&gt;
+&lt;p&gt;A straightforward strategy is concatenation:&lt;/p&gt;
+$$
+z = [e_{\mathrm{SMILES}} \; \Vert \; e_{\mathrm{graph}} \; \Vert \; e_{\mathrm{3D}}]
+$$&lt;p&gt;We pass this combined vector to a neural network and let the prediction head learn which features are useful. This is a form of intermediate fusion.&lt;/p&gt;
+&lt;p&gt;Another possibility is to train a separate predictive model for each representation and combine their predictions, perhaps by averaging. This is called late fusion. It does not construct a single fused embedding, but it addresses a similar practical question: how can we benefit from several representations?&lt;/p&gt;
+&lt;p&gt;A more interesting approach is to let the model choose how much it relies on each representation for each molecule. A gating network could assign different weights to different embeddings:&lt;/p&gt;
+$$
+z(x) = \sum_{i=1}^{N} \alpha_i(x) P_i(e_i(x)),
+\qquad \sum_i \alpha_i(x)=1,\quad \alpha_i(x)\geq0.
+$$&lt;p&gt;Here, $P_i$ represents a learned projection into a common latent space. This matters because even embeddings of the same dimensionality need not have semantically aligned coordinates. Simply averaging the original vectors is not necessarily meaningful.&lt;/p&gt;
+&lt;p&gt;The weights are generated by the gating network, which can use the input and its representations to adapt the mixture. The intuition is that a particular molecular representation might be useful for one compound or task, but less informative for another.&lt;/p&gt;
+&lt;p&gt;This is related to mixture-of-experts (MoE) architectures, though embedding fusion and MoE are not synonymous. An MoE generally routes inputs through specialized networks, while adaptive embedding fusion can simply weight representations that have already been computed.&lt;/p&gt;
+&lt;p&gt;In fact,
+proposed MoL-MoE, combining SMILES, SELFIES and graph-based latent representations with 12 experts. Their routing analysis demonstrated that expert usage varied across molecular property prediction tasks.&lt;/p&gt;
+&lt;h2 id="do-more-embeddings-actually-improve-prediction"&gt;Do more embeddings actually improve prediction?&lt;/h2&gt;
+&lt;p&gt;This is probably the most important question, since adding more representations also adds complexity.&lt;/p&gt;
+&lt;p&gt;A 2026 study published in &lt;em&gt;Nature Communications&lt;/em&gt;,
+, explored this systematically through 6,039 experiments involving 1,467 models, seven molecular encoders and a range of drug–target interaction and ADMET benchmarks.&lt;/p&gt;
+&lt;p&gt;Combining representations generally helped, but the fusion strategy mattered. Ensembles of individual models performed particularly well, with late fusion often outperforming intermediate fusion. No single combination was consistently best for every benchmark, and maximizing the number of modalities was not always optimal.&lt;/p&gt;
+&lt;p&gt;I find this particularly interesting because it challenges the assumption that a more sophisticated neural architecture is necessarily a better solution. Before building a large multimodal model with attention mechanisms and gating networks, it may be worth checking whether a simple ensemble already achieves the same result.&lt;/p&gt;
+&lt;p&gt;There is also a risk that different embeddings capture largely redundant information. Combining ChemBERTa and MolFormer, for instance, might exploit differences in pretraining and architecture, but both start from molecular strings. A useful additional representation should contribute something relevant beyond what the existing model already learns.&lt;/p&gt;
+&lt;h2 id="could-we-go-beyond-static-molecular-representations"&gt;Could we go beyond static molecular representations?&lt;/h2&gt;
+&lt;p&gt;For structure-based drug discovery, I think an interesting extension would be to combine molecular embeddings with representations of protein flexibility.&lt;/p&gt;
+&lt;p&gt;Consider a flexible enzyme such as CYP3A4. Two ligands might bind preferentially to different receptor conformations, and a single protein structure may not provide enough information to model both of them.&lt;/p&gt;
+&lt;p&gt;An architecture could combine ligand embeddings, a protein language model embedding, geometric representations of receptor conformations sampled through molecular dynamics, and pose-specific protein–ligand interaction features.&lt;/p&gt;
+&lt;p&gt;Rather than averaging the receptor conformations indiscriminately, we could learn a ligand-conditioned weighting of their embeddings. The model might assign greater predictive importance to conformations that are compatible with a particular ligand.&lt;/p&gt;
+&lt;p&gt;We could also use these combined representations in a delta-learning model, training it to correct a conventional scoring function against experimentally measured binding affinities (with compatible units and a consistent definition of the target).&lt;/p&gt;
+&lt;p&gt;This is a research hypothesis, not a demonstrated improvement. Learned attention weights are not necessarily equilibrium conformational populations or physical probabilities of binding. A convincing evaluation would need to compare against the same single-structure model, ensemble docking, individual embeddings, simple concatenation, and prediction-level ensembles. Testing on unseen scaffolds and, for transferable models, held-out protein targets would be particularly important.&lt;/p&gt;
+&lt;h2 id="final-thoughts"&gt;Final thoughts&lt;/h2&gt;
+&lt;p&gt;Perhaps the interesting question is no longer which molecular foundation model produces the best embedding. It is which pieces of information a particular prediction actually requires, and which combination of models can provide them reliably.&lt;/p&gt;
+&lt;p&gt;Embedding fusion is already established in molecular machine learning. What remains open is how to design combinations of representations that contribute genuinely complementary information, generalize beyond the chemical space seen during training, and are worth the additional computational cost.&lt;/p&gt;
+&lt;p&gt;In drug discovery, where a prediction may depend on molecular structure, protein environment and conformational dynamics, that seems like a question worth exploring.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="further-reading"&gt;Further reading&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Yang, K. et al. (2019).
+. &lt;em&gt;Journal of Chemical Information and Modeling&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;Wu, J. et al. (2023).
+. &lt;em&gt;Computers in Biology and Medicine&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;Soares, E. et al. (2025).
+. &lt;em&gt;Machine Learning: Science and Technology&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;Martínez Galindo, M. et al. (2026).
+. &lt;em&gt;Nature Communications&lt;/em&gt;.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>Beyond Static Structures: Seven of the Most Challenging Proteins in Computational Chemistry</title><link>https://yboulaamane.github.io/blog/protein-modelling/</link><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/protein-modelling/</guid><description>&lt;p&gt;Protein size alone does not decide how hard a protein is to model. Conformational heterogeneity, coupling to the environment, chemical reactivity, and functional dynamics can make even a relatively small protein exceptionally challenging. A structure may show where the atoms are. It does not necessarily show which conformations are populated, how transitions occur, or how molecular recognition produces biological function.&lt;/p&gt;
 &lt;p&gt;The seven examples below illustrate distinct bottlenecks in computational chemistry, and they are not an objective ranking. All figures are conceptual vector schematics, not experimentally derived structures or simulation results.&lt;/p&gt;
 &lt;h2 id="1-piezo1-gating-is-coupled-to-the-membrane"&gt;1. Piezo1 gating is coupled to the membrane&lt;/h2&gt;
 &lt;figure style="margin:1.5rem auto;max-width:740px"&gt;

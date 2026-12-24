@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed ensemble delta learning for flexible proteins</title>
+  <desc id="desc">GaMD receptor conformations are docked independently to produce baseline scores and complex graphs. Features and a baseline are aggregated for a single ligand. Reference affinity trains the residual model, yielding a corrected ligand-level affinity.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8" fill="#828b99"/></marker>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#1e293b}
+      .label{font-size:19px;font-weight:600}
+      .sub{font-size:14px;fill:#64748b}
+      .mini{font-size:13px;fill:#657284}
+      .link{fill:none;stroke:#828b99;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+      .receptor{fill:#eaf2fe;stroke:#8fb4ea;stroke-width:1.8}
+      .ligand{fill:none;stroke:#c18c40;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="448" rx="18" fill="#fff" stroke="#e0e4eb"/>
+  <text class="label" x="172" y="38" text-anchor="middle">GaMD ensemble</text>
+  <text class="sub" x="172" y="58" text-anchor="middle">Receptor conformations</text>
+  <text class="label" x="478" y="38" text-anchor="middle">Ensemble docking</text>
+  <text class="sub" x="478" y="58" text-anchor="middle">Scores and complex graphs</text>
+  <!-- conformations, intentionally schematic -->
+  <g transform="translate(30 82)">
+    <rect width="284" height="91" rx="11" fill="#fafbfc" stroke="#e1e5eb"/>
+    <path class="receptor" d="M26 45C18 24 48 10 69 14S116 10 134 22C150 30 134 44 117 44C105 44 106 59 125 64C141 68 123 77 103 77L60 77C38 77 33 65 26 45Z"/>
+    <text class="label" x="153" y="52">Conformer 1</text>
+  </g>
+  <g transform="translate(30 189)">
+    <rect width="284" height="91" rx="11" fill="#fafbfc" stroke="#e1e5eb"/>
+    <path class="receptor" d="M26 44C19 25 43 12 70 14C96 10 126 11 139 28C149 41 130 40 114 44C100 49 103 66 121 67C138 72 122 78 102 78L60 77C38 77 30 62 26 44Z"/>
+    <text class="label" x="153" y="52">Conformer 2</text>
+  </g>
+  <g transform="translate(30 296)">
+    <rect width="284" height="91" rx="11" fill="#fafbfc" stroke="#e1e5eb"/>
+    <path class="receptor" d="M26 46C20 26 44 11 67 15C89 12 123 18 137 29C144 37 127 48 109 51C95 55 113 69 129 65C142 62 124 78 102 78L60 77C39 77 33 66 26 46Z"/>
+    <text class="label" x="153" y="52">Conformer 3</text>
+  </g>
+  <!-- docked states -->
+  <g transform="translate(364 82)">
+    <rect width="228" height="91" rx="11" fill="#fafbfc" stroke="#e1e5eb"/>
+    <path class="receptor" d="M18 45C11 24 40 10 61 14S105 10 123 22C139 30 124 44 107 44C95 44 96 59 115 64C131 68 113 77 93 77L50 77C28 77 25 65 18 45Z"/>
+    <path class="ligand" d="M101 51L115 46L127 54L121 66L107 66Z M127 54L144 51"/>
+    <text class="label" x="158" y="52">S₁, G₁</text>
+  </g>
+  <g transform="translate(364 189)">
+    <rect width="228" height="91" rx="11" fill="#fafbfc" stroke="#e1e5eb"/>
+    <path class="receptor" d="M18 44C11 25 35 12 62 14C88 10 118 11 131 28C141 41 122 40 106 44C92 49 95 66 113 67C130 72 114 78 94 78L52 77C30 77 22 62 18 44Z"/>
+    <path class="ligand" d="M99 50L113 45L125 53L119 65L105 65Z M125 53L142 50"/>
+    <text class="label" x="158" y="52">S₂, G₂</text>
+  </g>
+  <g transform="translate(364 296)">
+    <rect width="228" height="91" rx="11" fill="#fafbfc" stroke="#e1e5eb"/>
+    <path class="receptor" d="M18 46C12 26 36 11 59 15C81 12 115 18 129 29C136 37 119 48 101 51C87 55 105 69 121 65C134 62 116 78 94 78L52 77C31 77 25 66 18 46Z"/>
+    <path class="ligand" d="M98 54L112 49L124 57L118 69L104 69Z M124 57L141 54"/>
+    <text class="label" x="158" y="52">S₃, G₃</text>
+  </g>
+  <path class="link" d="M314 127.5H354"/><path class="link" d="M314 234.5H354"/><path class="link" d="M314 341.5H354"/>
+  <!-- aggregation -->
+  <path d="M592 127.5H625V234.5M592 341.5H625V234.5" fill="none" stroke="#828b99" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="link" d="M592 234.5H647"/>
+  <rect x="655" y="199" width="315" height="71" rx="12" fill="#eaf2fe" stroke="#a9c5f4"/>
+  <text class="label" x="812.5" y="227" text-anchor="middle">Ligand-level aggregation</text>
+  <text class="sub" x="812.5" y="248" text-anchor="middle">Baseline + ensemble features</text>
+  <rect x="655" y="82" width="315" height="67" rx="12" fill="#edf7f1" stroke="#b3dbc1"/>
+  <text class="label" x="812.5" y="107" text-anchor="middle">Matched reference affinity</text>
+  <text class="sub" x="812.5" y="129" text-anchor="middle">Experimental ΔG or appropriate FEP label</text>
+  <path d="M970 115H985V314H978" fill="none" stroke="#828b99" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <path class="link" d="M812.5 270V291"/>
+  <rect x="655" y="292" width="315" height="59" rx="12" fill="#f0ebfb" stroke="#cdb9ed"/>
+  <text class="label" x="812.5" y="316" text-anchor="middle">Δ-GNN correction</text>
+  <text class="sub" x="812.5" y="336" text-anchor="middle">Learn reference − baseline</text>
+  <path class="link" d="M812.5 351V374"/>
+  <rect x="655" y="375" width="315" height="47" rx="12" fill="#edf7f1" stroke="#b3dbc1"/>
+  <text class="label" x="812.5" y="405" text-anchor="middle">Corrected affinity</text>
+  <path d="M33 416H61" stroke="#828b99" stroke-width="1.5" stroke-dasharray="4 4"/><text class="mini" x="70" y="421">Reference used for training only</text>
+</svg>
