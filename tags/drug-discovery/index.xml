@@ -85,7 +85,8 @@ $$
 = S_{\mathrm{baseline}} + f_\theta(G)
 $$&lt;p&gt;Here, $G$ is a representation of the protein–ligand complex, for example a molecular interaction graph. The baseline must be on the same scale as the reference affinity before an additive correction is meaningful.&lt;/p&gt;
 &lt;p&gt;A graph neural network could learn systematic deviations associated with the local chemical environment, interaction geometry or binding-site features. It would not necessarily separate those errors into individual physical contributions, but it could potentially improve the overall prediction.&lt;/p&gt;
-&lt;p&gt;In other words, we would be learning a correction to an existing scoring function rather than replacing it entirely.&lt;/p&gt;
+&lt;p&gt;ΔVinaRF20 is a published example of this approach. Wang and Zhang converted the AutoDock Vina score to the pKd scale, then trained a random forest on 20 protein–ligand descriptors to predict the residual. They evaluated the corrected score on the CASF-2007 and CASF-2013 benchmarks.
+.&lt;/p&gt;
 &lt;h2 id="what-happens-when-proteins-are-flexible"&gt;What happens when proteins are flexible?&lt;/h2&gt;
 &lt;p&gt;This is a particularly interesting direction for protein targets that undergo substantial conformational rearrangements upon ligand binding.&lt;/p&gt;
 &lt;p&gt;An approach that combines enhanced molecular dynamics, ensemble docking and delta learning could use Gaussian accelerated molecular dynamics (GaMD) to generate receptor conformations. Ligands would be docked against representative structures, and the resulting protein–ligand complexes would provide both baseline scores and structural features.&lt;/p&gt;
