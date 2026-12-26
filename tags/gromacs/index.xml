@@ -1,4 +1,191 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GROMACS | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/gromacs/</link><atom:link href="https://yboulaamane.github.io/tags/gromacs/index.xml" rel="self" type="application/rss+xml"/><description>GROMACS</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Fri, 20 Mar 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>GROMACS</title><link>https://yboulaamane.github.io/tags/gromacs/</link></image><item><title>Mapping Molecular Free Energy Landscapes Using PCA and GROMACS</title><link>https://yboulaamane.github.io/blog/mapping-molecular-free-energy-landscapes-using-pca-and-gromacs/</link><pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/mapping-molecular-free-energy-landscapes-using-pca-and-gromacs/</guid><description>&lt;p&gt;Molecular dynamics (MD) simulations generate thousands of conformations, but identifying the most relevant molecular states from these trajectories is not always straightforward.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GROMACS | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/gromacs/</link><atom:link href="https://yboulaamane.github.io/tags/gromacs/index.xml" rel="self" type="application/rss+xml"/><description>GROMACS</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Wed, 11 Sep 2024 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>GROMACS</title><link>https://yboulaamane.github.io/tags/gromacs/</link></image><item><title>Step-by-Step MD Simulation of a Protein–Ligand Complex with GROMACS</title><link>https://yboulaamane.github.io/blog/an-in-depth-guide-to-md-simulation-and-analysis-of-a-protein-ligand-complex/</link><pubDate>Wed, 11 Sep 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/an-in-depth-guide-to-md-simulation-and-analysis-of-a-protein-ligand-complex/</guid><description>&lt;p&gt;This is a recorded CHARMM36 recipe, not a universal GROMACS map. The protein uses CHARMM36, the ligand uses CGenFF, and the write-up calls the solvent TIP3P. The commands below are the ones to copy. Menu numbers and index groups belong to the system they were answered on.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;em.mdp&lt;/code&gt;, &lt;code&gt;nvt.mdp&lt;/code&gt;, &lt;code&gt;npt.mdp&lt;/code&gt;, and &lt;code&gt;md.mdp&lt;/code&gt; are not in this note. The production run is the 100 ns job written as &lt;code&gt;md_0_100&lt;/code&gt;. Ions use the short &lt;code&gt;ions.mdp&lt;/code&gt; that is included.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 640 520" role="img" aria-labelledby="gmx-pipe-title gmx-pipe-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="gmx-pipe-title"&gt;CHARMM36 protein-ligand setup through production&lt;/title&gt;
+&lt;desc id="gmx-pipe-desc"&gt;Nine stages: fix the PDB, build the protein topology, parameterize the ligand with CGenFF, merge, solvate and add ions, minimize, NVT, NPT, then a 100 ns production run named md_0_100.&lt;/desc&gt;
+&lt;defs&gt;
+&lt;marker id="arrow-gmx-pipe" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
+&lt;/defs&gt;
+&lt;g fill="none" stroke-width="2"&gt;
+&lt;rect x="28" y="64" width="180" height="64" rx="12" fill="#2f80ed" fill-opacity="0.10" stroke="#2f80ed"/&gt;
+&lt;rect x="230" y="64" width="180" height="64" rx="12" fill="#9b51e0" fill-opacity="0.10" stroke="#9b51e0"/&gt;
+&lt;rect x="432" y="64" width="180" height="64" rx="12" fill="#f2994a" fill-opacity="0.10" stroke="#f2994a"/&gt;
+&lt;rect x="28" y="168" width="180" height="64" rx="12" fill="#27ae60" fill-opacity="0.10" stroke="#27ae60"/&gt;
+&lt;rect x="230" y="168" width="180" height="64" rx="12" fill="#2f80ed" fill-opacity="0.10" stroke="#2f80ed"/&gt;
+&lt;rect x="432" y="168" width="180" height="64" rx="12" fill="#9b51e0" fill-opacity="0.10" stroke="#9b51e0"/&gt;
+&lt;rect x="28" y="292" width="180" height="64" rx="12" fill="#f2994a" fill-opacity="0.10" stroke="#f2994a"/&gt;
+&lt;rect x="230" y="292" width="180" height="64" rx="12" fill="#27ae60" fill-opacity="0.10" stroke="#27ae60"/&gt;
+&lt;rect x="432" y="292" width="180" height="64" rx="12" fill="#2f80ed" fill-opacity="0.10" stroke="#2f80ed"/&gt;
+&lt;path d="M208 96 L222 96" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;path d="M410 96 L424 96" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;path d="M522 128 L522 148 L118 148 L118 160" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;path d="M208 200 L222 200" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;path d="M410 200 L424 200" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;path d="M522 232 L522 256 L118 256 L118 284" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;path d="M208 324 L222 324" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;path d="M410 324 L424 324" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
+&lt;/g&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;text x="320" y="36" font-size="22" font-weight="700"&gt;One system, nine stages&lt;/text&gt;
+&lt;text x="118" y="92" font-size="16" font-weight="700"&gt;Fix the PDB&lt;/text&gt;
+&lt;text x="118" y="114" font-size="14"&gt;pdbfixer&lt;/text&gt;
+&lt;text x="320" y="92" font-size="16" font-weight="700"&gt;Protein topology&lt;/text&gt;
+&lt;text x="320" y="114" font-size="14"&gt;pdb2gmx&lt;/text&gt;
+&lt;text x="522" y="92" font-size="16" font-weight="700"&gt;Ligand&lt;/text&gt;
+&lt;text x="522" y="114" font-size="14"&gt;CGenFF&lt;/text&gt;
+&lt;text x="118" y="196" font-size="16" font-weight="700"&gt;Merge&lt;/text&gt;
+&lt;text x="118" y="218" font-size="14"&gt;complex.gro&lt;/text&gt;
+&lt;text x="320" y="196" font-size="16" font-weight="700"&gt;Solvate, ions&lt;/text&gt;
+&lt;text x="320" y="218" font-size="14"&gt;1.4 nm, 0.15 M&lt;/text&gt;
+&lt;text x="522" y="196" font-size="16" font-weight="700"&gt;Minimize&lt;/text&gt;
+&lt;text x="522" y="218" font-size="14"&gt;em.mdp&lt;/text&gt;
+&lt;text x="118" y="320" font-size="16" font-weight="700"&gt;NVT&lt;/text&gt;
+&lt;text x="118" y="342" font-size="14"&gt;300 K&lt;/text&gt;
+&lt;text x="320" y="320" font-size="16" font-weight="700"&gt;NPT&lt;/text&gt;
+&lt;text x="320" y="342" font-size="14"&gt;Parrinello–Rahman&lt;/text&gt;
+&lt;text x="522" y="320" font-size="16" font-weight="700"&gt;100 ns&lt;/text&gt;
+&lt;text x="522" y="342" font-size="14"&gt;md_0_100&lt;/text&gt;
+&lt;text x="320" y="420" font-size="16" font-weight="700"&gt;Index groups are local&lt;/text&gt;
+&lt;text x="320" y="448" font-size="15"&gt;genion answered 15. The complex group was 1 | 13.&lt;/text&gt;
+&lt;text x="320" y="476" font-size="15"&gt;Read the menu on your build before reusing either.&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; The box is cubic with a 1.4 nm buffer, and the salt command is 0.15 M NaCl. Group 15 at the ion step and &lt;code&gt;1 | 13&lt;/code&gt; in &lt;code&gt;make_ndx&lt;/code&gt; are the answers printed for this system. Solvation uses &lt;code&gt;spc216.gro&lt;/code&gt; even though the force field named here is CHARMM36 with TIP3P. That coordinate file is left as written.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="0-repair-the-pdb"&gt;0. Repair the PDB&lt;/h2&gt;
+&lt;p&gt;Missing atoms get filled before the force field sees the file.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;conda activate pdbfixer
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pdbfixer protein.pdb --output&lt;span class="o"&gt;=&lt;/span&gt;protein_fixed.pdb
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="1-separate-the-ligand"&gt;1. Separate the ligand&lt;/h2&gt;
+&lt;p&gt;Unknown residues and cofactors should not go through &lt;code&gt;pdb2gmx&lt;/code&gt; as part of the protein. Two variants are recorded. One pulls &lt;code&gt;UNK&lt;/code&gt; only. The other also drops &lt;code&gt;FAD&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;grep UNK protein.pdb &amp;gt; unk.pdb
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;grep -v &lt;span class="s2"&gt;&amp;#34;UNK&amp;#34;&lt;/span&gt; protein.pdb &amp;gt; clean.pdb
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;grep -v -e &lt;span class="s2"&gt;&amp;#34;UNK&amp;#34;&lt;/span&gt; -e &lt;span class="s2"&gt;&amp;#34;FAD&amp;#34;&lt;/span&gt; protein_fixed.pdb &amp;gt; clean.pdb
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;conda activate pdbfixer
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pdbfixer clean.pdb --output&lt;span class="o"&gt;=&lt;/span&gt;clean.pdb
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="2-protein-topology"&gt;2. Protein topology&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;pdb2gmx&lt;/code&gt; is run with &lt;code&gt;-ter&lt;/code&gt; and &lt;code&gt;-ignh&lt;/code&gt;. The six lines are the menu answers recorded for this CHARMM36 setup. On another GROMACS build the same digit can be a different force field or a different terminus. Read the menu.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx pdb2gmx -f clean.pdb -o processed.gro -ter -ignh &lt;span class="s"&gt;&amp;lt;&amp;lt; EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;1
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;1
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="3-ligand-mol2"&gt;3. Ligand MOL2&lt;/h2&gt;
+&lt;p&gt;Hydrogens are added and a 3D guess is generated. The &lt;code&gt;sed&lt;/code&gt; line sets the residue name to &lt;code&gt;UNK&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;obabel unk.pdb -O unk.mol2 --addh --gen3d
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;2s/.*/UNK/; s/UNK1/UNK/g&amp;#39;&lt;/span&gt; unk.mol2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="4-bond-order-in-the-mol2"&gt;4. Bond order in the MOL2&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;perl sort_mol2_bonds.pl unk.mol2 unk_fix.mol2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="5-cgenff"&gt;5. CGenFF&lt;/h2&gt;
+&lt;p&gt;The binary path is the one used on this machine. The conversion script targets &lt;code&gt;charmm36-jul2022.ff&lt;/code&gt;. Penalty scores in the CGenFF log are a reason to stop. This recipe does not inspect them for you.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;~/mdrun/silcsbio.2024.1/cgenff/cgenff unk_fix.mol2 -f unk.str
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;chmod +x cgenff_charmm2gmx.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;conda activate cgenff
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;python cgenff_charmm2gmx.py UNK unk_fix.mol2 unk.str charmm36-jul2022.ff
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rm cgenff_charmm2gmx.py
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="6-ligand-coordinates-as-gro"&gt;6. Ligand coordinates as GRO&lt;/h2&gt;
+&lt;p&gt;The next step expects &lt;code&gt;unk_ini.pdb&lt;/code&gt; and, when a cofactor is present, &lt;code&gt;fad_ini.pdb&lt;/code&gt;. The command that writes those two names is not in this note. The MOL2 above is the file that went to CGenFF.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx editconf -f unk_ini.pdb -o unk.gro
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx editconf -f fad_ini.pdb -o fad.gro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="7-merge-into-one-gro"&gt;7. Merge into one GRO&lt;/h2&gt;
+&lt;p&gt;Protein plus ligand. The second line of a GRO file is the atom count, so it is rewritten after the append. The box line is dropped from the protein file and a blank box line is added back at the end.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp processed.gro complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sed -i &lt;span class="s1"&gt;&amp;#39;$d&amp;#39;&lt;/span&gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; tail -n +3 unk.gro &amp;gt;&amp;gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34; &amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; complex.gro
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num1&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; complex.gro&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num2&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; unk.gro&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;sum&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$((&lt;/span&gt;num1 &lt;span class="o"&gt;+&lt;/span&gt; num2&lt;span class="k"&gt;))&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s2"&gt;&amp;#34;2s/.*/ &lt;/span&gt;&lt;span class="nv"&gt;$sum&lt;/span&gt;&lt;span class="s2"&gt;/&amp;#34;&lt;/span&gt; complex.gro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Protein plus FAD plus UNK:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp processed.gro complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;$d&amp;#39;&lt;/span&gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tail -n +3 fad.gro &amp;gt;&amp;gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tail -n +3 unk.gro &amp;gt;&amp;gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34; &amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; complex.gro
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num1&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; processed.gro&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num2&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; fad.gro&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num3&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; unk.gro&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;sum&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$((&lt;/span&gt;num1 &lt;span class="o"&gt;+&lt;/span&gt; num2 &lt;span class="o"&gt;+&lt;/span&gt; num3&lt;span class="k"&gt;))&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s2"&gt;&amp;#34;2s/.*/ &lt;/span&gt;&lt;span class="nv"&gt;$sum&lt;/span&gt;&lt;span class="s2"&gt;/&amp;#34;&lt;/span&gt; complex.gro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="8-topology-includes"&gt;8. Topology includes&lt;/h2&gt;
+&lt;p&gt;These &lt;code&gt;sed&lt;/code&gt; edits are brittle. They assume the CHARMM36 comments and the molecule name &lt;code&gt;Protein_chain_A&lt;/code&gt; are still in &lt;code&gt;topol.top&lt;/code&gt;. Open the topology after they run.&lt;/p&gt;
+&lt;p&gt;Ligand only:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include Position restraint file/{:a;N;/#endif/!ba;s/\n#endif\n/\n#endif/;s/#endif/#endif\n\n; Include ligand topology\n#include &amp;#34;unk.itp&amp;#34;/}&amp;#39;&lt;/span&gt; topol.top
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include forcefield parameters/{:a;N;/#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;/!ba;s/#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;/&amp;amp;\n\n; Include ligand parameters\n#include &amp;#34;unk.prm&amp;#34;/}&amp;#39;&lt;/span&gt; topol.top
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/\[ molecules \]/,/Protein_chain_A/ {/Protein_chain_A/ a\\nUNK 1\n}&amp;#39;&lt;/span&gt; topol.top
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;FAD and UNK:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include Position restraint file/{:a;N;/#endif/!ba;s/#endif/#endif\n\n; Include ligand topologies\n#include &amp;#34;fad.itp&amp;#34;\n#include &amp;#34;unk.itp&amp;#34;/}&amp;#39;&lt;/span&gt; topol.top
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include forcefield parameters/{:a;N;/#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;/!ba;s|#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;|&amp;amp;\n\n; Include ligand parameters\n#include &amp;#34;fad.prm&amp;#34;\n#include &amp;#34;unk.prm&amp;#34;|}&amp;#39;&lt;/span&gt; topol.top
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/\[ molecules \]/,/Protein_chain_A/ {/Protein_chain_A/ a\\nFAD 1\\nUNK 1\n}&amp;#39;&lt;/span&gt; topol.top
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="9-box-and-solvent"&gt;9. Box and solvent&lt;/h2&gt;
+&lt;p&gt;The buffer is 1.4 nm and the box is cubic. Solvation is &lt;code&gt;spc216.gro&lt;/code&gt;. That is the SPC216 coordinate file, used here with the CHARMM36 topology. It is not rewritten as &lt;code&gt;tip3p.gro&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx editconf -f complex.gro -o newbox.gro -bt cubic -c -d 1.4
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx solvate -cp newbox.gro -cs spc216.gro -p topol.top -o solv.gro
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="10-ions"&gt;10. Ions&lt;/h2&gt;
+&lt;p&gt;The ion &lt;code&gt;.mdp&lt;/code&gt; is only a steep minimizer so &lt;code&gt;genion&lt;/code&gt; has a &lt;code&gt;.tpr&lt;/code&gt;. Neutralize, then add 0.15 M NaCl. The heredoc answers group &lt;code&gt;15&lt;/code&gt;. On this system that was solvent. &lt;code&gt;genion&lt;/code&gt; prints the group list. Choose solvent, whatever number it has.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat &lt;span class="s"&gt;&amp;lt;&amp;lt;EOF &amp;gt; ions.mdp
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;integrator = steep
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;emtol = 1000.0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;nsteps = 50000
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;cutoff-scheme = Verlet
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;coulombtype = PME
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;rcoulomb = 1.0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;rvdw = 1.0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;constraints = none
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f ions.mdp -c solv.gro -p topol.top -o ions.tpr
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx genion -s ions.tpr -o solv_ions.gro -p topol.top -pname NA -nname CL -neutral -conc 0.15 &lt;span class="s"&gt;&amp;lt;&amp;lt;EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;15
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="11-energy-minimization"&gt;11. Energy minimization&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;em.mdp&lt;/code&gt; itself is not listed.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f em.mdp -c solv_ions.gro -p topol.top -o em.tpr
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -v -deffnm em
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="12-ligand-position-restraints"&gt;12. Ligand position restraints&lt;/h2&gt;
+&lt;p&gt;Non-hydrogen atoms of the ligand are restrained with &lt;code&gt;-fc 1000 1000 1000&lt;/code&gt;. Group &lt;code&gt;3&lt;/code&gt; is the selection recorded after &lt;code&gt;0 &amp;amp; ! a H*&lt;/code&gt;. Check the index &lt;code&gt;make_ndx&lt;/code&gt; prints.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx make_ndx -f unk.gro -o index_unk.ndx &lt;span class="s"&gt;&amp;lt;&amp;lt; EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0 &amp;amp; ! a H*
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;q
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx genrestr -f unk.gro -n index_unk.ndx -o posre_unk.itp -fc &lt;span class="m"&gt;1000&lt;/span&gt; &lt;span class="m"&gt;1000&lt;/span&gt; &lt;span class="m"&gt;1000&lt;/span&gt; &lt;span class="s"&gt;&amp;lt;&amp;lt;EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;3
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include water topology/{x;s/.*/\n; Ligand position restraints\n#ifdef POSRES\n#include &amp;#34;posre_unk.itp&amp;#34;\n#endif\n/;G}&amp;#39;&lt;/span&gt; topol.top
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="13-complex-index"&gt;13. Complex index&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;1 | 13&lt;/code&gt; unions two groups that were protein and ligand on this system. Use the numbers your own index file prints.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx make_ndx -f solv_ions.gro -o index.ndx &lt;span class="s"&gt;&amp;lt;&amp;lt; EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;1 | 13
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;q
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="14-nvt"&gt;14. NVT&lt;/h2&gt;
+&lt;p&gt;Temperature equilibration at 300 K, with position restraints. The thermostat settings live in &lt;code&gt;nvt.mdp&lt;/code&gt;, which is not pasted here.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f nvt.mdp -c solv_ions.gro -r solv_ions.gro -p topol.top -n index.ndx -o nvt.tpr
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -deffnm nvt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="15-npt"&gt;15. NPT&lt;/h2&gt;
+&lt;p&gt;Pressure equilibration at 1 bar with the Parrinello–Rahman barostat.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f npt.mdp -c nvt.gro -t nvt.cpt -r nvt.gro -p topol.top -n index.ndx -o npt.tpr
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -deffnm npt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="16-production"&gt;16. Production&lt;/h2&gt;
+&lt;p&gt;The file names are the 100 ns run.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f md.mdp -c npt.gro -t npt.cpt -p topol.top -n index.ndx -o md_0_100.tpr
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -deffnm md_0_100
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="before-you-plot-anything"&gt;Before you plot anything&lt;/h2&gt;
+&lt;p&gt;Fix periodic boundary crossings before RMSD, radius of gyration, or SASA. Drop the first 5–10 ns. A flat RMSD, radius of gyration, and SASA is the stability check this note uses. PCA and a free-energy landscape are the next look at slow motions. Those analysis commands are a separate post.&lt;/p&gt;</description></item><item><title>Mapping Molecular Free Energy Landscapes Using PCA and GROMACS</title><link>https://yboulaamane.github.io/blog/mapping-molecular-free-energy-landscapes-using-pca-and-gromacs/</link><pubDate>Wed, 17 Aug 2022 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/mapping-molecular-free-energy-landscapes-using-pca-and-gromacs/</guid><description>&lt;p&gt;Molecular dynamics (MD) simulations generate thousands of conformations, but identifying the most relevant molecular states from these trajectories is not always straightforward.&lt;/p&gt;
 &lt;p&gt;Combining Principal Component Analysis (PCA) with Free Energy Landscapes (FELs) provides a powerful approach to reducing conformational complexity and characterizing the underlying thermodynamic landscape of a molecular system.&lt;/p&gt;
 &lt;h2 id="1-understanding-free-energy-landscapes"&gt;1. Understanding Free Energy Landscapes&lt;/h2&gt;
 &lt;p&gt;A Free Energy Landscape describes the relative free energy of molecular conformations along selected collective variables. These variables can be structural descriptors, such as RMSD, interatomic distances, or principal components obtained through PCA.&lt;/p&gt;
@@ -227,191 +414,4 @@ $$&lt;p&gt;Where:&lt;/p&gt;
 &lt;p&gt;Combining PCA and free energy analysis provides a useful framework for understanding molecular conformational dynamics beyond conventional RMSD and RMSF analyses.&lt;/p&gt;
 &lt;p&gt;By identifying populated conformational basins and extracting representative structures, this approach connects trajectory statistics with structural and mechanistic interpretation.&lt;/p&gt;
 &lt;p&gt;Nevertheless, projected free energy landscapes remain dependent on sampling quality, collective variable selection, histogram resolution, and convergence. Apparent barriers should not automatically be interpreted as physical kinetic barriers.&lt;/p&gt;
-&lt;p&gt;The objective is not simply to generate an attractive free energy surface, but to understand which molecular states are accessible, how they differ structurally, and why they matter biologically.&lt;/p&gt;</description></item><item><title>Step-by-Step MD Simulation of a Protein–Ligand Complex with GROMACS</title><link>https://yboulaamane.github.io/blog/an-in-depth-guide-to-md-simulation-and-analysis-of-a-protein-ligand-complex/</link><pubDate>Tue, 05 Sep 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/an-in-depth-guide-to-md-simulation-and-analysis-of-a-protein-ligand-complex/</guid><description>&lt;p&gt;This is a recorded CHARMM36 recipe, not a universal GROMACS map. The protein uses CHARMM36, the ligand uses CGenFF, and the write-up calls the solvent TIP3P. The commands below are the ones to copy. Menu numbers and index groups belong to the system they were answered on.&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;em.mdp&lt;/code&gt;, &lt;code&gt;nvt.mdp&lt;/code&gt;, &lt;code&gt;npt.mdp&lt;/code&gt;, and &lt;code&gt;md.mdp&lt;/code&gt; are not in this note. The production run is the 100 ns job written as &lt;code&gt;md_0_100&lt;/code&gt;. Ions use the short &lt;code&gt;ions.mdp&lt;/code&gt; that is included.&lt;/p&gt;
-&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 640 520" role="img" aria-labelledby="gmx-pipe-title gmx-pipe-desc" style="width:100%;height:auto;display:block;"&gt;
-&lt;title id="gmx-pipe-title"&gt;CHARMM36 protein-ligand setup through production&lt;/title&gt;
-&lt;desc id="gmx-pipe-desc"&gt;Nine stages: fix the PDB, build the protein topology, parameterize the ligand with CGenFF, merge, solvate and add ions, minimize, NVT, NPT, then a 100 ns production run named md_0_100.&lt;/desc&gt;
-&lt;defs&gt;
-&lt;marker id="arrow-gmx-pipe" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
-&lt;/defs&gt;
-&lt;g fill="none" stroke-width="2"&gt;
-&lt;rect x="28" y="64" width="180" height="64" rx="12" fill="#2f80ed" fill-opacity="0.10" stroke="#2f80ed"/&gt;
-&lt;rect x="230" y="64" width="180" height="64" rx="12" fill="#9b51e0" fill-opacity="0.10" stroke="#9b51e0"/&gt;
-&lt;rect x="432" y="64" width="180" height="64" rx="12" fill="#f2994a" fill-opacity="0.10" stroke="#f2994a"/&gt;
-&lt;rect x="28" y="168" width="180" height="64" rx="12" fill="#27ae60" fill-opacity="0.10" stroke="#27ae60"/&gt;
-&lt;rect x="230" y="168" width="180" height="64" rx="12" fill="#2f80ed" fill-opacity="0.10" stroke="#2f80ed"/&gt;
-&lt;rect x="432" y="168" width="180" height="64" rx="12" fill="#9b51e0" fill-opacity="0.10" stroke="#9b51e0"/&gt;
-&lt;rect x="28" y="292" width="180" height="64" rx="12" fill="#f2994a" fill-opacity="0.10" stroke="#f2994a"/&gt;
-&lt;rect x="230" y="292" width="180" height="64" rx="12" fill="#27ae60" fill-opacity="0.10" stroke="#27ae60"/&gt;
-&lt;rect x="432" y="292" width="180" height="64" rx="12" fill="#2f80ed" fill-opacity="0.10" stroke="#2f80ed"/&gt;
-&lt;path d="M208 96 L222 96" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;path d="M410 96 L424 96" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;path d="M522 128 L522 148 L118 148 L118 160" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;path d="M208 200 L222 200" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;path d="M410 200 L424 200" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;path d="M522 232 L522 256 L118 256 L118 284" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;path d="M208 324 L222 324" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;path d="M410 324 L424 324" marker-end="url(#arrow-gmx-pipe)" stroke="currentColor"/&gt;
-&lt;/g&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
-&lt;text x="320" y="36" font-size="22" font-weight="700"&gt;One system, nine stages&lt;/text&gt;
-&lt;text x="118" y="92" font-size="16" font-weight="700"&gt;Fix the PDB&lt;/text&gt;
-&lt;text x="118" y="114" font-size="14"&gt;pdbfixer&lt;/text&gt;
-&lt;text x="320" y="92" font-size="16" font-weight="700"&gt;Protein topology&lt;/text&gt;
-&lt;text x="320" y="114" font-size="14"&gt;pdb2gmx&lt;/text&gt;
-&lt;text x="522" y="92" font-size="16" font-weight="700"&gt;Ligand&lt;/text&gt;
-&lt;text x="522" y="114" font-size="14"&gt;CGenFF&lt;/text&gt;
-&lt;text x="118" y="196" font-size="16" font-weight="700"&gt;Merge&lt;/text&gt;
-&lt;text x="118" y="218" font-size="14"&gt;complex.gro&lt;/text&gt;
-&lt;text x="320" y="196" font-size="16" font-weight="700"&gt;Solvate, ions&lt;/text&gt;
-&lt;text x="320" y="218" font-size="14"&gt;1.4 nm, 0.15 M&lt;/text&gt;
-&lt;text x="522" y="196" font-size="16" font-weight="700"&gt;Minimize&lt;/text&gt;
-&lt;text x="522" y="218" font-size="14"&gt;em.mdp&lt;/text&gt;
-&lt;text x="118" y="320" font-size="16" font-weight="700"&gt;NVT&lt;/text&gt;
-&lt;text x="118" y="342" font-size="14"&gt;300 K&lt;/text&gt;
-&lt;text x="320" y="320" font-size="16" font-weight="700"&gt;NPT&lt;/text&gt;
-&lt;text x="320" y="342" font-size="14"&gt;Parrinello–Rahman&lt;/text&gt;
-&lt;text x="522" y="320" font-size="16" font-weight="700"&gt;100 ns&lt;/text&gt;
-&lt;text x="522" y="342" font-size="14"&gt;md_0_100&lt;/text&gt;
-&lt;text x="320" y="420" font-size="16" font-weight="700"&gt;Index groups are local&lt;/text&gt;
-&lt;text x="320" y="448" font-size="15"&gt;genion answered 15. The complex group was 1 | 13.&lt;/text&gt;
-&lt;text x="320" y="476" font-size="15"&gt;Read the menu on your build before reusing either.&lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; The box is cubic with a 1.4 nm buffer, and the salt command is 0.15 M NaCl. Group 15 at the ion step and &lt;code&gt;1 | 13&lt;/code&gt; in &lt;code&gt;make_ndx&lt;/code&gt; are the answers printed for this system. Solvation uses &lt;code&gt;spc216.gro&lt;/code&gt; even though the force field named here is CHARMM36 with TIP3P. That coordinate file is left as written.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="0-repair-the-pdb"&gt;0. Repair the PDB&lt;/h2&gt;
-&lt;p&gt;Missing atoms get filled before the force field sees the file.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;conda activate pdbfixer
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pdbfixer protein.pdb --output&lt;span class="o"&gt;=&lt;/span&gt;protein_fixed.pdb
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="1-separate-the-ligand"&gt;1. Separate the ligand&lt;/h2&gt;
-&lt;p&gt;Unknown residues and cofactors should not go through &lt;code&gt;pdb2gmx&lt;/code&gt; as part of the protein. Two variants are recorded. One pulls &lt;code&gt;UNK&lt;/code&gt; only. The other also drops &lt;code&gt;FAD&lt;/code&gt;.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;grep UNK protein.pdb &amp;gt; unk.pdb
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;grep -v &lt;span class="s2"&gt;&amp;#34;UNK&amp;#34;&lt;/span&gt; protein.pdb &amp;gt; clean.pdb
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;grep -v -e &lt;span class="s2"&gt;&amp;#34;UNK&amp;#34;&lt;/span&gt; -e &lt;span class="s2"&gt;&amp;#34;FAD&amp;#34;&lt;/span&gt; protein_fixed.pdb &amp;gt; clean.pdb
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;conda activate pdbfixer
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pdbfixer clean.pdb --output&lt;span class="o"&gt;=&lt;/span&gt;clean.pdb
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="2-protein-topology"&gt;2. Protein topology&lt;/h2&gt;
-&lt;p&gt;&lt;code&gt;pdb2gmx&lt;/code&gt; is run with &lt;code&gt;-ter&lt;/code&gt; and &lt;code&gt;-ignh&lt;/code&gt;. The six lines are the menu answers recorded for this CHARMM36 setup. On another GROMACS build the same digit can be a different force field or a different terminus. Read the menu.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx pdb2gmx -f clean.pdb -o processed.gro -ter -ignh &lt;span class="s"&gt;&amp;lt;&amp;lt; EOF
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;1
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;1
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="3-ligand-mol2"&gt;3. Ligand MOL2&lt;/h2&gt;
-&lt;p&gt;Hydrogens are added and a 3D guess is generated. The &lt;code&gt;sed&lt;/code&gt; line sets the residue name to &lt;code&gt;UNK&lt;/code&gt;.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;obabel unk.pdb -O unk.mol2 --addh --gen3d
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;2s/.*/UNK/; s/UNK1/UNK/g&amp;#39;&lt;/span&gt; unk.mol2
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="4-bond-order-in-the-mol2"&gt;4. Bond order in the MOL2&lt;/h2&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;perl sort_mol2_bonds.pl unk.mol2 unk_fix.mol2
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="5-cgenff"&gt;5. CGenFF&lt;/h2&gt;
-&lt;p&gt;The binary path is the one used on this machine. The conversion script targets &lt;code&gt;charmm36-jul2022.ff&lt;/code&gt;. Penalty scores in the CGenFF log are a reason to stop. This recipe does not inspect them for you.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;~/mdrun/silcsbio.2024.1/cgenff/cgenff unk_fix.mol2 -f unk.str
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;chmod +x cgenff_charmm2gmx.py
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;conda activate cgenff
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;python cgenff_charmm2gmx.py UNK unk_fix.mol2 unk.str charmm36-jul2022.ff
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rm cgenff_charmm2gmx.py
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="6-ligand-coordinates-as-gro"&gt;6. Ligand coordinates as GRO&lt;/h2&gt;
-&lt;p&gt;The next step expects &lt;code&gt;unk_ini.pdb&lt;/code&gt; and, when a cofactor is present, &lt;code&gt;fad_ini.pdb&lt;/code&gt;. The command that writes those two names is not in this note. The MOL2 above is the file that went to CGenFF.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx editconf -f unk_ini.pdb -o unk.gro
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx editconf -f fad_ini.pdb -o fad.gro
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="7-merge-into-one-gro"&gt;7. Merge into one GRO&lt;/h2&gt;
-&lt;p&gt;Protein plus ligand. The second line of a GRO file is the atom count, so it is rewritten after the append. The box line is dropped from the protein file and a blank box line is added back at the end.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp processed.gro complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sed -i &lt;span class="s1"&gt;&amp;#39;$d&amp;#39;&lt;/span&gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; tail -n +3 unk.gro &amp;gt;&amp;gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34; &amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; complex.gro
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num1&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; complex.gro&lt;span class="k"&gt;)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num2&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; unk.gro&lt;span class="k"&gt;)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;sum&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$((&lt;/span&gt;num1 &lt;span class="o"&gt;+&lt;/span&gt; num2&lt;span class="k"&gt;))&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s2"&gt;&amp;#34;2s/.*/ &lt;/span&gt;&lt;span class="nv"&gt;$sum&lt;/span&gt;&lt;span class="s2"&gt;/&amp;#34;&lt;/span&gt; complex.gro
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Protein plus FAD plus UNK:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cp processed.gro complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;$d&amp;#39;&lt;/span&gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tail -n +3 fad.gro &amp;gt;&amp;gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tail -n +3 unk.gro &amp;gt;&amp;gt; complex.gro &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34; &amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; complex.gro
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num1&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; processed.gro&lt;span class="k"&gt;)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num2&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; fad.gro&lt;span class="k"&gt;)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;num3&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;sed -n &lt;span class="s1"&gt;&amp;#39;2p&amp;#39;&lt;/span&gt; unk.gro&lt;span class="k"&gt;)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;sum&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$((&lt;/span&gt;num1 &lt;span class="o"&gt;+&lt;/span&gt; num2 &lt;span class="o"&gt;+&lt;/span&gt; num3&lt;span class="k"&gt;))&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s2"&gt;&amp;#34;2s/.*/ &lt;/span&gt;&lt;span class="nv"&gt;$sum&lt;/span&gt;&lt;span class="s2"&gt;/&amp;#34;&lt;/span&gt; complex.gro
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="8-topology-includes"&gt;8. Topology includes&lt;/h2&gt;
-&lt;p&gt;These &lt;code&gt;sed&lt;/code&gt; edits are brittle. They assume the CHARMM36 comments and the molecule name &lt;code&gt;Protein_chain_A&lt;/code&gt; are still in &lt;code&gt;topol.top&lt;/code&gt;. Open the topology after they run.&lt;/p&gt;
-&lt;p&gt;Ligand only:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include Position restraint file/{:a;N;/#endif/!ba;s/\n#endif\n/\n#endif/;s/#endif/#endif\n\n; Include ligand topology\n#include &amp;#34;unk.itp&amp;#34;/}&amp;#39;&lt;/span&gt; topol.top
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include forcefield parameters/{:a;N;/#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;/!ba;s/#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;/&amp;amp;\n\n; Include ligand parameters\n#include &amp;#34;unk.prm&amp;#34;/}&amp;#39;&lt;/span&gt; topol.top
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/\[ molecules \]/,/Protein_chain_A/ {/Protein_chain_A/ a\\nUNK 1\n}&amp;#39;&lt;/span&gt; topol.top
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;FAD and UNK:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include Position restraint file/{:a;N;/#endif/!ba;s/#endif/#endif\n\n; Include ligand topologies\n#include &amp;#34;fad.itp&amp;#34;\n#include &amp;#34;unk.itp&amp;#34;/}&amp;#39;&lt;/span&gt; topol.top
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include forcefield parameters/{:a;N;/#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;/!ba;s|#include &amp;#34;.\/charmm36-jul2022.ff\/forcefield.itp&amp;#34;|&amp;amp;\n\n; Include ligand parameters\n#include &amp;#34;fad.prm&amp;#34;\n#include &amp;#34;unk.prm&amp;#34;|}&amp;#39;&lt;/span&gt; topol.top
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/\[ molecules \]/,/Protein_chain_A/ {/Protein_chain_A/ a\\nFAD 1\\nUNK 1\n}&amp;#39;&lt;/span&gt; topol.top
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="9-box-and-solvent"&gt;9. Box and solvent&lt;/h2&gt;
-&lt;p&gt;The buffer is 1.4 nm and the box is cubic. Solvation is &lt;code&gt;spc216.gro&lt;/code&gt;. That is the SPC216 coordinate file, used here with the CHARMM36 topology. It is not rewritten as &lt;code&gt;tip3p.gro&lt;/code&gt;.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx editconf -f complex.gro -o newbox.gro -bt cubic -c -d 1.4
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx solvate -cp newbox.gro -cs spc216.gro -p topol.top -o solv.gro
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="10-ions"&gt;10. Ions&lt;/h2&gt;
-&lt;p&gt;The ion &lt;code&gt;.mdp&lt;/code&gt; is only a steep minimizer so &lt;code&gt;genion&lt;/code&gt; has a &lt;code&gt;.tpr&lt;/code&gt;. Neutralize, then add 0.15 M NaCl. The heredoc answers group &lt;code&gt;15&lt;/code&gt;. On this system that was solvent. &lt;code&gt;genion&lt;/code&gt; prints the group list. Choose solvent, whatever number it has.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat &lt;span class="s"&gt;&amp;lt;&amp;lt;EOF &amp;gt; ions.mdp
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;integrator = steep
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;emtol = 1000.0
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;nsteps = 50000
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;cutoff-scheme = Verlet
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;coulombtype = PME
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;rcoulomb = 1.0
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;rvdw = 1.0
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;constraints = none
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f ions.mdp -c solv.gro -p topol.top -o ions.tpr
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx genion -s ions.tpr -o solv_ions.gro -p topol.top -pname NA -nname CL -neutral -conc 0.15 &lt;span class="s"&gt;&amp;lt;&amp;lt;EOF
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;15
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="11-energy-minimization"&gt;11. Energy minimization&lt;/h2&gt;
-&lt;p&gt;&lt;code&gt;em.mdp&lt;/code&gt; itself is not listed.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f em.mdp -c solv_ions.gro -p topol.top -o em.tpr
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -v -deffnm em
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="12-ligand-position-restraints"&gt;12. Ligand position restraints&lt;/h2&gt;
-&lt;p&gt;Non-hydrogen atoms of the ligand are restrained with &lt;code&gt;-fc 1000 1000 1000&lt;/code&gt;. Group &lt;code&gt;3&lt;/code&gt; is the selection recorded after &lt;code&gt;0 &amp;amp; ! a H*&lt;/code&gt;. Check the index &lt;code&gt;make_ndx&lt;/code&gt; prints.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx make_ndx -f unk.gro -o index_unk.ndx &lt;span class="s"&gt;&amp;lt;&amp;lt; EOF
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;0 &amp;amp; ! a H*
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;q
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx genrestr -f unk.gro -n index_unk.ndx -o posre_unk.itp -fc &lt;span class="m"&gt;1000&lt;/span&gt; &lt;span class="m"&gt;1000&lt;/span&gt; &lt;span class="m"&gt;1000&lt;/span&gt; &lt;span class="s"&gt;&amp;lt;&amp;lt;EOF
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;3
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sed -i &lt;span class="s1"&gt;&amp;#39;/; Include water topology/{x;s/.*/\n; Ligand position restraints\n#ifdef POSRES\n#include &amp;#34;posre_unk.itp&amp;#34;\n#endif\n/;G}&amp;#39;&lt;/span&gt; topol.top
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="13-complex-index"&gt;13. Complex index&lt;/h2&gt;
-&lt;p&gt;&lt;code&gt;1 | 13&lt;/code&gt; unions two groups that were protein and ligand on this system. Use the numbers your own index file prints.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx make_ndx -f solv_ions.gro -o index.ndx &lt;span class="s"&gt;&amp;lt;&amp;lt; EOF
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;1 | 13
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;q
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="14-nvt"&gt;14. NVT&lt;/h2&gt;
-&lt;p&gt;Temperature equilibration at 300 K, with position restraints. The thermostat settings live in &lt;code&gt;nvt.mdp&lt;/code&gt;, which is not pasted here.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f nvt.mdp -c solv_ions.gro -r solv_ions.gro -p topol.top -n index.ndx -o nvt.tpr
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -deffnm nvt
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="15-npt"&gt;15. NPT&lt;/h2&gt;
-&lt;p&gt;Pressure equilibration at 1 bar with the Parrinello–Rahman barostat.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f npt.mdp -c nvt.gro -t nvt.cpt -r nvt.gro -p topol.top -n index.ndx -o npt.tpr
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -deffnm npt
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="16-production"&gt;16. Production&lt;/h2&gt;
-&lt;p&gt;The file names are the 100 ns run.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx grompp -f md.mdp -c npt.gro -t npt.cpt -p topol.top -n index.ndx -o md_0_100.tpr
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gmx mdrun -deffnm md_0_100
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="before-you-plot-anything"&gt;Before you plot anything&lt;/h2&gt;
-&lt;p&gt;Fix periodic boundary crossings before RMSD, radius of gyration, or SASA. Drop the first 5–10 ns. A flat RMSD, radius of gyration, and SASA is the stability check this note uses. PCA and a free-energy landscape are the next look at slow motions. Those analysis commands are a separate post.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;The objective is not simply to generate an attractive free energy surface, but to understand which molecular states are accessible, how they differ structurally, and why they matter biologically.&lt;/p&gt;</description></item></channel></rss>

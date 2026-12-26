@@ -1,82 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Molecular Docking | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link><atom:link href="https://yboulaamane.github.io/tags/molecular-docking/index.xml" rel="self" type="application/rss+xml"/><description>Molecular Docking</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Mon, 07 Sep 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Molecular Docking</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link></image><item><title>Learn CADD</title><link>https://yboulaamane.github.io/project/learncadd/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/learncadd/</guid><description>&lt;p&gt;An interactive, visual, first-principles web guide to computer-aided drug design. Covers 18 modules across ligand-receptor binding, molecular docking, pharmacophore modeling, QSAR, molecular dynamics, generative design, and ADMET prediction, each with hands-on browser playgrounds.&lt;/p&gt;</description></item><item><title>What Vina Is Allowed to Move</title><link>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</link><pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</guid><description>&lt;p&gt;Vina searches a list of coordinates. Three of them move the ligand along x, y, and z. Three of them rotate it. Each remaining one is a bond the PDBQT marked active. That list is the degrees of freedom. A rigid ligand is the short list. A flexible ligand is a longer one, and both the search and the score feel the length.&lt;/p&gt;
-&lt;h2 id="six-then-the-torsions"&gt;Six, then the torsions&lt;/h2&gt;
-&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 720 340" role="img" aria-labelledby="vina-dof-title vina-dof-desc" style="width:100%;height:auto;display:block;"&gt;
-&lt;title id="vina-dof-title"&gt;Search coordinates and a score-only pose&lt;/title&gt;
-&lt;desc id="vina-dof-desc"&gt;Left, a ligand in a rigid site with icons for translation, rotation, and one active torsion. Right, the same pose with those motions absent, because score only evaluates the input coordinates.&lt;/desc&gt;
-&lt;text x="360" y="28" fill="currentColor" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;Search may move the ligand. Score only leaves it.&lt;/text&gt;
-&lt;rect x="16" y="46" width="336" height="276" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
-&lt;rect x="368" y="46" width="336" height="276" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-weight="700" font-size="14" text-anchor="middle"&gt;
-&lt;text x="184" y="72"&gt;Search&lt;/text&gt;
-&lt;text x="536" y="72"&gt;Score only&lt;/text&gt;
-&lt;/g&gt;
-&lt;ellipse cx="184" cy="132" rx="78" ry="36" fill="#2f80ed" fill-opacity="0.16" stroke="#2f80ed" stroke-width="2"/&gt;
-&lt;ellipse cx="536" cy="132" rx="78" ry="36" fill="#2f80ed" fill-opacity="0.16" stroke="#2f80ed" stroke-width="2"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" text-anchor="middle"&gt;
-&lt;text x="184" y="108"&gt;rigid site&lt;/text&gt;
-&lt;text x="536" y="108"&gt;rigid site&lt;/text&gt;
-&lt;/g&gt;
-&lt;path d="M156.2 146.6 L176.8 134.4" stroke="#f2994a" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
-&lt;path d="M191.2 135.4 L214.8 151.6" stroke="#9b51e0" stroke-width="3.2" stroke-linecap="round" fill="none"/&gt;
-&lt;circle cx="148" cy="150" r="8" fill="#f2994a"/&gt;
-&lt;circle cx="184" cy="130" r="8" fill="#f2994a"/&gt;
-&lt;circle cx="222" cy="156" r="8" fill="#f2994a"/&gt;
-&lt;text x="248" y="172" fill="#9b51e0" font-size="11" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;active&lt;/text&gt;
-&lt;path d="M508.2 146.6 L528.8 134.4" stroke="#f2994a" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
-&lt;path d="M543.2 135.4 L566.8 151.6" stroke="#f2994a" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
-&lt;circle cx="500" cy="150" r="8" fill="#f2994a"/&gt;
-&lt;circle cx="536" cy="130" r="8" fill="#f2994a"/&gt;
-&lt;circle cx="574" cy="156" r="8" fill="#f2994a"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" text-anchor="middle"&gt;
-&lt;text x="536" y="196"&gt;the coordinates in the file&lt;/text&gt;
-&lt;text x="536" y="216"&gt;stay where they are&lt;/text&gt;
-&lt;/g&gt;
-&lt;path d="M64 248 H100" stroke="currentColor" stroke-width="1.6" fill="none"/&gt;
-&lt;path d="M100 248 L94 244 L94 252" fill="currentColor"/&gt;
-&lt;path d="M64 248 V216" stroke="currentColor" stroke-width="1.6" fill="none"/&gt;
-&lt;path d="M64 216 L60 222 L68 222" fill="currentColor"/&gt;
-&lt;path d="M64 248 L46 262" stroke="currentColor" stroke-width="1.6" fill="none"/&gt;
-&lt;path d="M46 262 L54 258 L50 252" fill="currentColor"/&gt;
-&lt;path d="M168 246 A 18 18 0 1 1 186 264" stroke="#27ae60" stroke-width="1.8" fill="none"/&gt;
-&lt;path d="M186 264 L178 260 L182 254" fill="#27ae60"/&gt;
-&lt;path d="M278 258 L302 244" stroke="#9b51e0" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
-&lt;circle cx="272" cy="262" r="6" fill="#f2994a"/&gt;
-&lt;circle cx="308" cy="240" r="6" fill="#f2994a"/&gt;
-&lt;path d="M286 236 C296 228, 308 230, 312 238" stroke="#9b51e0" stroke-width="1.5" fill="none"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" text-anchor="middle"&gt;
-&lt;text x="78" y="286"&gt;translate&lt;/text&gt;
-&lt;text x="184" y="286"&gt;rotate&lt;/text&gt;
-&lt;text x="292" y="286"&gt;each torsion&lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; An ordinary search may slide the ligand, turn it, and rotate each active torsion. &lt;code&gt;--score_only&lt;/code&gt; evaluates the coordinates already in the ligand file.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;The receptor stays where the rigid PDBQT put it. Side chains join the list only when you pass them as a second file. A residue that looks mobile in the crystal stays fixed until it is in that file. Its torsions are then extra angles, on top of the ligand&amp;rsquo;s.&lt;/p&gt;
-&lt;p&gt;Rings stay rigid in an ordinary docking. A bond turns when the torsion tree includes it. &lt;code&gt;ROOT&lt;/code&gt;, &lt;code&gt;BRANCH&lt;/code&gt;, and &lt;code&gt;ENDBRANCH&lt;/code&gt; are that tree, one angle per branch. Preparation may already have frozen a ring, an amide, or another bond. Vina samples the tree it received.&lt;/p&gt;
-&lt;p&gt;The parser also requires a &lt;code&gt;TORSDOF&lt;/code&gt; line, and it stops if the line is missing. That integer is AutoDock 4&amp;rsquo;s bookkeeping. Vina&amp;rsquo;s flexibility term counts the rotatable bonds in the tree. A bond out to a terminal heavy atom, such as a methyl, contributes less to that count than a bond between two branched atoms, so the integer in the file and the count inside the Vina score can differ. The current manual does not state a ceiling of 32 rotatable bonds, and the docking program samples the active tree it is given.&lt;/p&gt;
-&lt;p&gt;Exhaustiveness is how many independent runs start from random conformations. In the current program the default is 8. The number of steps inside a run grows with the number of movable atoms and with the degrees of freedom, which is why a long tree costs more.&lt;/p&gt;
-&lt;h2 id="the-count-is-also-in-the-score"&gt;The count is also in the score&lt;/h2&gt;
-&lt;p&gt;A long tree changes the score as well as the search. Vina divides the pose-dependent part of the score by a factor that grows with its rotatable-bond count [1]. Turning a bond leaves the count unchanged. The line printed as torsional free energy still changes from pose to pose, because that line is the remainder after the division. It is a piece of the docking score. The
-is why the line is not a measured free energy.&lt;/p&gt;
-&lt;p&gt;AutoDock 4 is a separate function. Its flexibility term is added from the &lt;code&gt;TORSDOF&lt;/code&gt; integer. A lower number from one function is a different result from a lower number from the other.&lt;/p&gt;
-&lt;h2 id="score-only-leaves-the-coordinates-where-they-are"&gt;Score only leaves the coordinates where they are&lt;/h2&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vina --config config.txt --score_only
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The ligand file has to already be the pose you want scored. That can be the crystal coordinates, or a pose another program wrote. The command evaluates those coordinates. Translation, rotation, and the torsions stay at the values in the file. There is no new pose, so there is no RMSD against a search result. The
-is the run that spends the degrees of freedom and can then be measured against an experimental pose.&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;--local_only&lt;/code&gt; is the neighbor that does move the ligand. It minimizes in the same degrees of freedom and writes the new coordinates. A global dock is the run that carries neither flag.&lt;/p&gt;
-&lt;p&gt;Leave the box in the config. On a score-only or local-only run, Vina 1.2 can size the box from the ligand with &lt;code&gt;--autobox&lt;/code&gt; [2]. The ligand has to fall inside the maps. A pose outside them makes the scorer stop and ask for a larger box, or for a center that actually covers the coordinates you handed in.&lt;/p&gt;
-&lt;h2 id="do-partial-charges-change-the-score"&gt;Do partial charges change the score?&lt;/h2&gt;
-&lt;p&gt;First check the scoring function. The standard Vina function ignores the numerical partial charges supplied in the PDBQT file. Changing protonation can still alter atom types and hydrogen-bond assignments. A comparison that changes both at once cannot isolate a charge effect.&lt;/p&gt;
-&lt;p&gt;For a score with an explicit electrostatic term, follow its parameterization and compare charge assignments with identical poses, atom types and protonation states. Report the scoring function alongside the charge model.
-.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Trott, O.; Olson, A. J. AutoDock Vina: Improving the Speed and Accuracy of Docking with a New Scoring Function, Efficient Optimization, and Multithreading. &lt;em&gt;J. Comput. Chem.&lt;/em&gt; 2010, 31, 455–461. doi:
-.&lt;/li&gt;
-&lt;li&gt;Eberhardt, J.; Santos-Martins, D.; Tillack, A. F.; Forli, S. AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; 2021, 61, 3891–3898. doi:
-.&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>BindingDB for Computational Drug Discovery: From Experimental Affinity Data to ML and Docking Benchmarks</title><link>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</link><pubDate>Sun, 02 Aug 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</guid><description>&lt;p&gt;BindingDB stores measured affinities. A docking score, a molecular-mechanics energy, and a computed free energy do not get a row. That is the point of the table for anyone training or testing a model: the label was measured in an assay.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Molecular Docking | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link><atom:link href="https://yboulaamane.github.io/tags/molecular-docking/index.xml" rel="self" type="application/rss+xml"/><description>Molecular Docking</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sun, 02 Aug 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Molecular Docking</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link></image><item><title>Learn CADD</title><link>https://yboulaamane.github.io/project/learncadd/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/learncadd/</guid><description>&lt;p&gt;An interactive, visual, first-principles web guide to computer-aided drug design. Covers 18 modules across ligand-receptor binding, molecular docking, pharmacophore modeling, QSAR, molecular dynamics, generative design, and ADMET prediction, each with hands-on browser playgrounds.&lt;/p&gt;</description></item><item><title>BindingDB for Computational Drug Discovery: From Experimental Affinity Data to ML and Docking Benchmarks</title><link>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</link><pubDate>Sun, 02 Aug 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</guid><description>&lt;p&gt;BindingDB stores measured affinities. A docking score, a molecular-mechanics energy, and a computed free energy do not get a row. That is the point of the table for anyone training or testing a model: the label was measured in an assay.&lt;/p&gt;
 &lt;p&gt;Michael Gilson&amp;rsquo;s first BindingDB webinar, &lt;em&gt;A Massive, Publicly Accessible Knowledgebase of Protein–Ligand Binding Data&lt;/em&gt; (27 February 2025), walks through how those rows are built and which computational jobs they can supervise [1]. The
 follows the same compounds into PubChem. An earlier note on
 is the map of the neighbours.&lt;/p&gt;
@@ -158,95 +80,6 @@ is the same failure on a different table. Deduplication has to look at the compo
 . Sets regenerated January 2020.&lt;/li&gt;
 &lt;li&gt;Gilson MK, Liu T, Hwang L. BindingDB dataset, 1 July 2026. UC San Diego Library Digital Collections. doi:
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>No Crystal Pose, No Redocking Test</title><link>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</guid><description>&lt;p&gt;The usual docking check puts the crystal ligand back into its own site and asks how far the new pose landed from the experimental one. The distance is a heavy-atom RMSD, with 2 Å commonly treated as the setup pass line—though recovering one crystal ligand is not a promise about the next ligand.&lt;/p&gt;
-&lt;p&gt;If this structure has no ligand, the number is not defined. An apo crystal, a homology model, and an AlphaFold model are the same in that one respect. There is no pose to recover. The
-is about whether the model is a usable structure. It is not a docking result.&lt;/p&gt;
-&lt;h2 id="separate-search-from-scoring"&gt;Separate search from scoring&lt;/h2&gt;
-&lt;p&gt;A docking engine can miss the experimental geometry during sampling, or it can generate that geometry and rank it poorly. Where a reference exists, compare the best pose RMSD among all generated poses with the RMSD of the top-ranked pose. The difference tells you which stage to investigate.&lt;/p&gt;
-&lt;p&gt;Before screening, decide what you need to predict. Pose recovery, enrichment of actives near the top of a library and the ordering of measured affinities each require a different test.
-evaluated these tasks separately.&lt;/p&gt;
-&lt;h2 id="the-redock-needs-a-pose"&gt;The redock needs a pose&lt;/h2&gt;
-&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 720 280" role="img" aria-labelledby="dockval-pose-title dockval-pose-desc" style="width:100%;height:auto;display:block;"&gt;
-&lt;title id="dockval-pose-title"&gt;An RMSD needs an experimental pose&lt;/title&gt;
-&lt;desc id="dockval-pose-desc"&gt;Left, a crystal ligand and a docked pose inside one site, joined by a line marked RMSD. Right, an empty site with no reference pose, so the RMSD is not defined.&lt;/desc&gt;
-&lt;text x="360" y="26" fill="currentColor" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;An RMSD needs an experimental pose&lt;/text&gt;
-&lt;rect x="16" y="44" width="336" height="220" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
-&lt;rect x="368" y="44" width="336" height="220" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-weight="700" font-size="14" text-anchor="middle"&gt;
-&lt;text x="184" y="70"&gt;Crystal pose&lt;/text&gt;
-&lt;text x="536" y="70"&gt;No crystal pose&lt;/text&gt;
-&lt;/g&gt;
-&lt;ellipse cx="184" cy="140" rx="78" ry="40" fill="#2f80ed" fill-opacity="0.16" stroke="#2f80ed" stroke-width="2"/&gt;
-&lt;circle cx="156" cy="136" r="8" fill="#f2994a"/&gt;
-&lt;circle cx="214" cy="154" r="8" fill="none" stroke="#27ae60" stroke-width="2.4"/&gt;
-&lt;path d="M163.6 138.4 L206.4 151.6" stroke="#27ae60" stroke-width="2" fill="none"/&gt;
-&lt;ellipse cx="536" cy="140" rx="78" ry="40" fill="#2f80ed" fill-opacity="0.08" stroke="#2f80ed" stroke-width="2" stroke-dasharray="4 3"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" text-anchor="middle"&gt;
-&lt;text x="108" y="108"&gt;crystal&lt;/text&gt;
-&lt;text x="196" y="124" font-size="11" fill="#27ae60"&gt;RMSD&lt;/text&gt;
-&lt;text x="214" y="200"&gt;docked&lt;/text&gt;
-&lt;text x="184" y="236"&gt;Did the setup recover this pose?&lt;/text&gt;
-&lt;text x="536" y="144"&gt;empty site&lt;/text&gt;
-&lt;text x="536" y="200"&gt;no pose to recover&lt;/text&gt;
-&lt;text x="536" y="236"&gt;The number is not defined.&lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Self-docking compares a docked pose with the experimental ligand in that same site. An empty site has no reference coordinate, so an RMSD cannot be reported there.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;Self-docking uses the structure the ligand came from. Cross-docking uses a different structure of the same protein: another crystal, an apo form, a mutant. The RMSD is still computed against the experimental coordinates, which live in the holo structure. You align the two proteins, dock into the structure you care about, and measure the pose back on the holo. A pretty pose in the apo site does not become an RMSD just because the ligand originated somewhere else. Scoring a pose you already hold is a different job.
-is the run that evaluates those coordinates and does not search.&lt;/p&gt;
-&lt;h2 id="assayed-labels-give-you-a-ranking"&gt;Assayed labels give you a ranking&lt;/h2&gt;
-&lt;p&gt;When no structure of this protein contains a ligand, the check you can run is a ranking. Known binders should sort above compounds that were tested and did not bind. Those labels have to come from an assay. The
-is about putting them in one unit. A Ki mixed with a percent inhibition will sort the assay format.&lt;/p&gt;
-&lt;p&gt;A good rank still does not mean the poses are right. The score can prefer the right molecules for a reason that never looks at the pose you are staring at. Larger ligands often pick up more contacts. The
-is where that bias sits. If you compress the ranking into an AUC, the
-is about which pairs enter the number.&lt;/p&gt;
-&lt;h2 id="a-decoy-was-never-assayed"&gt;A decoy was never assayed&lt;/h2&gt;
-&lt;p&gt;A decoy is chosen to resemble an active in simple properties, such as size and polarity, and to differ in topology. Nobody measured it against the protein. It is a control for the cheap ways a score can separate two lists. It is not an inactive.&lt;/p&gt;
-&lt;p&gt;DUD-E is a prepared benchmark of actives and property-matched decoys for a fixed set of targets [1]. It is not a tool that builds decoys for a protein outside that set. If your target is absent, stay with assayed inactives, or build a matched set on purpose and say that you did.&lt;/p&gt;
-&lt;p&gt;The way this control fails is analog bias. If the actives share a scaffold and the decoys do not, a fingerprint ranks the lists without using the pocket. Docking then gets credit for a separation that a 2D method already had. Property matching makes that cheat harder. It does not turn a decoy into a compound that was tested.&lt;/p&gt;
-&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 720 256" role="img" aria-labelledby="dockval-sub-title dockval-sub-desc" style="width:100%;height:auto;display:block;"&gt;
-&lt;title id="dockval-sub-title"&gt;What the substitute checks are allowed to say&lt;/title&gt;
-&lt;desc id="dockval-sub-desc"&gt;Five rows. Assayed actives against inactives is a ranking. Decoys are a bias check. A non-cognate structure still needs the holo for an RMSD. Agreement across scores is consistency. Rescoring or a short MD is another model.&lt;/desc&gt;
-&lt;text x="360" y="26" fill="currentColor" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;What the substitute checks are allowed to say&lt;/text&gt;
-&lt;g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" fill="currentColor"&gt;
-&lt;rect x="28" y="44" width="664" height="36" rx="8" fill="#27ae60" fill-opacity="0.12"/&gt;
-&lt;text x="44" y="67"&gt;Actives above tested inactives&lt;/text&gt;
-&lt;text x="430" y="67" fill="#27ae60"&gt;Ranking. Not the pose.&lt;/text&gt;
-&lt;rect x="28" y="86" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
-&lt;text x="44" y="109"&gt;Actives against property-matched decoys&lt;/text&gt;
-&lt;text x="430" y="109" fill="#f2994a"&gt;Bias check. Not an inactive.&lt;/text&gt;
-&lt;rect x="28" y="128" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
-&lt;text x="44" y="151"&gt;Ligand into a non-cognate structure&lt;/text&gt;
-&lt;text x="430" y="151" fill="#f2994a"&gt;RMSD only back on the holo.&lt;/text&gt;
-&lt;rect x="28" y="170" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
-&lt;text x="44" y="193"&gt;Several scoring functions agree&lt;/text&gt;
-&lt;text x="430" y="193" fill="#f2994a"&gt;Consistency. Not a crystal.&lt;/text&gt;
-&lt;rect x="28" y="212" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
-&lt;text x="44" y="235"&gt;Rescore, or a short MD&lt;/text&gt;
-&lt;text x="430" y="235" fill="#f2994a"&gt;Another model. Not an assay.&lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; The green row is the ranking you can test from assayed labels. Each orange row is a real follow-up, and the sentence on the right is the only claim it supports.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="a-homolog-is-weaker-than-a-cross-dock"&gt;A homolog is weaker than a cross-dock&lt;/h2&gt;
-&lt;p&gt;A ligand from a related protein tells you whether your site can host that kind of molecule. It does not give you experimental coordinates for your protein. Keep the name honest. That is a homolog check.&lt;/p&gt;
-&lt;p&gt;Cross-docking is narrower. The ligand and the protein are the same, and the receptor coordinates come from a different structure. You still need one structure in which that ligand was observed, or there is nothing to measure the pose against.&lt;/p&gt;
-&lt;h2 id="agreement-is-not-a-crystal"&gt;Agreement is not a crystal&lt;/h2&gt;
-&lt;p&gt;Two docking programs that share a bias will agree on the wrong pose. Consensus is useful when the methods disagree: the pose is not robust, so drop it or look harder. A vote among similar scores does not create an experimental structure.&lt;/p&gt;
-&lt;p&gt;Visual inspection belongs in the same bin if the interaction was specified before you looked. A hydrogen bond required by mutagenesis, or by a series you already trust, is a filter. A hydrogen bond you noticed after the pose appeared is a story you are writing about the picture.&lt;/p&gt;
-&lt;p&gt;MM-GBSA replaces one score with another score. A short MD tells you whether that pose stayed in the site for that run. A pose that leaves is a warning about the model you ran. It is not, by itself, proof that the molecule cannot bind. The
-is about what a quiet trace is allowed to mean.&lt;/p&gt;
-&lt;p&gt;If any structure of this protein contains the ligand, redock it there first, then try the structure you actually mean to screen. Report the RMSD against the experimental pose. If no such ligand exists, rank assayed actives against assayed inactives, and treat decoys, a homolog, consensus, and a short simulation as the checks they are.&lt;/p&gt;
-&lt;h2 id="what-a-ligand-strain-calculation-can-tell-you"&gt;What a ligand strain calculation can tell you&lt;/h2&gt;
-&lt;p&gt;Compare the energy of the extracted ligand in its docked geometry with that of a relaxed conformer at the same level of theory. Keep protonation, stereochemistry, charge and solvent treatment consistent. Record whether you relaxed hydrogens first and which reference conformer you used.&lt;/p&gt;
-&lt;p&gt;A large energy penalty is a reason to inspect torsions and contacts. A small one tells you that the ligand can adopt this geometry cheaply. Establishing whether it occupies the proposed site still requires evidence about the complex.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Mysinger, M. M.; Carchia, M.; Irwin, J. J.; Shoichet, B. K. Directory of Useful Decoys, Enhanced (DUD-E): Better Ligands and Decoys for Better Benchmarking. &lt;em&gt;J. Med. Chem.&lt;/em&gt; 2012, 55, 6582–6594. doi:
-.&lt;/li&gt;
 &lt;/ol&gt;</description></item><item><title>Water Molecules in Molecular Docking: To Keep or Not to Keep?</title><link>https://yboulaamane.github.io/blog/water-molecules-in-molecular-docking-to-keep-or-not-to-keep/</link><pubDate>Wed, 10 Sep 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/water-molecules-in-molecular-docking-to-keep-or-not-to-keep/</guid><description>&lt;p&gt;One of the most common steps in protein preparation for molecular docking is the removal of crystallographic water molecules. It is often treated as a routine preprocessing step, but should we really remove all waters before docking?&lt;/p&gt;
 &lt;p&gt;The answer, as with many things in computational chemistry, depends on the system.&lt;/p&gt;
 &lt;h2 id="water-is-not-just-a-spectator"&gt;Water is not just a spectator&lt;/h2&gt;
@@ -555,4 +388,171 @@ is about what a quiet trace is allowed to mean.&lt;/p&gt;
 &lt;/table&gt;
 &lt;h2 id="how-to-read-the-number"&gt;How to read the number&lt;/h2&gt;
 &lt;p&gt;The score mixes van der Waals, electrostatics, hydrogen bonds, desolvation, and some entropy-like penalties, and several of those pieces are empirical. Use it to rank compounds in one dataset. Do not read it as an absolute affinity.&lt;/p&gt;
-&lt;p&gt;Binding is the case where the contacts, the hydrophobic fit, and the release of a bad water outweigh desolvation, the frozen ligand, and the size bias in the function you chose.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;Binding is the case where the contacts, the hydrophobic fit, and the release of a bad water outweigh desolvation, the frozen ligand, and the size bias in the function you chose.&lt;/p&gt;</description></item><item><title>What Vina Is Allowed to Move</title><link>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</link><pubDate>Tue, 10 Oct 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</guid><description>&lt;p&gt;Vina searches a list of coordinates. Three of them move the ligand along x, y, and z. Three of them rotate it. Each remaining one is a bond the PDBQT marked active. That list is the degrees of freedom. A rigid ligand is the short list. A flexible ligand is a longer one, and both the search and the score feel the length.&lt;/p&gt;
+&lt;h2 id="six-then-the-torsions"&gt;Six, then the torsions&lt;/h2&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 340" role="img" aria-labelledby="vina-dof-title vina-dof-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="vina-dof-title"&gt;Search coordinates and a score-only pose&lt;/title&gt;
+&lt;desc id="vina-dof-desc"&gt;Left, a ligand in a rigid site with icons for translation, rotation, and one active torsion. Right, the same pose with those motions absent, because score only evaluates the input coordinates.&lt;/desc&gt;
+&lt;text x="360" y="28" fill="currentColor" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;Search may move the ligand. Score only leaves it.&lt;/text&gt;
+&lt;rect x="16" y="46" width="336" height="276" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
+&lt;rect x="368" y="46" width="336" height="276" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-weight="700" font-size="14" text-anchor="middle"&gt;
+&lt;text x="184" y="72"&gt;Search&lt;/text&gt;
+&lt;text x="536" y="72"&gt;Score only&lt;/text&gt;
+&lt;/g&gt;
+&lt;ellipse cx="184" cy="132" rx="78" ry="36" fill="#2f80ed" fill-opacity="0.16" stroke="#2f80ed" stroke-width="2"/&gt;
+&lt;ellipse cx="536" cy="132" rx="78" ry="36" fill="#2f80ed" fill-opacity="0.16" stroke="#2f80ed" stroke-width="2"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" text-anchor="middle"&gt;
+&lt;text x="184" y="108"&gt;rigid site&lt;/text&gt;
+&lt;text x="536" y="108"&gt;rigid site&lt;/text&gt;
+&lt;/g&gt;
+&lt;path d="M156.2 146.6 L176.8 134.4" stroke="#f2994a" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
+&lt;path d="M191.2 135.4 L214.8 151.6" stroke="#9b51e0" stroke-width="3.2" stroke-linecap="round" fill="none"/&gt;
+&lt;circle cx="148" cy="150" r="8" fill="#f2994a"/&gt;
+&lt;circle cx="184" cy="130" r="8" fill="#f2994a"/&gt;
+&lt;circle cx="222" cy="156" r="8" fill="#f2994a"/&gt;
+&lt;text x="248" y="172" fill="#9b51e0" font-size="11" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;active&lt;/text&gt;
+&lt;path d="M508.2 146.6 L528.8 134.4" stroke="#f2994a" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
+&lt;path d="M543.2 135.4 L566.8 151.6" stroke="#f2994a" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
+&lt;circle cx="500" cy="150" r="8" fill="#f2994a"/&gt;
+&lt;circle cx="536" cy="130" r="8" fill="#f2994a"/&gt;
+&lt;circle cx="574" cy="156" r="8" fill="#f2994a"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" text-anchor="middle"&gt;
+&lt;text x="536" y="196"&gt;the coordinates in the file&lt;/text&gt;
+&lt;text x="536" y="216"&gt;stay where they are&lt;/text&gt;
+&lt;/g&gt;
+&lt;path d="M64 248 H100" stroke="currentColor" stroke-width="1.6" fill="none"/&gt;
+&lt;path d="M100 248 L94 244 L94 252" fill="currentColor"/&gt;
+&lt;path d="M64 248 V216" stroke="currentColor" stroke-width="1.6" fill="none"/&gt;
+&lt;path d="M64 216 L60 222 L68 222" fill="currentColor"/&gt;
+&lt;path d="M64 248 L46 262" stroke="currentColor" stroke-width="1.6" fill="none"/&gt;
+&lt;path d="M46 262 L54 258 L50 252" fill="currentColor"/&gt;
+&lt;path d="M168 246 A 18 18 0 1 1 186 264" stroke="#27ae60" stroke-width="1.8" fill="none"/&gt;
+&lt;path d="M186 264 L178 260 L182 254" fill="#27ae60"/&gt;
+&lt;path d="M278 258 L302 244" stroke="#9b51e0" stroke-width="3" stroke-linecap="round" fill="none"/&gt;
+&lt;circle cx="272" cy="262" r="6" fill="#f2994a"/&gt;
+&lt;circle cx="308" cy="240" r="6" fill="#f2994a"/&gt;
+&lt;path d="M286 236 C296 228, 308 230, 312 238" stroke="#9b51e0" stroke-width="1.5" fill="none"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" text-anchor="middle"&gt;
+&lt;text x="78" y="286"&gt;translate&lt;/text&gt;
+&lt;text x="184" y="286"&gt;rotate&lt;/text&gt;
+&lt;text x="292" y="286"&gt;each torsion&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; An ordinary search may slide the ligand, turn it, and rotate each active torsion. &lt;code&gt;--score_only&lt;/code&gt; evaluates the coordinates already in the ligand file.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The receptor stays where the rigid PDBQT put it. Side chains join the list only when you pass them as a second file. A residue that looks mobile in the crystal stays fixed until it is in that file. Its torsions are then extra angles, on top of the ligand&amp;rsquo;s.&lt;/p&gt;
+&lt;p&gt;Rings stay rigid in an ordinary docking. A bond turns when the torsion tree includes it. &lt;code&gt;ROOT&lt;/code&gt;, &lt;code&gt;BRANCH&lt;/code&gt;, and &lt;code&gt;ENDBRANCH&lt;/code&gt; are that tree, one angle per branch. Preparation may already have frozen a ring, an amide, or another bond. Vina samples the tree it received.&lt;/p&gt;
+&lt;p&gt;The parser also requires a &lt;code&gt;TORSDOF&lt;/code&gt; line, and it stops if the line is missing. That integer is AutoDock 4&amp;rsquo;s bookkeeping. Vina&amp;rsquo;s flexibility term counts the rotatable bonds in the tree. A bond out to a terminal heavy atom, such as a methyl, contributes less to that count than a bond between two branched atoms, so the integer in the file and the count inside the Vina score can differ. The current manual does not state a ceiling of 32 rotatable bonds, and the docking program samples the active tree it is given.&lt;/p&gt;
+&lt;p&gt;Exhaustiveness is how many independent runs start from random conformations. In the current program the default is 8. The number of steps inside a run grows with the number of movable atoms and with the degrees of freedom, which is why a long tree costs more.&lt;/p&gt;
+&lt;h2 id="the-count-is-also-in-the-score"&gt;The count is also in the score&lt;/h2&gt;
+&lt;p&gt;A long tree changes the score as well as the search. Vina divides the pose-dependent part of the score by a factor that grows with its rotatable-bond count [1]. Turning a bond leaves the count unchanged. The line printed as torsional free energy still changes from pose to pose, because that line is the remainder after the division. It is a piece of the docking score. The
+is why the line is not a measured free energy.&lt;/p&gt;
+&lt;p&gt;AutoDock 4 is a separate function. Its flexibility term is added from the &lt;code&gt;TORSDOF&lt;/code&gt; integer. A lower number from one function is a different result from a lower number from the other.&lt;/p&gt;
+&lt;h2 id="score-only-leaves-the-coordinates-where-they-are"&gt;Score only leaves the coordinates where they are&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vina --config config.txt --score_only
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The ligand file has to already be the pose you want scored. That can be the crystal coordinates, or a pose another program wrote. The command evaluates those coordinates. Translation, rotation, and the torsions stay at the values in the file. There is no new pose, so there is no RMSD against a search result. The
+is the run that spends the degrees of freedom and can then be measured against an experimental pose.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;--local_only&lt;/code&gt; is the neighbor that does move the ligand. It minimizes in the same degrees of freedom and writes the new coordinates. A global dock is the run that carries neither flag.&lt;/p&gt;
+&lt;p&gt;Leave the box in the config. On a score-only or local-only run, Vina 1.2 can size the box from the ligand with &lt;code&gt;--autobox&lt;/code&gt; [2]. The ligand has to fall inside the maps. A pose outside them makes the scorer stop and ask for a larger box, or for a center that actually covers the coordinates you handed in.&lt;/p&gt;
+&lt;h2 id="do-partial-charges-change-the-score"&gt;Do partial charges change the score?&lt;/h2&gt;
+&lt;p&gt;First check the scoring function. The standard Vina function ignores the numerical partial charges supplied in the PDBQT file. Changing protonation can still alter atom types and hydrogen-bond assignments. A comparison that changes both at once cannot isolate a charge effect.&lt;/p&gt;
+&lt;p&gt;For a score with an explicit electrostatic term, follow its parameterization and compare charge assignments with identical poses, atom types and protonation states. Report the scoring function alongside the charge model.
+.&lt;/p&gt;
+&lt;h2 id="references"&gt;References&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Trott, O.; Olson, A. J. AutoDock Vina: Improving the Speed and Accuracy of Docking with a New Scoring Function, Efficient Optimization, and Multithreading. &lt;em&gt;J. Comput. Chem.&lt;/em&gt; 2010, 31, 455–461. doi:
+.&lt;/li&gt;
+&lt;li&gt;Eberhardt, J.; Santos-Martins, D.; Tillack, A. F.; Forli, S. AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; 2021, 61, 3891–3898. doi:
+.&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>No Crystal Pose, No Redocking Test</title><link>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</link><pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</guid><description>&lt;p&gt;The usual docking check puts the crystal ligand back into its own site and asks how far the new pose landed from the experimental one. The distance is a heavy-atom RMSD, with 2 Å commonly treated as the setup pass line—though recovering one crystal ligand is not a promise about the next ligand.&lt;/p&gt;
+&lt;p&gt;If this structure has no ligand, the number is not defined. An apo crystal, a homology model, and an AlphaFold model are the same in that one respect. There is no pose to recover. The
+is about whether the model is a usable structure. It is not a docking result.&lt;/p&gt;
+&lt;h2 id="separate-search-from-scoring"&gt;Separate search from scoring&lt;/h2&gt;
+&lt;p&gt;A docking engine can miss the experimental geometry during sampling, or it can generate that geometry and rank it poorly. Where a reference exists, compare the best pose RMSD among all generated poses with the RMSD of the top-ranked pose. The difference tells you which stage to investigate.&lt;/p&gt;
+&lt;p&gt;Before screening, decide what you need to predict. Pose recovery, enrichment of actives near the top of a library and the ordering of measured affinities each require a different test.
+evaluated these tasks separately.&lt;/p&gt;
+&lt;h2 id="the-redock-needs-a-pose"&gt;The redock needs a pose&lt;/h2&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 280" role="img" aria-labelledby="dockval-pose-title dockval-pose-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="dockval-pose-title"&gt;An RMSD needs an experimental pose&lt;/title&gt;
+&lt;desc id="dockval-pose-desc"&gt;Left, a crystal ligand and a docked pose inside one site, joined by a line marked RMSD. Right, an empty site with no reference pose, so the RMSD is not defined.&lt;/desc&gt;
+&lt;text x="360" y="26" fill="currentColor" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;An RMSD needs an experimental pose&lt;/text&gt;
+&lt;rect x="16" y="44" width="336" height="220" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
+&lt;rect x="368" y="44" width="336" height="220" rx="14" fill="none" stroke="currentColor" stroke-opacity="0.28"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-weight="700" font-size="14" text-anchor="middle"&gt;
+&lt;text x="184" y="70"&gt;Crystal pose&lt;/text&gt;
+&lt;text x="536" y="70"&gt;No crystal pose&lt;/text&gt;
+&lt;/g&gt;
+&lt;ellipse cx="184" cy="140" rx="78" ry="40" fill="#2f80ed" fill-opacity="0.16" stroke="#2f80ed" stroke-width="2"/&gt;
+&lt;circle cx="156" cy="136" r="8" fill="#f2994a"/&gt;
+&lt;circle cx="214" cy="154" r="8" fill="none" stroke="#27ae60" stroke-width="2.4"/&gt;
+&lt;path d="M163.6 138.4 L206.4 151.6" stroke="#27ae60" stroke-width="2" fill="none"/&gt;
+&lt;ellipse cx="536" cy="140" rx="78" ry="40" fill="#2f80ed" fill-opacity="0.08" stroke="#2f80ed" stroke-width="2" stroke-dasharray="4 3"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" text-anchor="middle"&gt;
+&lt;text x="108" y="108"&gt;crystal&lt;/text&gt;
+&lt;text x="196" y="124" font-size="11" fill="#27ae60"&gt;RMSD&lt;/text&gt;
+&lt;text x="214" y="200"&gt;docked&lt;/text&gt;
+&lt;text x="184" y="236"&gt;Did the setup recover this pose?&lt;/text&gt;
+&lt;text x="536" y="144"&gt;empty site&lt;/text&gt;
+&lt;text x="536" y="200"&gt;no pose to recover&lt;/text&gt;
+&lt;text x="536" y="236"&gt;The number is not defined.&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Self-docking compares a docked pose with the experimental ligand in that same site. An empty site has no reference coordinate, so an RMSD cannot be reported there.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Self-docking uses the structure the ligand came from. Cross-docking uses a different structure of the same protein: another crystal, an apo form, a mutant. The RMSD is still computed against the experimental coordinates, which live in the holo structure. You align the two proteins, dock into the structure you care about, and measure the pose back on the holo. A pretty pose in the apo site does not become an RMSD just because the ligand originated somewhere else. Scoring a pose you already hold is a different job.
+is the run that evaluates those coordinates and does not search.&lt;/p&gt;
+&lt;h2 id="assayed-labels-give-you-a-ranking"&gt;Assayed labels give you a ranking&lt;/h2&gt;
+&lt;p&gt;When no structure of this protein contains a ligand, the check you can run is a ranking. Known binders should sort above compounds that were tested and did not bind. Those labels have to come from an assay. The
+is about putting them in one unit. A Ki mixed with a percent inhibition will sort the assay format.&lt;/p&gt;
+&lt;p&gt;A good rank still does not mean the poses are right. The score can prefer the right molecules for a reason that never looks at the pose you are staring at. Larger ligands often pick up more contacts. The
+is where that bias sits. If you compress the ranking into an AUC, the
+is about which pairs enter the number.&lt;/p&gt;
+&lt;h2 id="a-decoy-was-never-assayed"&gt;A decoy was never assayed&lt;/h2&gt;
+&lt;p&gt;A decoy is chosen to resemble an active in simple properties, such as size and polarity, and to differ in topology. Nobody measured it against the protein. It is a control for the cheap ways a score can separate two lists. It is not an inactive.&lt;/p&gt;
+&lt;p&gt;DUD-E is a prepared benchmark of actives and property-matched decoys for a fixed set of targets [1]. It is not a tool that builds decoys for a protein outside that set. If your target is absent, stay with assayed inactives, or build a matched set on purpose and say that you did.&lt;/p&gt;
+&lt;p&gt;The way this control fails is analog bias. If the actives share a scaffold and the decoys do not, a fingerprint ranks the lists without using the pocket. Docking then gets credit for a separation that a 2D method already had. Property matching makes that cheat harder. It does not turn a decoy into a compound that was tested.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 256" role="img" aria-labelledby="dockval-sub-title dockval-sub-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="dockval-sub-title"&gt;What the substitute checks are allowed to say&lt;/title&gt;
+&lt;desc id="dockval-sub-desc"&gt;Five rows. Assayed actives against inactives is a ranking. Decoys are a bias check. A non-cognate structure still needs the holo for an RMSD. Agreement across scores is consistency. Rescoring or a short MD is another model.&lt;/desc&gt;
+&lt;text x="360" y="26" fill="currentColor" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;What the substitute checks are allowed to say&lt;/text&gt;
+&lt;g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" fill="currentColor"&gt;
+&lt;rect x="28" y="44" width="664" height="36" rx="8" fill="#27ae60" fill-opacity="0.12"/&gt;
+&lt;text x="44" y="67"&gt;Actives above tested inactives&lt;/text&gt;
+&lt;text x="430" y="67" fill="#27ae60"&gt;Ranking. Not the pose.&lt;/text&gt;
+&lt;rect x="28" y="86" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
+&lt;text x="44" y="109"&gt;Actives against property-matched decoys&lt;/text&gt;
+&lt;text x="430" y="109" fill="#f2994a"&gt;Bias check. Not an inactive.&lt;/text&gt;
+&lt;rect x="28" y="128" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
+&lt;text x="44" y="151"&gt;Ligand into a non-cognate structure&lt;/text&gt;
+&lt;text x="430" y="151" fill="#f2994a"&gt;RMSD only back on the holo.&lt;/text&gt;
+&lt;rect x="28" y="170" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
+&lt;text x="44" y="193"&gt;Several scoring functions agree&lt;/text&gt;
+&lt;text x="430" y="193" fill="#f2994a"&gt;Consistency. Not a crystal.&lt;/text&gt;
+&lt;rect x="28" y="212" width="664" height="36" rx="8" fill="#f2994a" fill-opacity="0.12"/&gt;
+&lt;text x="44" y="235"&gt;Rescore, or a short MD&lt;/text&gt;
+&lt;text x="430" y="235" fill="#f2994a"&gt;Another model. Not an assay.&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; The green row is the ranking you can test from assayed labels. Each orange row is a real follow-up, and the sentence on the right is the only claim it supports.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="a-homolog-is-weaker-than-a-cross-dock"&gt;A homolog is weaker than a cross-dock&lt;/h2&gt;
+&lt;p&gt;A ligand from a related protein tells you whether your site can host that kind of molecule. It does not give you experimental coordinates for your protein. Keep the name honest. That is a homolog check.&lt;/p&gt;
+&lt;p&gt;Cross-docking is narrower. The ligand and the protein are the same, and the receptor coordinates come from a different structure. You still need one structure in which that ligand was observed, or there is nothing to measure the pose against.&lt;/p&gt;
+&lt;h2 id="agreement-is-not-a-crystal"&gt;Agreement is not a crystal&lt;/h2&gt;
+&lt;p&gt;Two docking programs that share a bias will agree on the wrong pose. Consensus is useful when the methods disagree: the pose is not robust, so drop it or look harder. A vote among similar scores does not create an experimental structure.&lt;/p&gt;
+&lt;p&gt;Visual inspection belongs in the same bin if the interaction was specified before you looked. A hydrogen bond required by mutagenesis, or by a series you already trust, is a filter. A hydrogen bond you noticed after the pose appeared is a story you are writing about the picture.&lt;/p&gt;
+&lt;p&gt;MM-GBSA replaces one score with another score. A short MD tells you whether that pose stayed in the site for that run. A pose that leaves is a warning about the model you ran. It is not, by itself, proof that the molecule cannot bind. The
+is about what a quiet trace is allowed to mean.&lt;/p&gt;
+&lt;p&gt;If any structure of this protein contains the ligand, redock it there first, then try the structure you actually mean to screen. Report the RMSD against the experimental pose. If no such ligand exists, rank assayed actives against assayed inactives, and treat decoys, a homolog, consensus, and a short simulation as the checks they are.&lt;/p&gt;
+&lt;h2 id="what-a-ligand-strain-calculation-can-tell-you"&gt;What a ligand strain calculation can tell you&lt;/h2&gt;
+&lt;p&gt;Compare the energy of the extracted ligand in its docked geometry with that of a relaxed conformer at the same level of theory. Keep protonation, stereochemistry, charge and solvent treatment consistent. Record whether you relaxed hydrogens first and which reference conformer you used.&lt;/p&gt;
+&lt;p&gt;A large energy penalty is a reason to inspect torsions and contacts. A small one tells you that the ligand can adopt this geometry cheaply. Establishing whether it occupies the proposed site still requires evidence about the complex.&lt;/p&gt;
+&lt;h2 id="references"&gt;References&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Mysinger, M. M.; Carchia, M.; Irwin, J. J.; Shoichet, B. K. Directory of Useful Decoys, Enhanced (DUD-E): Better Ligands and Decoys for Better Benchmarking. &lt;em&gt;J. Med. Chem.&lt;/em&gt; 2012, 55, 6582–6594. doi:
+.&lt;/li&gt;
+&lt;/ol&gt;</description></item></channel></rss>

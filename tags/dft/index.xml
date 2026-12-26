@@ -1,4 +1,171 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DFT | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/dft/</link><atom:link href="https://yboulaamane.github.io/tags/dft/index.xml" rel="self" type="application/rss+xml"/><description>DFT</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>DFT</title><link>https://yboulaamane.github.io/tags/dft/</link></image><item><title>QM Cluster Models vs QM/MM for Enzyme Active Sites: What Each One Actually Models</title><link>https://yboulaamane.github.io/blog/qm-cluster-models-vs-qm-mm-for-enzyme-active-sites/</link><pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/qm-cluster-models-vs-qm-mm-for-enzyme-active-sites/</guid><description>&lt;p&gt;A paper that studied an enzyme &amp;ldquo;at the QM level&amp;rdquo; has not said which model was used. A QM cluster is a finite piece of the active site, cut out of the protein and treated entirely with quantum mechanics, usually DFT. QM/MM keeps the rest of the protein, and usually the solvent, in the calculation and couples that environment to the quantum region. Both have a long record in computational enzymology. They are different approximations, and a methods section that swaps the names is describing a calculation that was not run.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DFT | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/dft/</link><atom:link href="https://yboulaamane.github.io/tags/dft/index.xml" rel="self" type="application/rss+xml"/><description>DFT</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Wed, 15 Apr 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>DFT</title><link>https://yboulaamane.github.io/tags/dft/</link></image><item><title>What Can ORCA Tell Us About a Drug Molecule? A Practical Quantum Chemistry Guide</title><link>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</link><pubDate>Wed, 15 Apr 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</guid><description>&lt;p&gt;ORCA reports the electrons of a ligand. A docking pose and a dynamics trajectory do not. The useful step is matching the calculation to the question: geometry, charge distribution, an orbital energy, a redox difference, or a spectrum. A number from the wrong job does not become a binding affinity.&lt;/p&gt;
+&lt;p&gt;
+is the electronic-structure package used for that job. Version 6.0, released in July 2024, is the rewrite described by Neese [1]. The method-choice note on this site,
+, still applies to every input below.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 168" role="img" aria-labelledby="orca-flow-title orca-flow-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="orca-flow-title"&gt;From a conformer ensemble to an electronic property&lt;/title&gt;
+&lt;desc id="orca-flow-desc"&gt;GOAT builds a conformer ensemble, a DFT calculation optimizes geometry and energy, property jobs produce electrostatic potentials, orbitals and spectra, and the last step reads those numbers against a stated chemical question.&lt;/desc&gt;
+&lt;defs&gt;
+&lt;marker id="arrow-orca-flow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
+&lt;/defs&gt;
+&lt;g fill="none" stroke-width="2"&gt;
+&lt;rect x="16" y="36" width="150" height="96" rx="14" fill="#2f80ed" fill-opacity="0.12" stroke="#2f80ed"/&gt;
+&lt;path d="M166 84 H186" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
+&lt;rect x="196" y="36" width="150" height="96" rx="14" fill="#27ae60" fill-opacity="0.12" stroke="#27ae60"/&gt;
+&lt;path d="M346 84 H366" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
+&lt;rect x="376" y="36" width="150" height="96" rx="14" fill="#f2994a" fill-opacity="0.12" stroke="#f2994a"/&gt;
+&lt;path d="M526 84 H546" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
+&lt;rect x="556" y="36" width="150" height="96" rx="14" fill="#9b51e0" fill-opacity="0.12" stroke="#9b51e0"/&gt;
+&lt;/g&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
+&lt;text x="91" y="78" font-size="16" font-weight="700"&gt;GOAT&lt;/text&gt;
+&lt;text x="91" y="102" font-size="13"&gt;Conformer ensemble&lt;/text&gt;
+&lt;text x="271" y="78" font-size="16" font-weight="700"&gt;DFT&lt;/text&gt;
+&lt;text x="271" y="102" font-size="13"&gt;Geometry and energy&lt;/text&gt;
+&lt;text x="451" y="78" font-size="16" font-weight="700"&gt;Properties&lt;/text&gt;
+&lt;text x="451" y="102" font-size="13"&gt;MEP, orbitals, spectra&lt;/text&gt;
+&lt;text x="631" y="78" font-size="16" font-weight="700"&gt;The question&lt;/text&gt;
+&lt;text x="631" y="102" font-size="13"&gt;Read the number&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Each box is a different calculation. The ensemble, the energy, and a property are not interchangeable outputs.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="start-with-the-conformers"&gt;Start with the conformers&lt;/h2&gt;
+&lt;p&gt;A flexible ligand is a population of structures. Bond rotation and intramolecular hydrogen bonds move both the energy and the electronic properties. A gap or a dipole computed on one arbitrary conformer describes that conformer.&lt;/p&gt;
+&lt;p&gt;ORCA 6 includes GOAT, a global optimization algorithm for molecules and clusters [2]. The manual documents the keyword as &lt;code&gt;! GOAT&lt;/code&gt;, used together with a method. The search runs many geometry optimizations, so the method has to be a fast one [3]. Structures are kept along the way, which means the result is an ensemble with relative energies, not a single optimized geometry [2], [3].&lt;/p&gt;
+&lt;p&gt;At temperature $T$, a Boltzmann weight of conformer $i$ is&lt;/p&gt;
+$$
+p_i=\frac{e^{-\Delta G_i/(RT)}}{\sum_j e^{-\Delta G_j/(RT)}}.
+$$&lt;p&gt;The exponent takes a relative free energy. An electronic energy difference is not that free energy, and a gas-phase ranking is not the population in solution. For a flexible ligand, report the low-energy set and the weights, and say which energy was used to compute them.&lt;/p&gt;
+&lt;h2 id="what-the-method-line-is-doing"&gt;What the method line is doing&lt;/h2&gt;
+&lt;p&gt;A label such as B3LYP-D3(BJ)/def2-TZVP is three decisions written as one string.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;B3LYP is a hybrid functional. It approximates exchange and correlation. It is not a universal choice for barriers, metal complexes, charge-transfer states, or redox potentials.&lt;/li&gt;
+&lt;li&gt;D3(BJ) is Grimme&amp;rsquo;s D3 dispersion correction with Becke–Johnson damping. Without a dispersion correction, noncovalent contacts and some conformer preferences sit on the wrong surface.&lt;/li&gt;
+&lt;li&gt;def2-TZVP is a triple-zeta valence basis with polarization. It gives the orbitals more flexibility than a minimal or double-zeta basis.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A geometry optimization plus a harmonic frequency job, with the charge and multiplicity still to be set, looks like this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;! B3LYP D3BJ def2-TZVP Opt Freq TightSCF
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;* xyz 0 1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ... atomic coordinates ...
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;*
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The &lt;code&gt;0 1&lt;/code&gt; is charge and multiplicity for a neutral closed-shell example. Both have to match the molecule in the coordinate block, and the coordinate block has to be a real structure. Harmonic frequencies then check the stationary point: a local minimum on that surface has no imaginary mode. Zero imaginary modes do not mean the structure is the global minimum. That is the conformer search.&lt;/p&gt;
+&lt;p&gt;This keyword line is a way to read an input. It is not the production default argued in the
+. That note&amp;rsquo;s objection to the old default is the missing dispersion and the small basis. D3(BJ) and a triple-zeta basis answer those two objections. They do not make B3LYP the right functional for every property. If the experiment was run in solution, the gas-phase number can dominate the error. ORCA 6 documents CPCM and an analytic SMD Hessian for implicit solvent [1]. The same note names SMD and COSMO-RS when the data are solution data.&lt;/p&gt;
+&lt;h2 id="electrostatic-potential-is-a-map-not-an-affinity"&gt;Electrostatic potential is a map, not an affinity&lt;/h2&gt;
+&lt;p&gt;A molecular electrostatic potential (MEP) is the potential from the nuclei and the electrons, usually drawn on an electron-density isosurface. Electron-rich regions and electron-poor regions are then visible on one picture, which is a way to talk about electrostatic complementarity with a partner.&lt;/p&gt;
+&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 230" role="img" aria-labelledby="orca-mep-title orca-mep-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="orca-mep-title"&gt;Illustrative electrostatic-potential coloring&lt;/title&gt;
+&lt;desc id="orca-mep-desc"&gt;A schematic molecular surface colored from red, marked as electron-rich and negative, to blue, marked as electron-poor and positive. The drawing is not a computed ORCA surface.&lt;/desc&gt;
+&lt;defs&gt;
+&lt;linearGradient id="orca-mep" x1="0" x2="1"&gt;
+&lt;stop offset="0" stop-color="#e85a5a"/&gt;
+&lt;stop offset="0.5" stop-color="#f0dc87"/&gt;
+&lt;stop offset="1" stop-color="#3d7fd6"/&gt;
+&lt;/linearGradient&gt;
+&lt;/defs&gt;
+&lt;path d="M250 118c-24-62 52-98 110-58 45-48 114-10 116 33 78-13 106 74 42 95-51 19-76-10-118-1-64 22-104-8-150-69Z" fill="url(#orca-mep)" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;
+&lt;text x="36" y="78" font-size="15" font-weight="700"&gt;Electron-rich&lt;/text&gt;
+&lt;text x="36" y="100" font-size="13"&gt;Negative potential&lt;/text&gt;
+&lt;text x="560" y="78" font-size="15" font-weight="700"&gt;Electron-poor&lt;/text&gt;
+&lt;text x="560" y="100" font-size="13"&gt;Positive potential&lt;/text&gt;
+&lt;/g&gt;
+&lt;g fill="none" stroke="currentColor" stroke-width="1.5"&gt;
+&lt;path d="M148 112h78"/&gt;
+&lt;path d="M520 112h-70"/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Coloring convention used in this drawing: red is negative potential, blue is positive. The shape is illustrative. It is not an ORCA surface.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;An MEP can suggest where a hydrogen-bond donor or a cation would sit if electrostatics dominated. Solvation, desolvation, steric fit, protein motion, and entropy are still outside the picture. The map does not assign a binding affinity.&lt;/p&gt;
+&lt;h2 id="orbital-gaps-are-descriptors"&gt;Orbital gaps are descriptors&lt;/h2&gt;
+&lt;p&gt;The highest occupied and lowest unoccupied Kohn–Sham orbitals, HOMO and LUMO, are a compact picture of where the density can donate or accept an electron, and of which regions a low-lying excitation might involve. The gap drawn between them is&lt;/p&gt;
+$$
+\Delta\varepsilon=\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}}.
+$$&lt;figure style="margin:2rem 0;"&gt;
+&lt;svg viewBox="0 0 720 210" role="img" aria-labelledby="orca-gap-title orca-gap-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;title id="orca-gap-title"&gt;Schematic HOMO and LUMO levels&lt;/title&gt;
+&lt;desc id="orca-gap-desc"&gt;Two horizontal levels. The lower level is the HOMO and the upper level is the LUMO. A vertical arrow between them is the orbital gap, the LUMO energy minus the HOMO energy. The drawing is not an experimental excitation energy.&lt;/desc&gt;
+&lt;defs&gt;
+&lt;marker id="arrow-orca-gap" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
+&lt;/defs&gt;
+&lt;path d="M180 150h220" stroke="#27ae60" stroke-width="5" stroke-linecap="round"/&gt;
+&lt;path d="M180 62h220" stroke="#f2994a" stroke-width="5" stroke-linecap="round"/&gt;
+&lt;path d="M430 142V74" marker-end="url(#arrow-orca-gap)" stroke="currentColor" stroke-width="2" fill="none"/&gt;
+&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;
+&lt;text x="48" y="68" font-size="16" font-weight="700"&gt;LUMO&lt;/text&gt;
+&lt;text x="48" y="156" font-size="16" font-weight="700"&gt;HOMO&lt;/text&gt;
+&lt;text x="460" y="100" font-size="16" font-weight="700"&gt;Orbital gap&lt;/text&gt;
+&lt;text x="460" y="124" font-size="14"&gt;LUMO energy minus HOMO energy&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; Schematic Kohn–Sham levels. The gap is an orbital-energy difference, not a measured excitation energy.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;A smaller gap is sometimes read as &amp;ldquo;more reactive.&amp;rdquo; That reading skips the reaction. A Kohn–Sham gap is not, in general, an optical excitation energy, a fundamental gap, or a potency. The reaction and the experiment decide what the number means.&lt;/p&gt;
+&lt;p&gt;Conceptual DFT sometimes compresses the same idea into electronegativity $\chi$, hardness $\eta$, and electrophilicity $\omega$, estimated from an ionization energy $I$ and an electron affinity $A$:&lt;/p&gt;
+$$
+\chi\approx\frac{I+A}{2},\qquad
+\eta\approx\frac{I-A}{2},\qquad
+\omega\approx\frac{\chi^{2}}{2\eta}.
+$$&lt;p&gt;For a number you intend to compare, take $I$ and $A$ from total-energy differences of the charge states, a $\Delta$SCF calculation, and state whether the geometry was frozen (vertical) or relaxed (adiabatic). Substituting raw orbital energies for $I$ and $A$ is a further approximation, and it should be labeled as one.&lt;/p&gt;
+&lt;h2 id="redox-is-a-difference-of-states"&gt;Redox is a difference of states&lt;/h2&gt;
+&lt;p&gt;Oxidation and reduction matter for metabolism, electron transfer, and some toxicity paths. ORCA can compute the charge states. An oxidation free energy is the free-energy difference between the oxidized species and the reduced species. Turning that difference into a potential also needs a reference electrode and a solvation treatment that are the same for every molecule in the comparison.&lt;/p&gt;
+&lt;p&gt;A structural change can make an oxidation more or less costly. That is a well-posed ORCA question. The site of CYP-mediated metabolism is a different question. Enzyme pose, the catalytic barrier, the spin state, and the reactive oxygen species are not encoded in the ligand HOMO.&lt;/p&gt;
+&lt;h2 id="spectra-are-where-the-calculation-meets-a-measurement"&gt;Spectra are where the calculation meets a measurement&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Property&lt;/th&gt;
+&lt;th&gt;Typical ORCA job&lt;/th&gt;
+&lt;th&gt;What the comparison can support&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;IR&lt;/td&gt;
+&lt;td&gt;Harmonic frequencies&lt;/td&gt;
+&lt;td&gt;Functional-group assignments, after the harmonic approximation is remembered&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;UV–Vis&lt;/td&gt;
+&lt;td&gt;TD-DFT excited states&lt;/td&gt;
+&lt;td&gt;Which transitions sit under a band, for that functional and that excited-state character&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NMR&lt;/td&gt;
+&lt;td&gt;Shielding&lt;/td&gt;
+&lt;td&gt;Shifts, once a reference and, where needed, a conformer average are in place&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Redox&lt;/td&gt;
+&lt;td&gt;Charge-state energies plus solvation&lt;/td&gt;
+&lt;td&gt;Relative ease of oxidation or reduction under the chosen reference&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Harmonic IR frequencies are commonly scaled. TD-DFT moves with the functional and fails more readily for charge-transfer and double excitations. An NMR shielding is not a chemical shift until it is referenced. None of these jobs replaces the spectrum. They give a candidate assignment.&lt;/p&gt;
+&lt;h2 id="a-fluorine-atom-is-not-a-gap-argument"&gt;A fluorine atom is not a gap argument&lt;/h2&gt;
+&lt;p&gt;Take a matched pair in which adding fluorine changes the assay. A smaller HOMO–LUMO gap on the fluoro analogue is not an explanation of the potency. The questions that can actually be calculated are narrower.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Did the fluorine change the conformer weights, or the intramolecular hydrogen bond?&lt;/li&gt;
+&lt;li&gt;Did the electrostatic potential move at the contact that is supposed to matter?&lt;/li&gt;
+&lt;li&gt;Did the dipole, the acidity, the solvation free energy, or the oxidation energy move?&lt;/li&gt;
+&lt;li&gt;Do the docked poses and the dynamics trajectories show a different contact, and does a measurement test that contact?&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Quantum chemistry describes the ligand. A stronger-binding claim needs the structure, the thermodynamics, and the experiment pointing the same way. The calculation to run is the one that distinguishes those four questions, not the full menu of descriptors followed by a search for a correlation.&lt;/p&gt;
+&lt;h2 id="references"&gt;References&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Neese F. Software update: the ORCA program system, version 6.0. &lt;em&gt;WIREs Comput Mol Sci&lt;/em&gt; 2025;15:e70019. doi:
+. ORCA 6.0 was released in July 2024.&lt;/li&gt;
+&lt;li&gt;de Souza B. GOAT: a global optimization algorithm for molecules and atomic clusters. &lt;em&gt;Angew Chem Int Ed&lt;/em&gt; 2025;64:e202500393. doi:
+&lt;/li&gt;
+&lt;li&gt;ORCA 6.0 manual, section 6.4, GOAT.
+&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>QM Cluster Models vs QM/MM for Enzyme Active Sites: What Each One Actually Models</title><link>https://yboulaamane.github.io/blog/qm-cluster-models-vs-qm-mm-for-enzyme-active-sites/</link><pubDate>Wed, 16 Jul 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/qm-cluster-models-vs-qm-mm-for-enzyme-active-sites/</guid><description>&lt;p&gt;A paper that studied an enzyme &amp;ldquo;at the QM level&amp;rdquo; has not said which model was used. A QM cluster is a finite piece of the active site, cut out of the protein and treated entirely with quantum mechanics, usually DFT. QM/MM keeps the rest of the protein, and usually the solvent, in the calculation and couples that environment to the quantum region. Both have a long record in computational enzymology. They are different approximations, and a methods section that swaps the names is describing a calculation that was not run.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 720 300" role="img" aria-labelledby="qmcl-split-title qmcl-split-desc" style="width:100%;height:auto;display:block;"&gt;
 &lt;title id="qmcl-split-title"&gt;A cluster deletes the protein. QM/MM keeps it and couples it.&lt;/title&gt;
@@ -231,172 +398,5 @@ is why that old default is not the protocol to copy onto an active site.&lt;/p&g
 &lt;li&gt;Shaik S, Cohen S, Wang Y, Chen H, Kumar D, Thiel W. P450 enzymes: their structure, reactivity, and selectivity—modeled by QM/MM calculations. &lt;em&gt;Chem Rev&lt;/em&gt; 2010;110:949–1017. doi:
 &lt;/li&gt;
 &lt;li&gt;Prejanò M, Marino T, Russo N. QM cluster or QM/MM in computational enzymology: the test case of LigW-decarboxylase. &lt;em&gt;Front Chem&lt;/em&gt; 2018;6:249. doi:
-&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>What Can ORCA Tell Us About a Drug Molecule? A Practical Quantum Chemistry Guide</title><link>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</link><pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</guid><description>&lt;p&gt;ORCA reports the electrons of a ligand. A docking pose and a dynamics trajectory do not. The useful step is matching the calculation to the question: geometry, charge distribution, an orbital energy, a redox difference, or a spectrum. A number from the wrong job does not become a binding affinity.&lt;/p&gt;
-&lt;p&gt;
-is the electronic-structure package used for that job. Version 6.0, released in July 2024, is the rewrite described by Neese [1]. The method-choice note on this site,
-, still applies to every input below.&lt;/p&gt;
-&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 720 168" role="img" aria-labelledby="orca-flow-title orca-flow-desc" style="width:100%;height:auto;display:block;"&gt;
-&lt;title id="orca-flow-title"&gt;From a conformer ensemble to an electronic property&lt;/title&gt;
-&lt;desc id="orca-flow-desc"&gt;GOAT builds a conformer ensemble, a DFT calculation optimizes geometry and energy, property jobs produce electrostatic potentials, orbitals and spectra, and the last step reads those numbers against a stated chemical question.&lt;/desc&gt;
-&lt;defs&gt;
-&lt;marker id="arrow-orca-flow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
-&lt;/defs&gt;
-&lt;g fill="none" stroke-width="2"&gt;
-&lt;rect x="16" y="36" width="150" height="96" rx="14" fill="#2f80ed" fill-opacity="0.12" stroke="#2f80ed"/&gt;
-&lt;path d="M166 84 H186" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
-&lt;rect x="196" y="36" width="150" height="96" rx="14" fill="#27ae60" fill-opacity="0.12" stroke="#27ae60"/&gt;
-&lt;path d="M346 84 H366" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
-&lt;rect x="376" y="36" width="150" height="96" rx="14" fill="#f2994a" fill-opacity="0.12" stroke="#f2994a"/&gt;
-&lt;path d="M526 84 H546" marker-end="url(#arrow-orca-flow)" stroke="currentColor"/&gt;
-&lt;rect x="556" y="36" width="150" height="96" rx="14" fill="#9b51e0" fill-opacity="0.12" stroke="#9b51e0"/&gt;
-&lt;/g&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
-&lt;text x="91" y="78" font-size="16" font-weight="700"&gt;GOAT&lt;/text&gt;
-&lt;text x="91" y="102" font-size="13"&gt;Conformer ensemble&lt;/text&gt;
-&lt;text x="271" y="78" font-size="16" font-weight="700"&gt;DFT&lt;/text&gt;
-&lt;text x="271" y="102" font-size="13"&gt;Geometry and energy&lt;/text&gt;
-&lt;text x="451" y="78" font-size="16" font-weight="700"&gt;Properties&lt;/text&gt;
-&lt;text x="451" y="102" font-size="13"&gt;MEP, orbitals, spectra&lt;/text&gt;
-&lt;text x="631" y="78" font-size="16" font-weight="700"&gt;The question&lt;/text&gt;
-&lt;text x="631" y="102" font-size="13"&gt;Read the number&lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Each box is a different calculation. The ensemble, the energy, and a property are not interchangeable outputs.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="start-with-the-conformers"&gt;Start with the conformers&lt;/h2&gt;
-&lt;p&gt;A flexible ligand is a population of structures. Bond rotation and intramolecular hydrogen bonds move both the energy and the electronic properties. A gap or a dipole computed on one arbitrary conformer describes that conformer.&lt;/p&gt;
-&lt;p&gt;ORCA 6 includes GOAT, a global optimization algorithm for molecules and clusters [2]. The manual documents the keyword as &lt;code&gt;! GOAT&lt;/code&gt;, used together with a method. The search runs many geometry optimizations, so the method has to be a fast one [3]. Structures are kept along the way, which means the result is an ensemble with relative energies, not a single optimized geometry [2], [3].&lt;/p&gt;
-&lt;p&gt;At temperature $T$, a Boltzmann weight of conformer $i$ is&lt;/p&gt;
-$$
-p_i=\frac{e^{-\Delta G_i/(RT)}}{\sum_j e^{-\Delta G_j/(RT)}}.
-$$&lt;p&gt;The exponent takes a relative free energy. An electronic energy difference is not that free energy, and a gas-phase ranking is not the population in solution. For a flexible ligand, report the low-energy set and the weights, and say which energy was used to compute them.&lt;/p&gt;
-&lt;h2 id="what-the-method-line-is-doing"&gt;What the method line is doing&lt;/h2&gt;
-&lt;p&gt;A label such as B3LYP-D3(BJ)/def2-TZVP is three decisions written as one string.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;B3LYP is a hybrid functional. It approximates exchange and correlation. It is not a universal choice for barriers, metal complexes, charge-transfer states, or redox potentials.&lt;/li&gt;
-&lt;li&gt;D3(BJ) is Grimme&amp;rsquo;s D3 dispersion correction with Becke–Johnson damping. Without a dispersion correction, noncovalent contacts and some conformer preferences sit on the wrong surface.&lt;/li&gt;
-&lt;li&gt;def2-TZVP is a triple-zeta valence basis with polarization. It gives the orbitals more flexibility than a minimal or double-zeta basis.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;A geometry optimization plus a harmonic frequency job, with the charge and multiplicity still to be set, looks like this:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;! B3LYP D3BJ def2-TZVP Opt Freq TightSCF
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;* xyz 0 1
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ... atomic coordinates ...
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;*
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The &lt;code&gt;0 1&lt;/code&gt; is charge and multiplicity for a neutral closed-shell example. Both have to match the molecule in the coordinate block, and the coordinate block has to be a real structure. Harmonic frequencies then check the stationary point: a local minimum on that surface has no imaginary mode. Zero imaginary modes do not mean the structure is the global minimum. That is the conformer search.&lt;/p&gt;
-&lt;p&gt;This keyword line is a way to read an input. It is not the production default argued in the
-. That note&amp;rsquo;s objection to the old default is the missing dispersion and the small basis. D3(BJ) and a triple-zeta basis answer those two objections. They do not make B3LYP the right functional for every property. If the experiment was run in solution, the gas-phase number can dominate the error. ORCA 6 documents CPCM and an analytic SMD Hessian for implicit solvent [1]. The same note names SMD and COSMO-RS when the data are solution data.&lt;/p&gt;
-&lt;h2 id="electrostatic-potential-is-a-map-not-an-affinity"&gt;Electrostatic potential is a map, not an affinity&lt;/h2&gt;
-&lt;p&gt;A molecular electrostatic potential (MEP) is the potential from the nuclei and the electrons, usually drawn on an electron-density isosurface. Electron-rich regions and electron-poor regions are then visible on one picture, which is a way to talk about electrostatic complementarity with a partner.&lt;/p&gt;
-&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 720 230" role="img" aria-labelledby="orca-mep-title orca-mep-desc" style="width:100%;height:auto;display:block;"&gt;
-&lt;title id="orca-mep-title"&gt;Illustrative electrostatic-potential coloring&lt;/title&gt;
-&lt;desc id="orca-mep-desc"&gt;A schematic molecular surface colored from red, marked as electron-rich and negative, to blue, marked as electron-poor and positive. The drawing is not a computed ORCA surface.&lt;/desc&gt;
-&lt;defs&gt;
-&lt;linearGradient id="orca-mep" x1="0" x2="1"&gt;
-&lt;stop offset="0" stop-color="#e85a5a"/&gt;
-&lt;stop offset="0.5" stop-color="#f0dc87"/&gt;
-&lt;stop offset="1" stop-color="#3d7fd6"/&gt;
-&lt;/linearGradient&gt;
-&lt;/defs&gt;
-&lt;path d="M250 118c-24-62 52-98 110-58 45-48 114-10 116 33 78-13 106 74 42 95-51 19-76-10-118-1-64 22-104-8-150-69Z" fill="url(#orca-mep)" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;
-&lt;text x="36" y="78" font-size="15" font-weight="700"&gt;Electron-rich&lt;/text&gt;
-&lt;text x="36" y="100" font-size="13"&gt;Negative potential&lt;/text&gt;
-&lt;text x="560" y="78" font-size="15" font-weight="700"&gt;Electron-poor&lt;/text&gt;
-&lt;text x="560" y="100" font-size="13"&gt;Positive potential&lt;/text&gt;
-&lt;/g&gt;
-&lt;g fill="none" stroke="currentColor" stroke-width="1.5"&gt;
-&lt;path d="M148 112h78"/&gt;
-&lt;path d="M520 112h-70"/&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Coloring convention used in this drawing: red is negative potential, blue is positive. The shape is illustrative. It is not an ORCA surface.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;An MEP can suggest where a hydrogen-bond donor or a cation would sit if electrostatics dominated. Solvation, desolvation, steric fit, protein motion, and entropy are still outside the picture. The map does not assign a binding affinity.&lt;/p&gt;
-&lt;h2 id="orbital-gaps-are-descriptors"&gt;Orbital gaps are descriptors&lt;/h2&gt;
-&lt;p&gt;The highest occupied and lowest unoccupied Kohn–Sham orbitals, HOMO and LUMO, are a compact picture of where the density can donate or accept an electron, and of which regions a low-lying excitation might involve. The gap drawn between them is&lt;/p&gt;
-$$
-\Delta\varepsilon=\varepsilon_{\mathrm{LUMO}}-\varepsilon_{\mathrm{HOMO}}.
-$$&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 720 210" role="img" aria-labelledby="orca-gap-title orca-gap-desc" style="width:100%;height:auto;display:block;"&gt;
-&lt;title id="orca-gap-title"&gt;Schematic HOMO and LUMO levels&lt;/title&gt;
-&lt;desc id="orca-gap-desc"&gt;Two horizontal levels. The lower level is the HOMO and the upper level is the LUMO. A vertical arrow between them is the orbital gap, the LUMO energy minus the HOMO energy. The drawing is not an experimental excitation energy.&lt;/desc&gt;
-&lt;defs&gt;
-&lt;marker id="arrow-orca-gap" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;
-&lt;/defs&gt;
-&lt;path d="M180 150h220" stroke="#27ae60" stroke-width="5" stroke-linecap="round"/&gt;
-&lt;path d="M180 62h220" stroke="#f2994a" stroke-width="5" stroke-linecap="round"/&gt;
-&lt;path d="M430 142V74" marker-end="url(#arrow-orca-gap)" stroke="currentColor" stroke-width="2" fill="none"/&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"&gt;
-&lt;text x="48" y="68" font-size="16" font-weight="700"&gt;LUMO&lt;/text&gt;
-&lt;text x="48" y="156" font-size="16" font-weight="700"&gt;HOMO&lt;/text&gt;
-&lt;text x="460" y="100" font-size="16" font-weight="700"&gt;Orbital gap&lt;/text&gt;
-&lt;text x="460" y="124" font-size="14"&gt;LUMO energy minus HOMO energy&lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; Schematic Kohn–Sham levels. The gap is an orbital-energy difference, not a measured excitation energy.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;A smaller gap is sometimes read as &amp;ldquo;more reactive.&amp;rdquo; That reading skips the reaction. A Kohn–Sham gap is not, in general, an optical excitation energy, a fundamental gap, or a potency. The reaction and the experiment decide what the number means.&lt;/p&gt;
-&lt;p&gt;Conceptual DFT sometimes compresses the same idea into electronegativity $\chi$, hardness $\eta$, and electrophilicity $\omega$, estimated from an ionization energy $I$ and an electron affinity $A$:&lt;/p&gt;
-$$
-\chi\approx\frac{I+A}{2},\qquad
-\eta\approx\frac{I-A}{2},\qquad
-\omega\approx\frac{\chi^{2}}{2\eta}.
-$$&lt;p&gt;For a number you intend to compare, take $I$ and $A$ from total-energy differences of the charge states, a $\Delta$SCF calculation, and state whether the geometry was frozen (vertical) or relaxed (adiabatic). Substituting raw orbital energies for $I$ and $A$ is a further approximation, and it should be labeled as one.&lt;/p&gt;
-&lt;h2 id="redox-is-a-difference-of-states"&gt;Redox is a difference of states&lt;/h2&gt;
-&lt;p&gt;Oxidation and reduction matter for metabolism, electron transfer, and some toxicity paths. ORCA can compute the charge states. An oxidation free energy is the free-energy difference between the oxidized species and the reduced species. Turning that difference into a potential also needs a reference electrode and a solvation treatment that are the same for every molecule in the comparison.&lt;/p&gt;
-&lt;p&gt;A structural change can make an oxidation more or less costly. That is a well-posed ORCA question. The site of CYP-mediated metabolism is a different question. Enzyme pose, the catalytic barrier, the spin state, and the reactive oxygen species are not encoded in the ligand HOMO.&lt;/p&gt;
-&lt;h2 id="spectra-are-where-the-calculation-meets-a-measurement"&gt;Spectra are where the calculation meets a measurement&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Property&lt;/th&gt;
-&lt;th&gt;Typical ORCA job&lt;/th&gt;
-&lt;th&gt;What the comparison can support&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;IR&lt;/td&gt;
-&lt;td&gt;Harmonic frequencies&lt;/td&gt;
-&lt;td&gt;Functional-group assignments, after the harmonic approximation is remembered&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;UV–Vis&lt;/td&gt;
-&lt;td&gt;TD-DFT excited states&lt;/td&gt;
-&lt;td&gt;Which transitions sit under a band, for that functional and that excited-state character&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;NMR&lt;/td&gt;
-&lt;td&gt;Shielding&lt;/td&gt;
-&lt;td&gt;Shifts, once a reference and, where needed, a conformer average are in place&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Redox&lt;/td&gt;
-&lt;td&gt;Charge-state energies plus solvation&lt;/td&gt;
-&lt;td&gt;Relative ease of oxidation or reduction under the chosen reference&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Harmonic IR frequencies are commonly scaled. TD-DFT moves with the functional and fails more readily for charge-transfer and double excitations. An NMR shielding is not a chemical shift until it is referenced. None of these jobs replaces the spectrum. They give a candidate assignment.&lt;/p&gt;
-&lt;h2 id="a-fluorine-atom-is-not-a-gap-argument"&gt;A fluorine atom is not a gap argument&lt;/h2&gt;
-&lt;p&gt;Take a matched pair in which adding fluorine changes the assay. A smaller HOMO–LUMO gap on the fluoro analogue is not an explanation of the potency. The questions that can actually be calculated are narrower.&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Did the fluorine change the conformer weights, or the intramolecular hydrogen bond?&lt;/li&gt;
-&lt;li&gt;Did the electrostatic potential move at the contact that is supposed to matter?&lt;/li&gt;
-&lt;li&gt;Did the dipole, the acidity, the solvation free energy, or the oxidation energy move?&lt;/li&gt;
-&lt;li&gt;Do the docked poses and the dynamics trajectories show a different contact, and does a measurement test that contact?&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Quantum chemistry describes the ligand. A stronger-binding claim needs the structure, the thermodynamics, and the experiment pointing the same way. The calculation to run is the one that distinguishes those four questions, not the full menu of descriptors followed by a search for a correlation.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Neese F. Software update: the ORCA program system, version 6.0. &lt;em&gt;WIREs Comput Mol Sci&lt;/em&gt; 2025;15:e70019. doi:
-. ORCA 6.0 was released in July 2024.&lt;/li&gt;
-&lt;li&gt;de Souza B. GOAT: a global optimization algorithm for molecules and atomic clusters. &lt;em&gt;Angew Chem Int Ed&lt;/em&gt; 2025;64:e202500393. doi:
-&lt;/li&gt;
-&lt;li&gt;ORCA 6.0 manual, section 6.4, GOAT.
 &lt;/li&gt;
 &lt;/ol&gt;</description></item></channel></rss>
