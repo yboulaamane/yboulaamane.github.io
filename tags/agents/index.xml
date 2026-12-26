@@ -78,9 +78,7 @@
 &lt;hr&gt;
 &lt;h2 id="3-from-hands-on-coder-to-agentic-manager"&gt;3. From Hands-On Coder to Agentic Manager&lt;/h2&gt;
 &lt;p&gt;The panelists described a shift in what scientists spend their time on, not a replacement of scientists. Researchers move away from writing every script and wrangling every file format by hand, and toward defining the scientific question, designing the verification tests, and directing specialized agents across parallel hypotheses. A job such as converting file formats between docking and MD packages becomes something to delegate and then verify.&lt;/p&gt;
-&lt;p&gt;The tools that deliver reliable numbers, such as RDKit, docking programs, and MD engines, have been built and validated over decades. In this framing the LLM adds the most value by connecting those tools and leaving the calculations to them, and the practical result is more modest than the early promise of drugs conjured from scratch. For a practical look at working with coding agents day-to-day, see
-. The same shift in working practice, from prompting a model to building systems around it, is discussed in
-.&lt;/p&gt;
+&lt;p&gt;The tools that deliver reliable numbers, such as RDKit, docking programs, and MD engines, have been built and validated over decades. In this framing the LLM adds the most value by connecting those tools and leaving the calculations to them, and the practical result is more modest than the early promise of drugs conjured from scratch.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id="key-takeaways"&gt;Key Takeaways&lt;/h2&gt;
 &lt;ol&gt;
@@ -199,7 +197,7 @@ is an open standard for exposing tools, data sources, and functions to an LLM th
 &lt;p&gt;Agentic systems are powerful, but they are not a substitute for judgment, and treating them as one is how pipelines produce confident nonsense.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Hallucination still happens - now with tools.&lt;/strong&gt; Grounding reduces fabrication but doesn&amp;rsquo;t eliminate it. An agent can call the right tool with the wrong arguments, or misinterpret a correct result. Outputs need validation, not trust.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The physics lives in the tools, not the LLM.&lt;/strong&gt; A docking score is only as good as the docking engine and its setup. The agent&amp;rsquo;s reasoning cannot rescue a poorly prepared receptor or bad charges (see the
+&lt;li&gt;&lt;strong&gt;The physics lives in the tools, not the LLM.&lt;/strong&gt; A docking score is only as good as the docking engine and its setup. The agent&amp;rsquo;s reasoning cannot rescue a poorly prepared receptor or incorrect protonation (see the
 ).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Reproducibility is hard.&lt;/strong&gt; Non-deterministic LLM behaviour makes runs difficult to reproduce exactly. Pin model versions, log every tool call and its inputs, and treat agent transcripts as part of the experimental record.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Cost and latency add up.&lt;/strong&gt; Multi-agent loops with critique steps can issue many model calls per task; this matters at virtual-screening scale.&lt;/li&gt;

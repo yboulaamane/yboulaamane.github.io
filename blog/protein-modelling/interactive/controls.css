@@ -1,0 +1,10 @@
+body { background: transparent; color: #172436; }
+button { background: transparent; color: inherit; border-color: #718198; }
+button[aria-pressed=true] { background: #265db0; border-color: #265db0; color: white; }
+small { color: #526179; }
+svg { background: #fbfbf9; }
+@media (prefers-color-scheme: dark) {
+  body { color: #f2f4f8; }
+  small { color: #b6c3d3; }
+  button[aria-pressed=true] { background: #94bfff; border-color: #94bfff; color: #11151b; }
+}

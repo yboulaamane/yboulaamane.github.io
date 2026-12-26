@@ -159,8 +159,8 @@ is about whether that conformation is even a plausible fold, which comes before 
 &lt;/svg&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The bottom-right panel is the term a charge does not cover. Greasy side chains pack because water would rather not organize around them. A vacuum minimization will not reproduce that.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;Partial charges are a model of the electrostatic box, assigned before the dynamics, and they depend on the protonation you chose. Histidine, aspartate, glutamate, and the termini are the usual decisions. The
-is about how much that assignment moves a docking score. It does not make the score a free energy. A quantum calculation on the ligand, as in the
+&lt;p&gt;Partial charges are a model of the electrostatic box, assigned before the dynamics, and they depend on the protonation you chose. Histidine, aspartate, glutamate, and the termini are the usual decisions. In docking, the effect depends on
+. A quantum calculation on the ligand, as in the
 , reports the electrons of that molecule. It does not fold the protein and it does not prove the complex.&lt;/p&gt;
 &lt;p&gt;The hydrophobic effect is why an implicit-solvent or vacuum model can fold the wrong core. The chain is not clicking together by electrostatics alone. If the simulation has no water, or a solvent model that ignores that term, the compact structure it finds is answering a different physical question.&lt;/p&gt;
 &lt;h2 id="allostery-is-a-shift-in-how-often-each-shape-appears"&gt;Allostery is a shift in how often each shape appears&lt;/h2&gt;

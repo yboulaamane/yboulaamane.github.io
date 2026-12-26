@@ -8,7 +8,7 @@
 &lt;p&gt;These long-lived kinetic regions are called &lt;strong&gt;metastable states&lt;/strong&gt;. They are the anchor points of molecular dynamics: conformational ensembles that mix internally faster than they exchange with one another.&lt;/p&gt;
 &lt;p&gt;Understanding them is what turns a collection of molecular movies into a model of thermodynamics, mechanism, and kinetics.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 1080 430" role="img" aria-labelledby="landscape-title landscape-desc" style="width:100%;height:auto;display:block;"&gt;
+&lt;svg viewBox="0 0 1080 464" role="img" aria-labelledby="landscape-title landscape-desc" style="width:100%;height:auto;display:block;"&gt;
 &lt;title id="landscape-title"&gt;Metastable states on a free-energy landscape&lt;/title&gt;
 &lt;desc id="landscape-desc"&gt;Three free-energy basins contain rapidly interconverting microstates. High barriers make transitions between the broader metastable basins comparatively rare.&lt;/desc&gt;
 &lt;defs&gt;
@@ -34,7 +34,7 @@
 &lt;text x="250" y="230" font-size="15"&gt;fast intrabasin motion&lt;/text&gt;
 &lt;text x="510" y="85" font-size="16" font-weight="700"&gt;rare barrier crossing&lt;/text&gt;
 &lt;text x="540" y="37" font-size="21" font-weight="700"&gt;Free energy&lt;/text&gt;
-&lt;text x="540" y="405" font-size="15"&gt;conformational coordinate →&lt;/text&gt;
+&lt;text x="540" y="449" font-size="15"&gt;conformational coordinate →&lt;/text&gt;
 &lt;/g&gt;
 &lt;/svg&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Metastability is defined by a separation of timescales: rapid mixing within a basin and comparatively slow exchange between basins. The dots represent microstates, not single rigid conformations.&lt;/figcaption&gt;

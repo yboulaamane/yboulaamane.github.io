@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Reproducibility | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/reproducibility/</link><atom:link href="https://yboulaamane.github.io/tags/reproducibility/index.xml" rel="self" type="application/rss+xml"/><description>Reproducibility</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Reproducibility</title><link>https://yboulaamane.github.io/tags/reproducibility/</link></image><item><title>What Good Computational Chemistry Looks Like Beyond the Service List</title><link>https://yboulaamane.github.io/blog/computational-chemistry-beyond-the-service-list/</link><pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/computational-chemistry-beyond-the-service-list/</guid><description>&lt;p&gt;A plan that lists docking, molecular dynamics, DFT, QSAR, and ADMET sounds complete. The list does not say what happens if two of those calculations disagree, which result would rule a design out, or which files you will get so you can check the work.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Reproducibility | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/reproducibility/</link><atom:link href="https://yboulaamane.github.io/tags/reproducibility/index.xml" rel="self" type="application/rss+xml"/><description>Reproducibility</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 29 Aug 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Reproducibility</title><link>https://yboulaamane.github.io/tags/reproducibility/</link></image><item><title>What Good Computational Chemistry Looks Like Beyond the Service List</title><link>https://yboulaamane.github.io/blog/computational-chemistry-beyond-the-service-list/</link><pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/computational-chemistry-beyond-the-service-list/</guid><description>&lt;p&gt;A plan that lists docking, molecular dynamics, DFT, QSAR, and ADMET sounds complete. The list does not say what happens if two of those calculations disagree, which result would rule a design out, or which files you will get so you can check the work.&lt;/p&gt;
 &lt;p&gt;Infographics of force fields and of algorithm cost are useful reminders. They are a poor substitute for a decision.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 292" role="img" aria-labelledby="svc-ask-title svc-ask-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
@@ -31,46 +31,4 @@ is that check. For a learned model, it is a simple baseline on a split that matc
 &lt;/ol&gt;
 &lt;h2 id="impressive-numbers-need-a-denominator"&gt;Impressive numbers need a denominator&lt;/h2&gt;
 &lt;p&gt;A long simulation does not make one trajectory independent. A generic complexity chart does not predict the ranking quality on your library. A fast machine-learning potential is not automatically accurate outside the chemistry it learned. Those are reasons to name the test before the result arrives.&lt;/p&gt;
-&lt;p&gt;Given a broad menu of methods, or a smaller plan with a control, an uncertainty, and files someone else can run, I take the smaller plan. A method can be added when it answers the next question.&lt;/p&gt;</description></item><item><title>Before You Run Molecular Dynamics, Define What Success Looks Like</title><link>https://yboulaamane.github.io/blog/molecular-dynamics-before-production/</link><pubDate>Mon, 04 May 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/molecular-dynamics-before-production/</guid><description>&lt;p&gt;&amp;ldquo;Run 500 ns&amp;rdquo; is a budget. It is not a question. Before building a system I write one sentence for what the simulation should tell me: whether a loop opens under these conditions, whether a contact persists, or whether two starting structures visit the same states. That sentence chooses the measurement, and it decides whether the run is long enough to support the claim. How length tracks the event is the
-.&lt;/p&gt;
-&lt;figure style="margin:2rem 0;"&gt;
-&lt;svg viewBox="0 0 480 376" role="img" aria-labelledby="md-plan-title md-plan-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
-&lt;title id="md-plan-title"&gt;Four things to name before production&lt;/title&gt;
-&lt;desc id="md-plan-desc"&gt;Four stacked boxes: the question, the chemistry of the model, independent replicas, and the observable that can answer the question.&lt;/desc&gt;
-&lt;defs&gt;&lt;marker id="arrow-md-plan" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
-&lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
-&lt;rect x="16" y="16" width="448" height="68" rx="12" fill="#9b51e0" fill-opacity="0.1" stroke="#9b51e0" stroke-width="2"/&gt;
-&lt;text x="240" y="44.3" font-size="18" font-weight="700"&gt;The question&lt;/text&gt;
-&lt;text x="240" y="67.95" font-size="17"&gt;loop, contact, or state&lt;/text&gt;
-&lt;path d="M240 86 L240 106" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-md-plan)"/&gt;
-&lt;rect x="16" y="108" width="448" height="68" rx="12" fill="#2f80ed" fill-opacity="0.1" stroke="#2f80ed" stroke-width="2"/&gt;
-&lt;text x="240" y="136.3" font-size="18" font-weight="700"&gt;The chemistry&lt;/text&gt;
-&lt;text x="240" y="159.95" font-size="17"&gt;protons, cofactor, ligand&lt;/text&gt;
-&lt;path d="M240 178 L240 198" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-md-plan)"/&gt;
-&lt;rect x="16" y="200" width="448" height="68" rx="12" fill="#f2994a" fill-opacity="0.1" stroke="#f2994a" stroke-width="2"/&gt;
-&lt;text x="240" y="228.3" font-size="18" font-weight="700"&gt;Replicas&lt;/text&gt;
-&lt;text x="240" y="251.95" font-size="17"&gt;the spread, not one run&lt;/text&gt;
-&lt;path d="M240 270 L240 290" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow-md-plan)"/&gt;
-&lt;rect x="16" y="292" width="448" height="68" rx="12" fill="#27ae60" fill-opacity="0.1" stroke="#27ae60" stroke-width="2"/&gt;
-&lt;text x="240" y="320.3" font-size="18" font-weight="700"&gt;The observable&lt;/text&gt;
-&lt;text x="240" y="343.95" font-size="17"&gt;the thing you asked&lt;/text&gt;
-&lt;/g&gt;
-&lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Production starts after these four are written down. An RMSD trace is not a substitute for the observable in the last box.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="set-up-the-system-you-mean-to-study"&gt;Set up the system you mean to study&lt;/h2&gt;
-&lt;p&gt;Start with the chemistry of the model. Record the structure, unresolved residues, protonation assumptions, cofactors, ions, and ligand parameters. Use a force field and a solvent model that belong together. A protein force field plus a ligand parameter set can run without crashing and still be an inconsistent model. Setup choices of this kind are the subject of the
-.&lt;/p&gt;
-&lt;p&gt;Then pick algorithms for the ensemble you claim. A 2 fs step is common when the right bonds are constrained. A larger step with hydrogen mass repartitioning is a separate choice, and it needs its own check. For a periodic solvated system, compare the box and the cutoffs with the size and the motion of that system.&lt;/p&gt;
-&lt;h2 id="equilibration-is-a-check"&gt;Equilibration is a check&lt;/h2&gt;
-&lt;p&gt;Minimize to remove bad contacts, let the solvent and the solute relax, and release restraints on purpose on the way to production. Watch the quantities the setup claims to control: temperature, density where it applies, and the energy terms. Also watch whether the observable in your question is still drifting. An RMSD plateau says little about whether a rare state has been visited. A longer list of ways simulations mislead is the
-.&lt;/p&gt;
-&lt;p&gt;Run independent replicas and show the spread. Different seeds help. Replicas that start from the same coordinates can still share a bias. For a flexible system, different starting structures are another source of variation. If the replicas disagree, show the disagreement.&lt;/p&gt;
-&lt;h2 id="analyze-the-observable"&gt;Analyze the observable&lt;/h2&gt;
-&lt;p&gt;RMSD, radius of gyration, and contact maps are tools. Pick the observable that can answer the sentence you wrote, check how it depends on the alignment or the cutoff, and account for time correlation when you estimate an uncertainty. Save the inputs, the software versions, and the analysis scripts. Someone else should be able to rebuild the figure without guessing which frame you started from.&lt;/p&gt;
-&lt;p&gt;Braun and colleagues wrote a LiveCoMS guide for what to settle before a first simulation [1]. My shorter rule is the same idea: do not buy another microsecond until you can say what the trajectories you have can and cannot support.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Braun, E.; Gilmer, J.; Mayes, H.; Mobley, D.; Monroe, J. I.; Prasad, S.; Zuckerman, D. M. Best Practices for Foundations in Molecular Simulations. &lt;em&gt;Living J. Comput. Mol. Sci.&lt;/em&gt; 2019, 1, 5957.
-&lt;/li&gt;
-&lt;/ol&gt;</description></item></channel></rss>
+&lt;p&gt;Given a broad menu of methods, or a smaller plan with a control, an uncertainty, and files someone else can run, I take the smaller plan. A method can be added when it answers the next question.&lt;/p&gt;</description></item></channel></rss>

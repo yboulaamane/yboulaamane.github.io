@@ -1,3 +1,13 @@
 # Netlify redirects
 # Automatically generated
 # Documentation: https://docs.netlify.com/routing/redirects/
+/blog/most-accurate-semi-empirical-partial-charges-for-molecular-docking /blog/what-vina-is-allowed-to-move/
+/blog/validating-molecular-docking-poses-with-dft-a-quick-guide /blog/no-crystal-pose-no-redocking-test/
+/blog/molecular-docking-before-you-trust-the-score /blog/no-crystal-pose-no-redocking-test/
+/blog/supervised-vs-unsupervised-methods-machine-learning /blog/machine-learning-cheminformatics-baselines/
+/blog/data-driven-chemistry-how-data-science-empowers-drug-discovery /blog/honest-qsar-models-start-with-the-assay-not-the-algorithm/
+/blog/comfa-comsia-alignment /blog/3d-qsar-explained-comfa-vs-comsia/
+/blog/bioisosteric-replacement /blog/bioisosteric-replacement-in-silico/
+/blog/practical-system-preparation-tips-for-molecular-dynamics-simulations /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
+/blog/molecular-dynamics-before-production /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
+/blog/blood-brain-barrier-models /blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/
