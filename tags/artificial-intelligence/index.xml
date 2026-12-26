@@ -86,7 +86,8 @@
 &lt;li&gt;&lt;strong&gt;Give Agents Real Tools:&lt;/strong&gt; Let RDKit and the established physics and ML engines produce the numbers, and let the LLM prepare inputs, run jobs, and parse results.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Separate Roles and Add Critics:&lt;/strong&gt; Specialized agents, including one whose only task is to find errors, reduce silent compounding of early mistakes.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Keep Humans at the Gates:&lt;/strong&gt; Verify generated code with tests, isolate proprietary data, log every decision, and require scientist approval before FEP runs or compound orders.&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Beyond Static Models: Agentic AI and Multi-Agent Systems in Drug Discovery</title><link>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</guid><description>&lt;p&gt;The model here is the controller. It breaks a goal into steps, writes and runs code, calls docking or a quantum package, reads the result, and revises the plan. One agent proposing, another implementing, and a third critiquing is a &lt;strong&gt;multi-agent&lt;/strong&gt; loop. A static activity, solubility, or toxicity model still answers a single question. This note is about the loop around that question.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Beyond Static Models: Agentic AI and Multi-Agent Systems in Drug Discovery</title><link>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The software examples reflect the tools available at this revision, including projects released after the original article.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;The model here is the controller. It breaks a goal into steps, writes and runs code, calls docking or a quantum package, reads the result, and revises the plan. One agent proposing, another implementing, and a third critiquing is a &lt;strong&gt;multi-agent&lt;/strong&gt; loop. A static activity, solubility, or toxicity model still answers a single question. This note is about the loop around that question.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 288" role="img" aria-labelledby="ag1-title ag1-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
 &lt;title id="ag1-title"&gt;The agentic drug-discovery loop&lt;/title&gt;
@@ -136,7 +137,7 @@ is an open standard for exposing tools, data sources, and functions to an LLM th
 &lt;/ul&gt;
 &lt;p&gt;Keep these in mind as a lens for the projects that follow.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="five-open-source-agents-worth-examining"&gt;Five open-source agents worth examining&lt;/h2&gt;
+&lt;h2 id="five-open-source-projects-worth-examining"&gt;Five open-source projects worth examining&lt;/h2&gt;
 &lt;p&gt;The projects below are concrete implementations of the patterns above. They are research-grade and evolve quickly, so &lt;strong&gt;verify the repository URL, license, and current status before depending on any of them&lt;/strong&gt; - links and capabilities drift.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 332" role="img" aria-labelledby="ag2-title ag2-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
@@ -181,7 +182,7 @@ is an open standard for exposing tools, data sources, and functions to an LLM th
 🔗
 &lt;/p&gt;
 &lt;h3 id="5-scientific-agent-skills---k-dense-ai"&gt;5. Scientific Agent Skills - &lt;em&gt;K-Dense-AI&lt;/em&gt;&lt;/h3&gt;
-&lt;p&gt;Less a single agent than a &lt;strong&gt;skill library&lt;/strong&gt; that turns a general LLM (Claude, Gemini, and others) into a scientific operator. It bundles 140+ ready-made skills connecting agents to 70+ scientific databases, spanning tasks from molecular dynamics to genomics to docking.
+&lt;p&gt;This library packages scientific workflows for use by agents. Its examples span molecular dynamics, genomics and docking. Record the repository revision and the individual skills used so another researcher can reconstruct the workflow.
 🔗
 &lt;/p&gt;
 &lt;hr&gt;

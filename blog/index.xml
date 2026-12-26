@@ -283,6 +283,67 @@ makes that point from the assay side. An affinity model does not start predictin
 .&lt;/li&gt;
 &lt;li&gt;Gharbi, Y.; Mercado, R. A Comprehensive Review of Emerging Approaches in Machine Learning for De Novo PROTAC Design. arXiv:2406.16681, 2024. doi:
 .&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>BindingDB Meets PubChem: A Practical Workflow for Mining Bioactivity and Patent Chemistry</title><link>https://yboulaamane.github.io/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry/</link><pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The references distinguish the date of the webinar from the release of its recording.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;A measured affinity and a chemical identifier answer different questions. BindingDB is built around the measurement. PubChem is built around the identity, and around every other database that has deposited that identity. The useful step is the crosswalk between them.&lt;/p&gt;
+&lt;p&gt;That is the practical point of Christopher Southan&amp;rsquo;s BindingDB webinar, &lt;em&gt;Synergies between BindingDB and PubChem&lt;/em&gt; (17 September 2025). The recording walks a patent series from a curated affinity table into PubChem, then out again to other sources, a crystal structure, and the patent itself [1]. The two databases are not substitutes. An earlier note on
+is the map. This one is the route across it.&lt;/p&gt;
+&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"&gt;
+&lt;iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6zW8N2eAKHw?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;h2 id="what-each-database-is-for"&gt;What each database is for&lt;/h2&gt;
+&lt;p&gt;BindingDB curates experimental protein–ligand affinities: K&lt;sub&gt;d&lt;/sub&gt;, K&lt;sub&gt;i&lt;/sub&gt;, IC&lt;sub&gt;50&lt;/sub&gt;, and EC&lt;sub&gt;50&lt;/sub&gt;, with the compound, the target, the assay, the paper, and, often, the patent [2]. Patent curation is a large part of that table. Structures taken from patents are stored next to a biological measurement and a named target, which is the piece an automated structure dump does not guarantee.&lt;/p&gt;
+&lt;p&gt;PubChem is the integration layer. A Substance record (SID) is one depositor&amp;rsquo;s submission. PubChem standardizes those submissions and groups the same structure under one Compound record (CID). Many SIDs can collapse to one CID. The same molecule may have arrived from a vendor, a paper, ChEMBL, BindingDB, or a patent-extraction pipeline. The CID is the place where those arrivals can be compared. PubChem&amp;rsquo;s own 2025 update describes the scale of that layer: more than 1,000 sources, on the order of 119 million compounds and 322 million substances [3].&lt;/p&gt;
+&lt;p&gt;BindingDB deposits into PubChem, so a curated BindingDB compound can usually be opened as a CID and asked a provenance question:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Is it also in ChEMBL?&lt;/li&gt;
+&lt;li&gt;Is it in the Guide to Pharmacology?&lt;/li&gt;
+&lt;li&gt;Did an automated patent pipeline extract it?&lt;/li&gt;
+&lt;li&gt;Is there a PDB structure?&lt;/li&gt;
+&lt;li&gt;Is it sold?&lt;/li&gt;
+&lt;li&gt;Did anyone else submit an assay?&lt;/li&gt;
+&lt;li&gt;Was the same structure deposited more than once?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Southan put a number on the gap this creates. BindingDB then held just over half a million compounds that were not in ChEMBL, and over 80% of that set came from BindingDB&amp;rsquo;s own patent curation [1]. Patent chemistry is not a side file. For a new target it can be most of the ligand set.&lt;/p&gt;
+&lt;h2 id="curated-patents-and-extracted-patents-are-not-the-same-set"&gt;Curated patents and extracted patents are not the same set&lt;/h2&gt;
+&lt;p&gt;PubChem also takes structures from large automated patent pipelines, including SureChEMBL, PATENTSCOPE, and Google Patents. Those pipelines contribute millions of structures. They miss chemistry that a person can still read: stereochemistry, Markush claims, mixtures, drawings, and names that do not resolve to one structure.&lt;/p&gt;
+&lt;p&gt;Southan&amp;rsquo;s point in the webinar was sharper than &amp;ldquo;curation is nicer.&amp;rdquo; Some compounds BindingDB had taken from a patent by hand were not recovered by the automated pipelines [1]. The overlap is large. It is not complete. A search that uses only one patent-derived set can miss the series you wanted.&lt;/p&gt;
+&lt;h2 id="fourteen-mpro-inhibitors-then-the-identifier-exchange"&gt;Fourteen Mpro inhibitors, then the identifier exchange&lt;/h2&gt;
+&lt;p&gt;The worked example is the SARS-CoV-2 main protease. Southan opened a University of Texas patent entry in BindingDB with 14 compounds, small enough to follow one by one. The most potent of them was reported at 14.5 nM [1].&lt;/p&gt;
+&lt;p&gt;BindingDB exposes the handles that make the next hop possible: PubChem CIDs, InChI and InChIKey, SMILES, and the BindingDB registry identifier. PubChem&amp;rsquo;s
+takes a list of CIDs, InChIs, InChIKeys, or SMILES and returns another identifier type. The 14 CIDs went straight across. In that example every one of them had also been caught by automated patent extraction, and none of them was in ChEMBL yet, because the series had not appeared in a journal paper [1]. That is the usual reason to read the patent: the chemistry can be public there before it is public in the literature.&lt;/p&gt;
+&lt;h2 id="one-cid-is-not-one-experiment"&gt;One CID is not one experiment&lt;/h2&gt;
+&lt;p&gt;Once the compound is a CID, the source list is the record of who submitted it. BindingDB, ChEMBL, a patent pipeline, and a vendor can all point at the same structure. Several rows do not mean several measurements. They often mean one measurement copied forward.&lt;/p&gt;
+&lt;p&gt;That matters as soon as the table is used for machine learning or for a virtual-screening set. Count experiments, not deposits. The questions worth writing down next to any field are: who submitted it, whether a person curated it or a parser extracted it, whether the number was measured here or copied from somewhere else, and whether two database rows are the same assay. Provenance is part of the descriptor, not a footnote.&lt;/p&gt;
+&lt;p&gt;PubChem errors are often upstream. PubChem is aggregating a depositor&amp;rsquo;s record. When a name or a structure is wrong, the fix usually belongs with the source that submitted it, which is also what the webinar&amp;rsquo;s discussion recommended [1].&lt;/p&gt;
+&lt;h2 id="a-saved-set-with-a-ceiling"&gt;A saved set, with a ceiling&lt;/h2&gt;
+&lt;p&gt;My NCBI can store a PubChem result as a collection and share it by URL. The 14 Mpro compounds can sit there and be filtered again: in BindingDB, in ChEMBL, from a patent, with a structure, in the Guide to Pharmacology, or sold by a vendor. Southan noted the cap. A saved set holds on the order of 1,000 records [1]. Past that, the same filters belong in a script.&lt;/p&gt;
+&lt;h2 id="from-a-crystal-structure-back-to-the-patent"&gt;From a crystal structure back to the patent&lt;/h2&gt;
+&lt;p&gt;The webinar also ran the route backwards, starting from a new PDB structure of Mpro with a non-covalent inhibitor. The ligand was searched in PubChem. An exact match was missing. A similarity search found the same connectivity with different stereochemical labels [1].&lt;/p&gt;
+&lt;p&gt;Same connectivity is not the same stereoisomer. PubChem can list the structures that share a connectivity and differ in stereo, which is the check to run when a PDB ligand, a patent drawing, and a bioactivity row disagree about a wedge bond.&lt;/p&gt;
+&lt;p&gt;That ligand belonged to an Insilico Medicine patent BindingDB had curated. Southan reported 143 active compounds in the entry, with both biochemical and cell-based assays [1]. One solved complex can therefore open onto the series around it:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;PDB ligand.&lt;/li&gt;
+&lt;li&gt;PubChem, including same-connectivity neighbours when stereo does not match.&lt;/li&gt;
+&lt;li&gt;BindingDB affinity rows.&lt;/li&gt;
+&lt;li&gt;The patent, and the assays in it.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The series is then a real set for docking checks, a pharmacophore, a short QSAR, a dynamics study, or a similarity search. It is still one series from one patent, not a general model of the target.&lt;/p&gt;
+&lt;h2 id="filters-are-intersections"&gt;Filters are intersections&lt;/h2&gt;
+&lt;p&gt;PubChem filters can be stacked: present in BindingDB, present in PDBe, sold, present in the Guide to Pharmacology, and carrying an unspecified stereocenter. In the demonstration that intersection collapsed a very large set to a handful of compounds [1]. The exact query is not the lesson. A database becomes useful when biological, structural, commercial, and provenance constraints can be applied together.&lt;/p&gt;
+&lt;h2 id="scaffolds-after-the-compounds"&gt;Scaffolds, after the compounds&lt;/h2&gt;
+&lt;p&gt;A question in the webinar asked for scaffolds, building blocks, and the spread of affinity inside a scaffold family. One route discussed there is a Python script that takes a BindingDB target table, groups compounds by scaffold, and keeps the affinities with the group [1]. The question changes from &amp;ldquo;which compounds bind?&amp;rdquo; to &amp;ldquo;which chemotypes are already crowded, and how does potency move inside them?&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;That view is what flags an over-explored series, a thin region of the set, a scaffold-level potency trend, an activity cliff, or a train/test split that has put the same chemotype on both sides.&lt;/p&gt;
+&lt;h2 id="connect-the-tables"&gt;Connect the tables&lt;/h2&gt;
+&lt;p&gt;BindingDB, PubChem, ChEMBL, the PDB, the Guide to Pharmacology, patents, and vendor catalogues are overlapping views, not a menu you pick one item from. For one target the route is short: BindingDB for the measurements, PubChem for the mapping and the source list, the patent for what has not reached a paper, the PDB for a complex, then a scaffold pass before anyone trains a model.&lt;/p&gt;
+&lt;p&gt;The size of PubChem is not the asset. The asset is that a CID can be followed back to the measurement and sideways to every other depositor.&lt;/p&gt;
+&lt;h2 id="references"&gt;References&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Southan C. Synergies between BindingDB and PubChem. BindingDB webinar, 17 September 2025.
+posted in February 2026.&lt;/li&gt;
+&lt;li&gt;Liu T, et al. BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2025;53:D1633–D1644. doi:
+&lt;/li&gt;
+&lt;li&gt;Kim S, et al. PubChem 2025 update. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2025;53:D1516–D1525. doi:
+&lt;/li&gt;
 &lt;/ol&gt;</description></item><item><title>Mixing molecular embeddings: why one representation may not be enough</title><link>https://yboulaamane.github.io/blog/mixing-molecular-embeddings/</link><pubDate>Mon, 12 Oct 2026 09:55:00 +0100</pubDate><guid>https://yboulaamane.github.io/blog/mixing-molecular-embeddings/</guid><description>&lt;p&gt;&lt;em&gt;What multimodal learning tells us about representing molecules for drug discovery.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;One of the interesting things about machine learning in chemistry is that a molecule does not have a single obvious representation. We can describe it as a SMILES string, as a graph of atoms and bonds, as a three-dimensional structure, or through a set of physicochemical descriptors. All of these describe the same molecule, but they make different information easier for a learning algorithm to access.&lt;/p&gt;
 &lt;p&gt;This raises a fairly natural question: rather than trying to find the best molecular representation, why not use several of them together?&lt;/p&gt;
@@ -1442,67 +1503,8 @@ is that comparison in general. If a graph model improves on it, ask where. Does 
 &lt;ol&gt;
 &lt;li&gt;Wellnitz, J.; Ahmad, S.; Bagale, N.; et al. Enabling Open Machine Learning of Deoxyribonucleic Acid-Encoded Library Selections to Accelerate the Discovery of Small Molecule Protein Binders. &lt;em&gt;J. Med. Chem.&lt;/em&gt; 2025, 68, 21635–21648.
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>BindingDB Meets PubChem: A Practical Workflow for Mining Bioactivity and Patent Chemistry</title><link>https://yboulaamane.github.io/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry/</link><pubDate>Tue, 17 Feb 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry/</guid><description>&lt;p&gt;A measured affinity and a chemical identifier answer different questions. BindingDB is built around the measurement. PubChem is built around the identity, and around every other database that has deposited that identity. The useful step is the crosswalk between them.&lt;/p&gt;
-&lt;p&gt;That is the practical point of Christopher Southan&amp;rsquo;s BindingDB webinar, &lt;em&gt;Synergies between BindingDB and PubChem&lt;/em&gt; (17 September 2025). The recording walks a patent series from a curated affinity table into PubChem, then out again to other sources, a crystal structure, and the patent itself [1]. The two databases are not substitutes. An earlier note on
-is the map. This one is the route across it.&lt;/p&gt;
-&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"&gt;
-&lt;iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6zW8N2eAKHw?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-&lt;h2 id="what-each-database-is-for"&gt;What each database is for&lt;/h2&gt;
-&lt;p&gt;BindingDB curates experimental protein–ligand affinities: K&lt;sub&gt;d&lt;/sub&gt;, K&lt;sub&gt;i&lt;/sub&gt;, IC&lt;sub&gt;50&lt;/sub&gt;, and EC&lt;sub&gt;50&lt;/sub&gt;, with the compound, the target, the assay, the paper, and, often, the patent [2]. Patent curation is a large part of that table. Structures taken from patents are stored next to a biological measurement and a named target, which is the piece an automated structure dump does not guarantee.&lt;/p&gt;
-&lt;p&gt;PubChem is the integration layer. A Substance record (SID) is one depositor&amp;rsquo;s submission. PubChem standardizes those submissions and groups the same structure under one Compound record (CID). Many SIDs can collapse to one CID. The same molecule may have arrived from a vendor, a paper, ChEMBL, BindingDB, or a patent-extraction pipeline. The CID is the place where those arrivals can be compared. PubChem&amp;rsquo;s own 2025 update describes the scale of that layer: more than 1,000 sources, on the order of 119 million compounds and 322 million substances [3].&lt;/p&gt;
-&lt;p&gt;BindingDB deposits into PubChem, so a curated BindingDB compound can usually be opened as a CID and asked a provenance question:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Is it also in ChEMBL?&lt;/li&gt;
-&lt;li&gt;Is it in the Guide to Pharmacology?&lt;/li&gt;
-&lt;li&gt;Did an automated patent pipeline extract it?&lt;/li&gt;
-&lt;li&gt;Is there a PDB structure?&lt;/li&gt;
-&lt;li&gt;Is it sold?&lt;/li&gt;
-&lt;li&gt;Did anyone else submit an assay?&lt;/li&gt;
-&lt;li&gt;Was the same structure deposited more than once?&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Southan put a number on the gap this creates. BindingDB then held just over half a million compounds that were not in ChEMBL, and over 80% of that set came from BindingDB&amp;rsquo;s own patent curation [1]. Patent chemistry is not a side file. For a new target it can be most of the ligand set.&lt;/p&gt;
-&lt;h2 id="curated-patents-and-extracted-patents-are-not-the-same-set"&gt;Curated patents and extracted patents are not the same set&lt;/h2&gt;
-&lt;p&gt;PubChem also takes structures from large automated patent pipelines, including SureChEMBL, PATENTSCOPE, and Google Patents. Those pipelines contribute millions of structures. They miss chemistry that a person can still read: stereochemistry, Markush claims, mixtures, drawings, and names that do not resolve to one structure.&lt;/p&gt;
-&lt;p&gt;Southan&amp;rsquo;s point in the webinar was sharper than &amp;ldquo;curation is nicer.&amp;rdquo; Some compounds BindingDB had taken from a patent by hand were not recovered by the automated pipelines [1]. The overlap is large. It is not complete. A search that uses only one patent-derived set can miss the series you wanted.&lt;/p&gt;
-&lt;h2 id="fourteen-mpro-inhibitors-then-the-identifier-exchange"&gt;Fourteen Mpro inhibitors, then the identifier exchange&lt;/h2&gt;
-&lt;p&gt;The worked example is the SARS-CoV-2 main protease. Southan opened a University of Texas patent entry in BindingDB with 14 compounds, small enough to follow one by one. The most potent of them was reported at 14.5 nM [1].&lt;/p&gt;
-&lt;p&gt;BindingDB exposes the handles that make the next hop possible: PubChem CIDs, InChI and InChIKey, SMILES, and the BindingDB registry identifier. PubChem&amp;rsquo;s
-takes a list of CIDs, InChIs, InChIKeys, or SMILES and returns another identifier type. The 14 CIDs went straight across. In that example every one of them had also been caught by automated patent extraction, and none of them was in ChEMBL yet, because the series had not appeared in a journal paper [1]. That is the usual reason to read the patent: the chemistry can be public there before it is public in the literature.&lt;/p&gt;
-&lt;h2 id="one-cid-is-not-one-experiment"&gt;One CID is not one experiment&lt;/h2&gt;
-&lt;p&gt;Once the compound is a CID, the source list is the record of who submitted it. BindingDB, ChEMBL, a patent pipeline, and a vendor can all point at the same structure. Several rows do not mean several measurements. They often mean one measurement copied forward.&lt;/p&gt;
-&lt;p&gt;That matters as soon as the table is used for machine learning or for a virtual-screening set. Count experiments, not deposits. The questions worth writing down next to any field are: who submitted it, whether a person curated it or a parser extracted it, whether the number was measured here or copied from somewhere else, and whether two database rows are the same assay. Provenance is part of the descriptor, not a footnote.&lt;/p&gt;
-&lt;p&gt;PubChem errors are often upstream. PubChem is aggregating a depositor&amp;rsquo;s record. When a name or a structure is wrong, the fix usually belongs with the source that submitted it, which is also what the webinar&amp;rsquo;s discussion recommended [1].&lt;/p&gt;
-&lt;h2 id="a-saved-set-with-a-ceiling"&gt;A saved set, with a ceiling&lt;/h2&gt;
-&lt;p&gt;My NCBI can store a PubChem result as a collection and share it by URL. The 14 Mpro compounds can sit there and be filtered again: in BindingDB, in ChEMBL, from a patent, with a structure, in the Guide to Pharmacology, or sold by a vendor. Southan noted the cap. A saved set holds on the order of 1,000 records [1]. Past that, the same filters belong in a script.&lt;/p&gt;
-&lt;h2 id="from-a-crystal-structure-back-to-the-patent"&gt;From a crystal structure back to the patent&lt;/h2&gt;
-&lt;p&gt;The webinar also ran the route backwards, starting from a new PDB structure of Mpro with a non-covalent inhibitor. The ligand was searched in PubChem. An exact match was missing. A similarity search found the same connectivity with different stereochemical labels [1].&lt;/p&gt;
-&lt;p&gt;Same connectivity is not the same stereoisomer. PubChem can list the structures that share a connectivity and differ in stereo, which is the check to run when a PDB ligand, a patent drawing, and a bioactivity row disagree about a wedge bond.&lt;/p&gt;
-&lt;p&gt;That ligand belonged to an Insilico Medicine patent BindingDB had curated. Southan reported 143 active compounds in the entry, with both biochemical and cell-based assays [1]. One solved complex can therefore open onto the series around it:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;PDB ligand.&lt;/li&gt;
-&lt;li&gt;PubChem, including same-connectivity neighbours when stereo does not match.&lt;/li&gt;
-&lt;li&gt;BindingDB affinity rows.&lt;/li&gt;
-&lt;li&gt;The patent, and the assays in it.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The series is then a real set for docking checks, a pharmacophore, a short QSAR, a dynamics study, or a similarity search. It is still one series from one patent, not a general model of the target.&lt;/p&gt;
-&lt;h2 id="filters-are-intersections"&gt;Filters are intersections&lt;/h2&gt;
-&lt;p&gt;PubChem filters can be stacked: present in BindingDB, present in PDBe, sold, present in the Guide to Pharmacology, and carrying an unspecified stereocenter. In the demonstration that intersection collapsed a very large set to a handful of compounds [1]. The exact query is not the lesson. A database becomes useful when biological, structural, commercial, and provenance constraints can be applied together.&lt;/p&gt;
-&lt;h2 id="scaffolds-after-the-compounds"&gt;Scaffolds, after the compounds&lt;/h2&gt;
-&lt;p&gt;A question in the webinar asked for scaffolds, building blocks, and the spread of affinity inside a scaffold family. One route discussed there is a Python script that takes a BindingDB target table, groups compounds by scaffold, and keeps the affinities with the group [1]. The question changes from &amp;ldquo;which compounds bind?&amp;rdquo; to &amp;ldquo;which chemotypes are already crowded, and how does potency move inside them?&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;That view is what flags an over-explored series, a thin region of the set, a scaffold-level potency trend, an activity cliff, or a train/test split that has put the same chemotype on both sides.&lt;/p&gt;
-&lt;h2 id="connect-the-tables"&gt;Connect the tables&lt;/h2&gt;
-&lt;p&gt;BindingDB, PubChem, ChEMBL, the PDB, the Guide to Pharmacology, patents, and vendor catalogues are overlapping views, not a menu you pick one item from. For one target the route is short: BindingDB for the measurements, PubChem for the mapping and the source list, the patent for what has not reached a paper, the PDB for a complex, then a scaffold pass before anyone trains a model.&lt;/p&gt;
-&lt;p&gt;The size of PubChem is not the asset. The asset is that a CID can be followed back to the measurement and sideways to every other depositor.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Southan C. Synergies between BindingDB and PubChem. BindingDB webinar, 17 September 2025. Recording:
-.&lt;/li&gt;
-&lt;li&gt;Liu T, et al. BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2025;53:D1633–D1644. doi:
-&lt;/li&gt;
-&lt;li&gt;Kim S, et al. PubChem 2025 update. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2025;53:D1516–D1525. doi:
-&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Where AI Actually Helps in Drug Discovery</title><link>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</link><pubDate>Tue, 20 Jan 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</guid><description>&lt;p&gt;A model can generate a hundred thousand molecules before lunch. That sounds impressive until you have to choose five to make. At that point, the question isn&amp;rsquo;t how many ideas the model generated. It&amp;rsquo;s whether the five it helped you choose are better than the five you would have chosen anyway.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Where AI Actually Helps in Drug Discovery</title><link>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</link><pubDate>Tue, 20 Jan 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The evaluation section includes the OpenADMET results and the subsequent recorded talk.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;A model can generate a hundred thousand molecules before lunch. That sounds impressive until you have to choose five to make. At that point, the question isn&amp;rsquo;t how many ideas the model generated. It&amp;rsquo;s whether the five it helped you choose are better than the five you would have chosen anyway.&lt;/p&gt;
 &lt;p&gt;That was my takeaway from putting five drug-discovery talks side by side. They cover molecular generation, graph networks, simulation, and blind ADMET benchmarks. What made them click for me was separating three jobs: &lt;strong&gt;propose molecules, rank them, and decide what to test&lt;/strong&gt;. A good model for one job is not automatically good at the others.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 388" role="img" aria-labelledby="ai-loop-title ai-loop-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
@@ -1606,141 +1608,11 @@ made me think about separating the roles: let one method suggest candidates, a s
 &lt;li&gt;
 , for thinking about where to spend expensive evaluations.&lt;/li&gt;
 &lt;li&gt;
-, for what changes when the test measurements are hidden.&lt;/li&gt;
+, recorded talk posted in March 2026, for what changes when the test measurements are hidden.&lt;/li&gt;
 &lt;li&gt;
 , for putting generation back in the context of synthesis and testing.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;The question I take back to my own work is simple: &lt;strong&gt;which decision changes if I add this model?&lt;/strong&gt; If I can&amp;rsquo;t point to a different shortlist, calculation, or experiment, I&amp;rsquo;m not sure I&amp;rsquo;ve added anything yet.&lt;/p&gt;</description></item><item><title>Does data leakage really inflate binding-affinity GNNs? A laptop-scale reproduction</title><link>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</link><pubDate>Fri, 19 Dec 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</guid><description>&lt;h2 id="motivation"&gt;Motivation&lt;/h2&gt;
-&lt;p&gt;I expected a larger drop in binding-affinity prediction when I removed training complexes similar to the test set. On the full complex, Pearson’s &lt;em&gt;r&lt;/em&gt; was 0.663 with the naive split and 0.677 with CleanSplit. I wanted to understand why the two numbers were so close.&lt;/p&gt;
-&lt;p&gt;This is a laptop-scale comparison using one test fold. The code and individual predictions are unpublished. The tables and plots below describe this run.&lt;/p&gt;
-&lt;h2 id="the-setup"&gt;The setup&lt;/h2&gt;
-&lt;p&gt;A minimal but faithful design:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Data:&lt;/strong&gt; PDBbind v2020 &lt;strong&gt;refined set&lt;/strong&gt; (~5,300 usable complexes), held-out test = &lt;strong&gt;CASF-2016 core&lt;/strong&gt; (266 complexes present in the refined set).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Splits:&lt;/strong&gt; the &lt;strong&gt;naive&lt;/strong&gt; split vs. the leakage-controlled &lt;strong&gt;CleanSplit&lt;/strong&gt; (both from the GEMS release).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Model:&lt;/strong&gt; a compact &lt;strong&gt;E(3)-equivariant GNN (EGNN)&lt;/strong&gt; over the binding pocket (heavy atoms within 6 Å of the ligand), distance featurised with a radial basis, mean+sum readout. Deliberately modest: ~96 hidden units, 4 layers.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ablations:&lt;/strong&gt; &lt;code&gt;full&lt;/code&gt; complex vs. &lt;code&gt;ligand_only&lt;/code&gt; vs. &lt;code&gt;pocket_only&lt;/code&gt; - to test whether the model uses the &lt;em&gt;interaction&lt;/em&gt; or just one partner.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Uncertainty:&lt;/strong&gt; 3-model deep ensembles, evaluated with calibration (&lt;strong&gt;ENCE&lt;/strong&gt;) and selective prediction.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The target is the usual&lt;/p&gt;
-$$
-\text{p}K = -\log_{10}(K_d \text{ or } K_i \text{ in molar}).
-$$&lt;p&gt;Everything was sized to run on the laptop, which matters for the conclusion.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="how-much-did-the-scores-change"&gt;How much did the scores change?&lt;/h2&gt;
-&lt;p&gt;Training the same EGNN ensemble under both splits, across all three ablations:&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;split&lt;/th&gt;
-&lt;th&gt;ablation&lt;/th&gt;
-&lt;th&gt;RMSE&lt;/th&gt;
-&lt;th&gt;Pearson &lt;em&gt;r&lt;/em&gt;&lt;/th&gt;
-&lt;th&gt;ENCE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;naive&lt;/td&gt;
-&lt;td&gt;full&lt;/td&gt;
-&lt;td&gt;1.651&lt;/td&gt;
-&lt;td&gt;0.663&lt;/td&gt;
-&lt;td&gt;12.4&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;CleanSplit&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;full&lt;/td&gt;
-&lt;td&gt;1.642&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;0.677&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;7.7&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;naive&lt;/td&gt;
-&lt;td&gt;pocket_only&lt;/td&gt;
-&lt;td&gt;1.739&lt;/td&gt;
-&lt;td&gt;0.625&lt;/td&gt;
-&lt;td&gt;13.5&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;CleanSplit&lt;/td&gt;
-&lt;td&gt;pocket_only&lt;/td&gt;
-&lt;td&gt;1.769&lt;/td&gt;
-&lt;td&gt;0.609&lt;/td&gt;
-&lt;td&gt;21.5&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;naive&lt;/td&gt;
-&lt;td&gt;ligand_only&lt;/td&gt;
-&lt;td&gt;1.797&lt;/td&gt;
-&lt;td&gt;0.567&lt;/td&gt;
-&lt;td&gt;36.4&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;CleanSplit&lt;/td&gt;
-&lt;td&gt;ligand_only&lt;/td&gt;
-&lt;td&gt;1.832&lt;/td&gt;
-&lt;td&gt;0.562&lt;/td&gt;
-&lt;td&gt;30.9&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;figure&gt;
-&lt;img src="https://yboulaamane.github.io/uploads/pdbbind-leakage/leakage_gap.png" alt="Leakage gap" loading="lazy"&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Naive vs. CleanSplit Pearson correlation across the three ablations. The largest absolute change in correlation was 0.016.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="did-the-training-cap-remove-the-overlap"&gt;Did the training cap remove the overlap?&lt;/h2&gt;
-&lt;p&gt;The capped naive training set still had an overlap fraction of 32.5%, compared with zero in the capped clean set. The cap preserved that contrast. It could also have affected which targets and chemical series were represented.&lt;/p&gt;
-&lt;h2 id="did-ligand-similarity-predict-smaller-errors"&gt;Did ligand similarity predict smaller errors?&lt;/h2&gt;
-&lt;p&gt;A nearby training ligand could make a test prediction easier. I checked whether that pattern appeared across the test set.&lt;/p&gt;
-&lt;p&gt;For each of the 266 test complexes I computed the maximum &lt;strong&gt;Tanimoto similarity&lt;/strong&gt; (Morgan fingerprints) to any training ligand, and plotted it against the trained model&amp;rsquo;s absolute error.&lt;/p&gt;
-&lt;figure&gt;
-&lt;img src="https://yboulaamane.github.io/uploads/pdbbind-leakage/ligand_similarity.png" alt="Ligand similarity vs error" loading="lazy"&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Absolute error versus maximum training-set similarity. Spearman’s correlation was −0.02 in this run.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;Twenty-four test ligands had a training neighbor with Tanimoto similarity of at least 0.9. The broader high- and low-similarity groups below cover 189 of the 266 test complexes. Treat these rows as descriptive subsets.&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;group&lt;/th&gt;
-&lt;th&gt;n&lt;/th&gt;
-&lt;th&gt;RMSE&lt;/th&gt;
-&lt;th&gt;Pearson &lt;em&gt;r&lt;/em&gt;&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;high-similarity (&amp;ldquo;leaky&amp;rdquo;)&lt;/td&gt;
-&lt;td&gt;91&lt;/td&gt;
-&lt;td&gt;1.710&lt;/td&gt;
-&lt;td&gt;0.616&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;low-similarity (&amp;ldquo;novel&amp;rdquo;)&lt;/td&gt;
-&lt;td&gt;98&lt;/td&gt;
-&lt;td&gt;1.721&lt;/td&gt;
-&lt;td&gt;0.707&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;h2 id="what-the-comparison-can-establish"&gt;What the comparison can establish&lt;/h2&gt;
-&lt;p&gt;The two subsets had similar RMSEs. Ligand similarity alone says little about shared protein pockets or duplicated interaction patterns. The subset comparison also leaves 77 test complexes outside the table.&lt;/p&gt;
-&lt;p&gt;Model capacity is one possible explanation for the small change in correlation. Testing it would require varying capacity while holding the data, splits and training budget fixed. I would repeat the fits across seeds and estimate uncertainty in the paired score differences, accounting for related targets.&lt;/p&gt;
-&lt;h2 id="what-changed-when-i-removed-inputs"&gt;What changed when I removed inputs?&lt;/h2&gt;
-&lt;p&gt;The full model had the highest Pearson correlation on each split, followed by the pocket-only and ligand-only models. This ordering leaves open whether the gain comes from specific interactions or correlations with protein and ligand identity.&lt;/p&gt;
-&lt;figure&gt;
-&lt;img src="https://yboulaamane.github.io/uploads/pdbbind-leakage/calibration_ence.png" alt="Calibration" loading="lazy"&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; Expected normalized calibration error by input and split. The full model had lower error than the ligand-only model on both splits.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;For the next experiment I would report pocket similarity alongside ligand similarity and repeat the comparison across protein families. A small difference on one fold leaves substantial uncertainty about performance on a new family.&lt;/p&gt;
-&lt;h3 id="references"&gt;References&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Graber, D., Stockinger, P., Meyer, F., Mishra, S., Horn, C., &amp;amp; Buller, R. (2025). &lt;em&gt;Resolving data bias improves generalization in binding affinity prediction&lt;/em&gt; (GEMS / PDBbind CleanSplit). &lt;strong&gt;Nature Machine Intelligence&lt;/strong&gt;.
-&lt;/li&gt;
-&lt;li&gt;Li, J., Guan, X., Zhang, O., Sun, K., Wang, Y., Bagni, D., &amp;amp; Head-Gordon, T. (2024). &lt;em&gt;Leak Proof PDBBind: A Reorganized Dataset of Protein–Ligand Complexes for More Generalizable Binding Affinity Prediction.&lt;/em&gt; &lt;strong&gt;J. Phys. Chem. B&lt;/strong&gt;.
-(arXiv:2308.09639)&lt;/li&gt;
-&lt;li&gt;Satorras, V. G., Hoogeboom, E., &amp;amp; Welling, M. (2021). &lt;em&gt;E(n) Equivariant Graph Neural Networks.&lt;/em&gt; &lt;strong&gt;ICML&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Levi, D., Gispan, L., Giladi, N., &amp;amp; Fetaya, E. (2022). &lt;em&gt;Evaluating and Calibrating Uncertainty Prediction in Regression Tasks&lt;/em&gt; (ENCE). &lt;strong&gt;Sensors&lt;/strong&gt;, 22(15), 5540.&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>Reproducible ≠ Robust: Why One UMAP Seed Isn't Enough to Trust a Split</title><link>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</link><pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</guid><description>&lt;p&gt;Pin &lt;code&gt;random_state=42&lt;/code&gt; and the UMAP split repeats. That is reproducibility. Robustness is the spread across seeds. Over 30 seeds the same evaluation sits near &lt;strong&gt;0.60 ± 0.06&lt;/strong&gt;, and seed 42 lands at &lt;strong&gt;0.72&lt;/strong&gt;, on the optimistic tail.&lt;/p&gt;
+&lt;p&gt;The question I take back to my own work is simple: &lt;strong&gt;which decision changes if I add this model?&lt;/strong&gt; If I can&amp;rsquo;t point to a different shortlist, calculation, or experiment, I&amp;rsquo;m not sure I&amp;rsquo;ve added anything yet.&lt;/p&gt;</description></item><item><title>Reproducible ≠ Robust: Why One UMAP Seed Isn't Enough to Trust a Split</title><link>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</link><pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</guid><description>&lt;p&gt;Pin &lt;code&gt;random_state=42&lt;/code&gt; and the UMAP split repeats. That is reproducibility. Robustness is the spread across seeds. Over 30 seeds the same evaluation sits near &lt;strong&gt;0.60 ± 0.06&lt;/strong&gt;, and seed 42 lands at &lt;strong&gt;0.72&lt;/strong&gt;, on the optimistic tail.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 322" role="img" aria-labelledby="um1-title um1-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
 &lt;title id="um1-title"&gt;Reproducible is not the same as robust&lt;/title&gt;
@@ -2839,7 +2711,8 @@ data-callout-metadata=""&gt;
 &lt;hr&gt;
 &lt;h2 id="how-i-would-test-the-ensemble"&gt;How I would test the ensemble&lt;/h2&gt;
 &lt;p&gt;Compare the ensemble against a single prepared receptor on the same ligands. Choose structures, clustering settings and the rule for combining scores on the training set. Report how many docking attempts each ligand receives. A best-of-many score can improve simply because a ligand had more chances.&lt;/p&gt;
-&lt;p&gt;Check performance on held-out series and record the cost per ligand. If a smaller panel gives the same early enrichment, use the smaller panel. Further refinement earns its place only if it improves the decision on held-out compounds.&lt;/p&gt;</description></item><item><title>Beyond Static Models: Agentic AI and Multi-Agent Systems in Drug Discovery</title><link>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</guid><description>&lt;p&gt;The model here is the controller. It breaks a goal into steps, writes and runs code, calls docking or a quantum package, reads the result, and revises the plan. One agent proposing, another implementing, and a third critiquing is a &lt;strong&gt;multi-agent&lt;/strong&gt; loop. A static activity, solubility, or toxicity model still answers a single question. This note is about the loop around that question.&lt;/p&gt;
+&lt;p&gt;Check performance on held-out series and record the cost per ligand. If a smaller panel gives the same early enrichment, use the smaller panel. Further refinement earns its place only if it improves the decision on held-out compounds.&lt;/p&gt;</description></item><item><title>Beyond Static Models: Agentic AI and Multi-Agent Systems in Drug Discovery</title><link>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The software examples reflect the tools available at this revision, including projects released after the original article.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;The model here is the controller. It breaks a goal into steps, writes and runs code, calls docking or a quantum package, reads the result, and revises the plan. One agent proposing, another implementing, and a third critiquing is a &lt;strong&gt;multi-agent&lt;/strong&gt; loop. A static activity, solubility, or toxicity model still answers a single question. This note is about the loop around that question.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 288" role="img" aria-labelledby="ag1-title ag1-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
 &lt;title id="ag1-title"&gt;The agentic drug-discovery loop&lt;/title&gt;
@@ -2889,7 +2762,7 @@ is an open standard for exposing tools, data sources, and functions to an LLM th
 &lt;/ul&gt;
 &lt;p&gt;Keep these in mind as a lens for the projects that follow.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="five-open-source-agents-worth-examining"&gt;Five open-source agents worth examining&lt;/h2&gt;
+&lt;h2 id="five-open-source-projects-worth-examining"&gt;Five open-source projects worth examining&lt;/h2&gt;
 &lt;p&gt;The projects below are concrete implementations of the patterns above. They are research-grade and evolve quickly, so &lt;strong&gt;verify the repository URL, license, and current status before depending on any of them&lt;/strong&gt; - links and capabilities drift.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 332" role="img" aria-labelledby="ag2-title ag2-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
@@ -2934,7 +2807,7 @@ is an open standard for exposing tools, data sources, and functions to an LLM th
 🔗
 &lt;/p&gt;
 &lt;h3 id="5-scientific-agent-skills---k-dense-ai"&gt;5. Scientific Agent Skills - &lt;em&gt;K-Dense-AI&lt;/em&gt;&lt;/h3&gt;
-&lt;p&gt;Less a single agent than a &lt;strong&gt;skill library&lt;/strong&gt; that turns a general LLM (Claude, Gemini, and others) into a scientific operator. It bundles 140+ ready-made skills connecting agents to 70+ scientific databases, spanning tasks from molecular dynamics to genomics to docking.
+&lt;p&gt;This library packages scientific workflows for use by agents. Its examples span molecular dynamics, genomics and docking. Record the repository revision and the individual skills used so another researcher can reconstruct the workflow.
 🔗
 &lt;/p&gt;
 &lt;hr&gt;
@@ -3604,7 +3477,141 @@ is an enzyme information system compiled from the primary literature. The name c
 &lt;p&gt;ChEMBL, BindingDB, and PubChem can be pulled into a script. PDBbind and BRENDA are still databases you read carefully before you model anything derived from them. The script does not fix a file that answered a different question.&lt;/p&gt;
 &lt;h2 id="reference"&gt;Reference&lt;/h2&gt;
 &lt;p&gt;[1] Liu, T. et al. BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data. &lt;em&gt;Nucleic Acids Research&lt;/em&gt;, 2025, 53, D1633–D1644.
-&lt;/p&gt;</description></item><item><title>Two AUCs from the Same Five Folds</title><link>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</link><pubDate>Sat, 21 Dec 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</guid><description>&lt;p&gt;Five folds of the same 2,617 ligands produce two AUCs, and they answer different questions. One is the average of five within-fold AUCs. The other is a single AUC on every out-of-fold score. A DeLong test and a bootstrap interval attach to the second number.&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>Does data leakage really inflate binding-affinity GNNs? A laptop-scale reproduction</title><link>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</link><pubDate>Thu, 09 Jan 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; This revision covers the GEMS split comparison and distinguishes the original preprint from the published paper.&lt;/small&gt;&lt;/p&gt;
+&lt;h2 id="motivation"&gt;Motivation&lt;/h2&gt;
+&lt;p&gt;I expected a larger drop in binding-affinity prediction when I removed training complexes similar to the test set. On the full complex, Pearson’s &lt;em&gt;r&lt;/em&gt; was 0.663 with the naive split and 0.677 with CleanSplit. I wanted to understand why the two numbers were so close.&lt;/p&gt;
+&lt;p&gt;This is a laptop-scale comparison using one test fold. The code and individual predictions are unpublished. The tables and plots below describe this run.&lt;/p&gt;
+&lt;h2 id="the-setup"&gt;The setup&lt;/h2&gt;
+&lt;p&gt;A minimal but faithful design:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data:&lt;/strong&gt; PDBbind v2020 &lt;strong&gt;refined set&lt;/strong&gt; (~5,300 usable complexes), held-out test = &lt;strong&gt;CASF-2016 core&lt;/strong&gt; (266 complexes present in the refined set).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Splits:&lt;/strong&gt; the &lt;strong&gt;naive&lt;/strong&gt; split vs. the leakage-controlled &lt;strong&gt;CleanSplit&lt;/strong&gt; (both from the GEMS release).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Model:&lt;/strong&gt; a compact &lt;strong&gt;E(3)-equivariant GNN (EGNN)&lt;/strong&gt; over the binding pocket (heavy atoms within 6 Å of the ligand), distance featurised with a radial basis, mean+sum readout. Deliberately modest: ~96 hidden units, 4 layers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ablations:&lt;/strong&gt; &lt;code&gt;full&lt;/code&gt; complex vs. &lt;code&gt;ligand_only&lt;/code&gt; vs. &lt;code&gt;pocket_only&lt;/code&gt; - to test whether the model uses the &lt;em&gt;interaction&lt;/em&gt; or just one partner.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Uncertainty:&lt;/strong&gt; 3-model deep ensembles, evaluated with calibration (&lt;strong&gt;ENCE&lt;/strong&gt;) and selective prediction.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The target is the usual&lt;/p&gt;
+$$
+\text{p}K = -\log_{10}(K_d \text{ or } K_i \text{ in molar}).
+$$&lt;p&gt;Everything was sized to run on the laptop, which matters for the conclusion.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="how-much-did-the-scores-change"&gt;How much did the scores change?&lt;/h2&gt;
+&lt;p&gt;Training the same EGNN ensemble under both splits, across all three ablations:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;split&lt;/th&gt;
+&lt;th&gt;ablation&lt;/th&gt;
+&lt;th&gt;RMSE&lt;/th&gt;
+&lt;th&gt;Pearson &lt;em&gt;r&lt;/em&gt;&lt;/th&gt;
+&lt;th&gt;ENCE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;naive&lt;/td&gt;
+&lt;td&gt;full&lt;/td&gt;
+&lt;td&gt;1.651&lt;/td&gt;
+&lt;td&gt;0.663&lt;/td&gt;
+&lt;td&gt;12.4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;CleanSplit&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;full&lt;/td&gt;
+&lt;td&gt;1.642&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;0.677&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;7.7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;naive&lt;/td&gt;
+&lt;td&gt;pocket_only&lt;/td&gt;
+&lt;td&gt;1.739&lt;/td&gt;
+&lt;td&gt;0.625&lt;/td&gt;
+&lt;td&gt;13.5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CleanSplit&lt;/td&gt;
+&lt;td&gt;pocket_only&lt;/td&gt;
+&lt;td&gt;1.769&lt;/td&gt;
+&lt;td&gt;0.609&lt;/td&gt;
+&lt;td&gt;21.5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;naive&lt;/td&gt;
+&lt;td&gt;ligand_only&lt;/td&gt;
+&lt;td&gt;1.797&lt;/td&gt;
+&lt;td&gt;0.567&lt;/td&gt;
+&lt;td&gt;36.4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CleanSplit&lt;/td&gt;
+&lt;td&gt;ligand_only&lt;/td&gt;
+&lt;td&gt;1.832&lt;/td&gt;
+&lt;td&gt;0.562&lt;/td&gt;
+&lt;td&gt;30.9&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;figure&gt;
+&lt;img src="https://yboulaamane.github.io/uploads/pdbbind-leakage/leakage_gap.png" alt="Leakage gap" loading="lazy"&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Naive vs. CleanSplit Pearson correlation across the three ablations. The largest absolute change in correlation was 0.016.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="did-the-training-cap-remove-the-overlap"&gt;Did the training cap remove the overlap?&lt;/h2&gt;
+&lt;p&gt;The capped naive training set still had an overlap fraction of 32.5%, compared with zero in the capped clean set. The cap preserved that contrast. It could also have affected which targets and chemical series were represented.&lt;/p&gt;
+&lt;h2 id="did-ligand-similarity-predict-smaller-errors"&gt;Did ligand similarity predict smaller errors?&lt;/h2&gt;
+&lt;p&gt;A nearby training ligand could make a test prediction easier. I checked whether that pattern appeared across the test set.&lt;/p&gt;
+&lt;p&gt;For each of the 266 test complexes I computed the maximum &lt;strong&gt;Tanimoto similarity&lt;/strong&gt; (Morgan fingerprints) to any training ligand, and plotted it against the trained model&amp;rsquo;s absolute error.&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://yboulaamane.github.io/uploads/pdbbind-leakage/ligand_similarity.png" alt="Ligand similarity vs error" loading="lazy"&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Absolute error versus maximum training-set similarity. Spearman’s correlation was −0.02 in this run.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Twenty-four test ligands had a training neighbor with Tanimoto similarity of at least 0.9. The broader high- and low-similarity groups below cover 189 of the 266 test complexes. Treat these rows as descriptive subsets.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;group&lt;/th&gt;
+&lt;th&gt;n&lt;/th&gt;
+&lt;th&gt;RMSE&lt;/th&gt;
+&lt;th&gt;Pearson &lt;em&gt;r&lt;/em&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;high-similarity (&amp;ldquo;leaky&amp;rdquo;)&lt;/td&gt;
+&lt;td&gt;91&lt;/td&gt;
+&lt;td&gt;1.710&lt;/td&gt;
+&lt;td&gt;0.616&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;low-similarity (&amp;ldquo;novel&amp;rdquo;)&lt;/td&gt;
+&lt;td&gt;98&lt;/td&gt;
+&lt;td&gt;1.721&lt;/td&gt;
+&lt;td&gt;0.707&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="what-the-comparison-can-establish"&gt;What the comparison can establish&lt;/h2&gt;
+&lt;p&gt;The two subsets had similar RMSEs. Ligand similarity alone says little about shared protein pockets or duplicated interaction patterns. The subset comparison also leaves 77 test complexes outside the table.&lt;/p&gt;
+&lt;p&gt;Model capacity is one possible explanation for the small change in correlation. Testing it would require varying capacity while holding the data, splits and training budget fixed. I would repeat the fits across seeds and estimate uncertainty in the paired score differences, accounting for related targets.&lt;/p&gt;
+&lt;h2 id="what-changed-when-i-removed-inputs"&gt;What changed when I removed inputs?&lt;/h2&gt;
+&lt;p&gt;The full model had the highest Pearson correlation on each split, followed by the pocket-only and ligand-only models. This ordering leaves open whether the gain comes from specific interactions or correlations with protein and ligand identity.&lt;/p&gt;
+&lt;figure&gt;
+&lt;img src="https://yboulaamane.github.io/uploads/pdbbind-leakage/calibration_ence.png" alt="Calibration" loading="lazy"&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; Expected normalized calibration error by input and split. The full model had lower error than the ligand-only model on both splits.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;For the next experiment I would report pocket similarity alongside ligand similarity and repeat the comparison across protein families. A small difference on one fold leaves substantial uncertainty about performance on a new family.&lt;/p&gt;
+&lt;h3 id="references"&gt;References&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Graber et al.
+. &lt;em&gt;Nature Machine Intelligence&lt;/em&gt; 7, 1713–1725 (2025). Source of the GEMS splits used here.&lt;/li&gt;
+&lt;li&gt;Li et al.
+first appeared as a preprint in 2023. The
+appeared online on 5 January 2026 in &lt;em&gt;The Journal of Physical Chemistry B&lt;/em&gt;, 130, 730–740.&lt;/li&gt;
+&lt;li&gt;Satorras, V. G., Hoogeboom, E., and Welling, M.
+. ICML (2021).&lt;/li&gt;
+&lt;li&gt;Levi, D., Gispan, L., Giladi, N., &amp;amp; Fetaya, E. (2022). &lt;em&gt;Evaluating and Calibrating Uncertainty Prediction in Regression Tasks&lt;/em&gt; (ENCE).
+.&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>Two AUCs from the Same Five Folds</title><link>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</link><pubDate>Sat, 21 Dec 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</guid><description>&lt;p&gt;Five folds of the same 2,617 ligands produce two AUCs, and they answer different questions. One is the average of five within-fold AUCs. The other is a single AUC on every out-of-fold score. A DeLong test and a bootstrap interval attach to the second number.&lt;/p&gt;
 &lt;p&gt;AUC is a rank statistic. It is the probability that a substrate, drawn at random, receives a higher score than a non-substrate drawn at random,&lt;/p&gt;
 $$
 P(\hat{y}_{+} &gt; \hat{y}_{-}).
@@ -3937,7 +3944,8 @@ table.val-table tr:hover td { background: rgba(127,127,127,0.05); }
 &lt;li&gt;Chirico, N.; Gramatica, P. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; &lt;strong&gt;2011&lt;/strong&gt;, &lt;em&gt;51&lt;/em&gt;, 2320-2335.&lt;/li&gt;
 &lt;li&gt;Consonni, V.; Ballabio, D.; Todeschini, R. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; &lt;strong&gt;2009&lt;/strong&gt;, &lt;em&gt;49&lt;/em&gt;, 1669-1678.&lt;/li&gt;
 &lt;li&gt;OECD. &lt;em&gt;Guidance Document on the Validation of (Q)SAR Models.&lt;/em&gt; ENV/JM/MONO(2007)2.&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>Choosing the Right PDB Structure: A Systematic Guide for Docking and MD Simulations</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p&gt;Every computational drug discovery pipeline rests on a deceptively simple foundation: a set of atomic coordinates. Before you run a single docking calculation or spin up a molecular dynamics simulation, you have to make a judgment call about which PDB structure to trust. Get that call wrong and no amount of downstream analysis will save you.&lt;/p&gt;
+&lt;/ul&gt;</description></item><item><title>Choosing the Right PDB Structure: A Systematic Guide for Docking and MD Simulations</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The timeline follows the wwPDB announcement for the 2027 archive transition.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;Every computational drug discovery pipeline rests on a deceptively simple foundation: a set of atomic coordinates. Before you run a single docking calculation or spin up a molecular dynamics simulation, you have to make a judgment call about which PDB structure to trust. Get that call wrong and no amount of downstream analysis will save you.&lt;/p&gt;
 &lt;p&gt;The PDB now hosts over 220,000 experimentally determined structures. That abundance is a gift, but it is also a minefield. This post walks through the decisions that actually matter when selecting a structure, the traps that catch even experienced practitioners, and what the looming format transition means for your workflow.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id="why-you-cannot-outsource-this-decision-to-an-llm"&gt;Why You Cannot Outsource This Decision to an LLM&lt;/h2&gt;
@@ -4030,11 +4038,12 @@ table.val-table tr:hover td { background: rgba(127,127,127,0.05); }
 &lt;p&gt;The &lt;code&gt;.pdb&lt;/code&gt; file format was designed in the 1970s for punch cards. Its architecture reflects that origin: strict 80-character column widths, a hard limit of 99,999 atoms, and a maximum of 62 chains. For decades these constraints were invisible because most solved structures were small enough to fit comfortably inside them. Cryo-EM changed that.&lt;/p&gt;
 &lt;p&gt;As cryo-EM enabled the determination of structures for entire viral capsids, ribosomes, and large macromolecular assemblies, the &lt;code&gt;.pdb&lt;/code&gt; format simply broke. Structures with hundreds of thousands of atoms and dozens of chains cannot be represented faithfully in the legacy format. The Worldwide Protein Data Bank responded by formally deprecating &lt;code&gt;.pdb&lt;/code&gt; in favour of PDBx/mmCIF (&lt;code&gt;.cif&lt;/code&gt;).&lt;/p&gt;
 &lt;p&gt;The mmCIF format abandons fixed column widths in favour of a dictionary-driven, key-value tokenized structure with no limits on atom count or chain number. It encodes data relationships explicitly, which makes it far easier for software to parse complex structural metadata without brittle column-offset logic.&lt;/p&gt;
-&lt;p&gt;The ID system is also changing. The familiar 4-character alphanumeric IDs are running out of combinations. The new standard uses a 12-character format: the prefix &lt;code&gt;pdb_&lt;/code&gt; followed by 8 lowercase alphanumeric characters, so a legacy ID like &lt;code&gt;2V5Z&lt;/code&gt; becomes &lt;code&gt;pdb_00002v5z&lt;/code&gt;. By mid-2027, new depositions will receive only the extended IDs, and &lt;code&gt;.pdb&lt;/code&gt; files will no longer be generated for them.&lt;/p&gt;
+&lt;p&gt;The
+sets 21 July 2027 as the switch to extended identifiers. A four-character ID such as &lt;code&gt;2V5Z&lt;/code&gt; becomes &lt;code&gt;pdb_00002v5z&lt;/code&gt;. Existing four-character IDs remain valid. New depositions after the switch will use PDBx/mmCIF or PDBML rather than legacy PDB files.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 344" role="img" aria-labelledby="pdb3-title pdb3-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
 &lt;title id="pdb3-title"&gt;PDB format transition timeline and comparison&lt;/title&gt;
-&lt;desc id="pdb3-desc"&gt;Timeline: .pdb born in the 1970s, mmCIF adopted in 2014, act now in 2026, .pdb retired by mid-2027. Comparison: legacy .pdb has 4-character IDs such as 2V5Z, at most 99,999 atoms and 62 chains, and fixed 80-character columns; PDBx/mmCIF has 12-character IDs such as pdb_00002v5z, no atom or chain limit, and a key-value format.&lt;/desc&gt;
+&lt;desc id="pdb3-desc"&gt;Timeline: .pdb born in the 1970s, mmCIF adopted in 2014, archive transition announced in 2026, extended IDs for new entries in July 2027. Comparison: legacy .pdb has 4-character IDs such as 2V5Z, at most 99,999 atoms and 62 chains, and fixed 80-character columns; PDBx/mmCIF has 12-character IDs such as pdb_00002v5z, no atom or chain limit, and a key-value format.&lt;/desc&gt;
 &lt;defs&gt;&lt;marker id="arrow-pdb3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
 &lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
 &lt;path d="M36 60 L444 60" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.45"/&gt;
@@ -4046,10 +4055,10 @@ table.val-table tr:hover td { background: rgba(127,127,127,0.05); }
 &lt;text x="187" y="94" font-size="17"&gt;mmCIF&lt;/text&gt;
 &lt;circle cx="308" cy="60" r="8" fill="#f2994a"/&gt;
 &lt;text x="308" y="40" font-size="17" font-weight="700"&gt;2026&lt;/text&gt;
-&lt;text x="308" y="94" font-size="17"&gt;Act now&lt;/text&gt;
+&lt;text x="308" y="94" font-size="17"&gt;Notice&lt;/text&gt;
 &lt;circle cx="429" cy="60" r="8" fill="#eb5757"/&gt;
-&lt;text x="429" y="40" font-size="17" font-weight="700"&gt;mid-2027&lt;/text&gt;
-&lt;text x="429" y="94" font-size="17"&gt;.pdb retired&lt;/text&gt;
+&lt;text x="429" y="40" font-size="17" font-weight="700"&gt;Jul 2027&lt;/text&gt;
+&lt;text x="429" y="94" font-size="17"&gt;New IDs&lt;/text&gt;
 &lt;text x="218" y="136" font-size="18" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"&gt;.pdb&lt;/text&gt;
 &lt;text x="382" y="136" font-size="18" font-weight="700" fill="#2f80ed"&gt;mmCIF&lt;/text&gt;
 &lt;rect x="16" y="152" width="448" height="44" rx="8" fill="currentColor" fill-opacity="0.05"/&gt;
@@ -4068,7 +4077,7 @@ table.val-table tr:hover td { background: rgba(127,127,127,0.05); }
 &lt;text x="382" y="312" font-size="17"&gt;Key-value&lt;/text&gt;
 &lt;/g&gt;
 &lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The legacy .pdb format reaches end-of-life for new depositions by mid-2027. The transition to mmCIF and 12-character IDs is already underway.&lt;/figcaption&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The July 2027 change affects new depositions. Test both identifier lengths and confirm that your pipeline reads PDBx/mmCIF.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;What this means for your workflow right now:&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -5947,7 +5956,8 @@ is the place to check a selection or a rendering command before adapting it.&lt;
 &lt;/figure&gt;
 &lt;p&gt;Despite their biological differences, these seven proteins share a fundamental problem. Their function cannot be fully understood through a single static structure. Predictive computational chemistry needs an understanding of the underlying conformational landscape, the populations of functional states, the transitions between them, and their coupling to molecular recognition.&lt;/p&gt;
 &lt;p&gt;Structure prediction provides a starting point. Molecular dynamics introduces motion. Enhanced sampling expands conformational coverage. Quantum chemistry describes reactive processes. Machine learning can help translate these physical insights into scalable predictions. Each method addresses a different part of the problem, and each requires appropriate validation.&lt;/p&gt;
-&lt;p&gt;The ultimate challenge is not predicting what a protein looks like, but predicting what it does.&lt;/p&gt;</description></item><item><title>How to Validate AlphaFold Structures</title><link>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</link><pubDate>Mon, 19 Jun 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</guid><description>&lt;p&gt;A high pLDDT is not a finished structure. AlphaFold is accurate on many folds (1), and a predicted model still needs the same kinds of checks as an experimental one: confidence, geometry, a comparison when a structure exists, and a functional test.&lt;/p&gt;
+&lt;p&gt;The ultimate challenge is not predicting what a protein looks like, but predicting what it does.&lt;/p&gt;</description></item><item><title>How to Validate AlphaFold Structures</title><link>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</link><pubDate>Mon, 19 Jun 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The references now distinguish the prediction method, the database and the validation tools.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;A high pLDDT is not a finished structure. AlphaFold is accurate on many folds (1), and a predicted model still needs the same kinds of checks as an experimental one: confidence, geometry, a comparison when a structure exists, and a functional test.&lt;/p&gt;
 &lt;p&gt;Read pLDDT and PAE first. Then stereochemistry and residue environment. Then TM-align, if you have a reference. Only then ask whether a pocket, a docked ligand, or a short simulation is usable. Low-confidence regions are the ones to exclude or to treat as a hypothesis.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 640 460" role="img" aria-labelledby="af-flow-title af-flow-desc" style="width:100%;height:auto;display:block;"&gt;
@@ -5980,12 +5990,12 @@ is the place to check a selection or a rendering command before adapting it.&lt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; The four checks answer different questions. A low-pLDDT loop can sit inside a model whose TM-score against experiment is still high. Skipping the confidence step and docking the whole chain treats the uncertain parts as coordinates.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;h2 id="alphafold-confidence-metrics-plddt-and-pae"&gt;AlphaFold Confidence Metrics: pLDDT and PAE&lt;/h2&gt;
-&lt;p&gt;AlphaFold provides intrinsic confidence measures that are the first step in validation. &lt;strong&gt;pLDDT (predicted Local Distance Difference Test)&lt;/strong&gt; is a per-residue confidence score ranging from 0 to 100. Higher pLDDT means the model is more confident that the local structure around that residue is accurate​ (2). This metric is based on the lDDT-Cα score, which assesses local structural accuracy without requiring a global superposition​ (3). In practice, AlphaFold classifies residues into confidence bands:&lt;/p&gt;
+&lt;p&gt;AlphaFold provides intrinsic confidence measures that are the first step in validation. &lt;strong&gt;pLDDT (predicted Local Distance Difference Test)&lt;/strong&gt; is a per-residue confidence score ranging from 0 to 100. Higher pLDDT means the model is more confident that the local structure around that residue is accurate (1). This metric is based on the lDDT-Cα score, which assesses local structural accuracy without requiring a global superposition (1). In practice, AlphaFold classifies residues into confidence bands:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;pLDDT ≥ 90&lt;/strong&gt;: Very high confidence (high accuracy for backbone and side chains)​.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;70 ≤ pLDDT &amp;lt; 90&lt;/strong&gt;: Confident; backbone likely correct, though side chains may have some error​.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;pLDDT ≥ 90&lt;/strong&gt;: Very high confidence (high accuracy for backbone and side chains).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;70 ≤ pLDDT &amp;lt; 90&lt;/strong&gt;: Confident; backbone likely correct, though side chains may have some error.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;50 ≤ pLDDT &amp;lt; 70&lt;/strong&gt;: Low confidence; the region is less reliable, possibly mis-modeled.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;pLDDT &amp;lt; 50&lt;/strong&gt;: Very low confidence; often indicates disordered or flexible regions​, which AlphaFold expects might not adopt a single stable structure in reality.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;pLDDT &amp;lt; 50&lt;/strong&gt;: Very low confidence; often indicates disordered or flexible regions, which AlphaFold expects might not adopt a single stable structure in reality.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 640 440" role="img" aria-labelledby="af-band-title af-band-desc" style="width:100%;height:auto;display:block;"&gt;
@@ -6019,19 +6029,19 @@ is the place to check a selection or a rendering command before adapting it.&lt;
 &lt;/svg&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; The bands are AlphaFold’s: 90, 70, and 50. Colors in this drawing are labels, not the database palette. The matrix is the usual two-domain pattern: each domain is internally confident, and the relative orientation is not. pLDDT is stored in the B-factor column, so the PyMOL spectrum below paints that field.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;AlphaFold typically &lt;strong&gt;encodes pLDDT in the B-factor field&lt;/strong&gt; of the output PDB/mmCIF file​ (4). This means visualization programs can color the structure by B-factor to see confidence per residue. For example, in PyMOL you can load the model and run a command to color by B-factor (pLDDT):&lt;/p&gt;
+&lt;p&gt;AlphaFold typically &lt;strong&gt;encodes pLDDT in the B-factor field&lt;/strong&gt; of the output PDB/mmCIF file (1). This means visualization programs can color the structure by B-factor to see confidence per residue. For example, in PyMOL you can load the model and run a command to color by B-factor (pLDDT):&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;# In PyMOL, after loading the AlphaFold model:
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;spectrum b, red_white_blue, minimum=0, maximum=100
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;# This colors residues from red (low pLDDT) to blue (high pLDDT).
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;AlphaFold’s second key metric is the &lt;strong&gt;PAE (Predicted Aligned Error)&lt;/strong&gt;. PAE is a measure of the model’s confidence in the relative positions of two residues​ (5). More formally, &lt;em&gt;PAE(x, y)&lt;/em&gt; is the expected error (in Å) at residue &lt;em&gt;x&lt;/em&gt;’s position &lt;strong&gt;if&lt;/strong&gt; the predicted structure were aligned to the (unknown) true structure on residue _y_​ (6). In simpler terms, &lt;strong&gt;PAE tells us how well the model thinks region &lt;em&gt;x&lt;/em&gt; and region &lt;em&gt;y&lt;/em&gt; are positioned relative to each other&lt;/strong&gt;. A low PAE between two residues (or domains) implies the model is confident about their relative arrangement, whereas a high PAE means the relative placement is uncertain​ (7). For example, if two domains have consistently high PAE with each other, the model is essentially saying &lt;em&gt;“these domains might move relative to each other, so don’t trust the exact orientation.”&lt;/em&gt; By contrast, low PAE between two domains suggests a well-defined domain packing​ (8).&lt;/p&gt;
-&lt;p&gt;PAE is often visualized as a heatmap (matrix) where each axis is residue index. AlphaFold’s structure database provides an interactive PAE plot alongside each model​ (9,10). In a PAE heatmap, the diagonal is always dark (zero error when a residue is aligned on itself) and can be ignored​ (10). Off-diagonal blocks indicate inter-residue or inter-domain confidence: &lt;strong&gt;dark green/blue regions = low error (high confidence)&lt;/strong&gt;, and **light colors = high error (low confidence)**​. For instance, a multi-domain protein often shows clear dark blocks along the diagonal (each domain internally high confidence) separated by lighter regions (uncertain relative domain orientation). &lt;strong&gt;Interpreting PAE&lt;/strong&gt; in validation is crucial: even if each domain has high pLDDT, a high PAE between domains means you should not assume the domain arrangement is correct​ (10). In such cases, additional validation (or experimental data) is needed to confirm domain orientations.&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;AlphaFold’s second key metric is the &lt;strong&gt;PAE (Predicted Aligned Error)&lt;/strong&gt;. PAE is a measure of the model’s confidence in the relative positions of two residues (2). More formally, &lt;em&gt;PAE(x, y)&lt;/em&gt; is the expected error (in Å) at residue &lt;em&gt;x&lt;/em&gt;’s position &lt;strong&gt;if&lt;/strong&gt; the predicted structure were aligned to the (unknown) true structure on residue &lt;em&gt;y&lt;/em&gt; (2). In simpler terms, &lt;strong&gt;PAE tells us how well the model thinks region &lt;em&gt;x&lt;/em&gt; and region &lt;em&gt;y&lt;/em&gt; are positioned relative to each other&lt;/strong&gt;. A low PAE between two residues (or domains) implies the model is confident about their relative arrangement, whereas a high PAE means the relative placement is uncertain (2). For example, if two domains have consistently high PAE with each other, the model is essentially saying &lt;em&gt;“these domains might move relative to each other, so don’t trust the exact orientation.”&lt;/em&gt; By contrast, low PAE between two domains suggests a well-defined domain packing (2).&lt;/p&gt;
+&lt;p&gt;PAE is often visualized as a heatmap (matrix) where each axis is residue index. AlphaFold’s structure database provides an interactive PAE plot alongside each model (2, 3). In a PAE heatmap, the diagonal is always dark (zero error when a residue is aligned on itself) and can be ignored (2). Off-diagonal blocks indicate inter-residue or inter-domain confidence: &lt;strong&gt;dark green/blue regions = low error (high confidence)&lt;/strong&gt;, and &lt;strong&gt;light colors = high error (low confidence)&lt;/strong&gt;. For instance, a multi-domain protein often shows clear dark blocks along the diagonal (each domain internally high confidence) separated by lighter regions (uncertain relative domain orientation). &lt;strong&gt;Interpreting PAE&lt;/strong&gt; in validation is crucial: even if each domain has high pLDDT, a high PAE between domains means you should not assume the domain arrangement is correct (2). In such cases, additional validation (or experimental data) is needed to confirm domain orientations.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Check pLDDT and PAE first.&lt;/strong&gt; These metrics identify which parts of the model are reliably predicted and whether the overall fold, especially multi-domain architecture, is predicted with confidence. Regions with low pLDDT or high PAE may be disordered in reality or modeled inaccurately. These regions require further analysis or may be excluded if only the stable core is needed.&lt;/p&gt;
 &lt;h2 id="visual-inspection-of-the-model"&gt;Visual Inspection of the Model&lt;/h2&gt;
 &lt;p&gt;After reviewing AlphaFold’s confidence metrics, the next validation step is a &lt;strong&gt;careful visual inspection&lt;/strong&gt; of the model. This is a straightforward but powerful way to catch obvious issues. Tools such as &lt;strong&gt;PyMOL&lt;/strong&gt;, &lt;strong&gt;UCSF ChimeraX&lt;/strong&gt;, and &lt;strong&gt;Mol*&lt;/strong&gt; (MolStar) are invaluable for this task:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;PyMOL&lt;/strong&gt; – A widely-used molecular graphics tool. Load the AlphaFold PDB, and visualize secondary structure (cartoon view) to see if helices and strands look well-formed. Color the model by pLDDT (as described above) to highlight low-confidence segments. Pay attention to any steric clashes or oddly twisted geometries. For example, check if any side chains deeply penetrate other parts of the protein (which might indicate a clash or error). PyMOL’s distance measurement can help verify if supposed disulfide bonds or salt bridges are geometrically plausible. If you have a known motif (e.g., a catalytic triad), inspect whether those residues align in the expected geometry.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;UCSF ChimeraX&lt;/strong&gt; – A modern visualization tool that can directly fetch AlphaFold models from the AlphaFold DB by UniProt ID, and it has built-in presets for AlphaFold confidence coloring. In ChimeraX, the command &lt;code&gt;color bfactor palette alphafold&lt;/code&gt; applies the standard pLDDT color scheme (blue = high confidence, orange/red = low). Use ChimeraX’s structure analysis features to examine hydrogen bonds, contacts, and clashes. Chimera(X) also allows viewing the PAE map if you have it, or you can segment the model by domains to see how they interact. If the model has flexible termini (often glowing red/orange from low pLDDT), you might visualize those separately – they could be flopping around and not relevant to the stable core.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mol&lt;/strong&gt;* – This is the web-based 3D viewer used by the AlphaFold Protein Structure Database​ (11). If you obtained your model from AlphaFold DB, you can use the online Mol* viewer to instantly see the structure colored by confidence and the PAE plot side-by-side. Mol* is great for a quick look without installing software. Through Mol*, you can rotate the model, identify secondary structure elements, and even select a region on the PAE plot to highlight which parts of the 3D structure are uncertain​ (12). While not as feature-rich as desktop tools, it’s convenient for an initial overview.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mol&lt;/strong&gt;* – This is the web-based 3D viewer used by the AlphaFold Protein Structure Database (3). If you obtained your model from AlphaFold DB, you can use the online Mol* viewer to instantly see the structure colored by confidence and the PAE plot side-by-side. Mol* is great for a quick look without installing software. Through Mol*, you can rotate the model, identify secondary structure elements, and even select a region on the PAE plot to highlight which parts of the 3D structure are uncertain (3). While not as feature-rich as desktop tools, it’s convenient for an initial overview.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;During visual inspection, &lt;strong&gt;look for red flags&lt;/strong&gt; such as:&lt;/p&gt;
 &lt;ul&gt;
@@ -6045,19 +6055,16 @@ is the place to check a selection or a rendering command before adapting it.&lt;
 &lt;h2 id="using-structural-validation-tools"&gt;Using Structural Validation Tools&lt;/h2&gt;
 &lt;p&gt;Automated structure-validation tools provide quantitative checks on your model’s stereochemistry and overall quality. Many of these tools were originally developed for validating experimentally determined structures, but they are equally applicable to predicted models. Here are some key validation tools and what they offer:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;MolProbity&lt;/strong&gt; – A comprehensive &lt;strong&gt;all-atom structure validation&lt;/strong&gt; server (13).
-checks for steric clashes by adding hydrogens to the structure and finding all-atom overlaps. It also evaluates bond angles and dihedrals, highlighting &lt;strong&gt;Ramachandran outliers&lt;/strong&gt; (phi/psi angles that fall in disallowed regions of the Ramachandran plot) and &lt;strong&gt;rotamer outliers&lt;/strong&gt; (unusual side chain conformations). MolProbity provides an overall score (the “MolProbity score”) and specific metrics like &lt;strong&gt;clashscore&lt;/strong&gt; (number of serious clashes per 1000 atoms), percentage of Ramachandran favored/allowed/outlier residues, and more ​(14,15). A good AlphaFold model should have low clashscore and few (if any) Ramachandran outliers. However, it’s not uncommon for some &lt;strong&gt;low-pLDDT loops&lt;/strong&gt; in AlphaFold models to show outliers or clashes, since the model wasn’t physics-refined. MolProbity can guide you to those problematic spots; you can then consider refining them (e.g., via energy minimization or rebuilding). &lt;strong&gt;Tip:&lt;/strong&gt; If MolProbity reports many clashes or poor geometry in a high-pLDDT region, that’s a red flag – the model might be locally strained, and further investigation is needed.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;PROCHECK&lt;/strong&gt; – A classic tool (from 1993) that checks the &lt;strong&gt;stereochemical quality&lt;/strong&gt; of a protein structure​ (16).
-generates a number of outputs, the most famous being the Ramachandran plot. It will tell you what fraction of residues lie in favored, allowed, and disallowed regions of Ramachandran space. It also checks other parameters: peptide bond planarity, bond length deviations, Cβ deviations, and backbone torsion angle quality. In essence, PROCHECK ensures your model’s geometry is within typical bounds seen in crystallographic structures. For an AlphaFold model, you’d like to see the vast majority of residues in the favored regions of the Ramachandran plot (ideally &amp;gt;90% favored, &amp;lt;1% outliers, similar to high-resolution crystal structures). AlphaFold models generally fare well here, especially in well-defined regions, but if you have an outlier, PROCHECK will pinpoint it. You can run PROCHECK via the command-line (it’s part of the CCP4 suite) or conveniently through web servers like PDBsum (which can generate PROCHECK analysis for any uploaded structure)​.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MolProbity&lt;/strong&gt; – A comprehensive &lt;strong&gt;all-atom structure validation&lt;/strong&gt; server (4).
+checks for steric clashes by adding hydrogens to the structure and finding all-atom overlaps. It also evaluates bond angles and dihedrals, highlighting &lt;strong&gt;Ramachandran outliers&lt;/strong&gt; (phi/psi angles that fall in disallowed regions of the Ramachandran plot) and &lt;strong&gt;rotamer outliers&lt;/strong&gt; (unusual side chain conformations). MolProbity provides an overall score (the “MolProbity score”) and specific metrics like &lt;strong&gt;clashscore&lt;/strong&gt; (number of serious clashes per 1000 atoms), percentage of Ramachandran favored/allowed/outlier residues, and more (4, 5). A good AlphaFold model should have low clashscore and few (if any) Ramachandran outliers. However, it’s not uncommon for some &lt;strong&gt;low-pLDDT loops&lt;/strong&gt; in AlphaFold models to show outliers or clashes, since the model wasn’t physics-refined. MolProbity can guide you to those problematic spots; you can then consider refining them (e.g., via energy minimization or rebuilding). &lt;strong&gt;Tip:&lt;/strong&gt; If MolProbity reports many clashes or poor geometry in a high-pLDDT region, that’s a red flag – the model might be locally strained, and further investigation is needed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PROCHECK&lt;/strong&gt; – A classic tool (from 1993) that checks the &lt;strong&gt;stereochemical quality&lt;/strong&gt; of a protein structure (5).
+generates a number of outputs, the most famous being the Ramachandran plot. It will tell you what fraction of residues lie in favored, allowed, and disallowed regions of Ramachandran space. It also checks other parameters: peptide bond planarity, bond length deviations, Cβ deviations, and backbone torsion angle quality. In essence, PROCHECK ensures your model’s geometry is within typical bounds seen in crystallographic structures. For an AlphaFold model, you’d like to see the vast majority of residues in the favored regions of the Ramachandran plot (ideally &amp;gt;90% favored, &amp;lt;1% outliers, similar to high-resolution crystal structures). AlphaFold models generally fare well here, especially in well-defined regions, but if you have an outlier, PROCHECK will pinpoint it. You can run PROCHECK via the command-line (it’s part of the CCP4 suite) or conveniently through web servers like PDBsum (which can generate PROCHECK analysis for any uploaded structure).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;WHAT_CHECK&lt;/strong&gt; – Part of the &lt;strong&gt;WHAT IF&lt;/strong&gt; software suite,
 is an extensive consistency check for protein structures. It examines a wide range of criteria: geometry, van der Waals contacts, environment of residues, and more. For example, it will check if buried polar groups have hydrogen-bonding partners, if side chain torsions are consistent with electron density (for experimental structures), etc. With a predicted model, some checks (like comparison to electron density) don’t apply, but WHAT_CHECK’s geometrical and empirical rules can still flag issues. It’s quite thorough – sometimes producing a long report. If you have access to the WHAT IF web interface or servers, running WHAT_CHECK can complement PROCHECK/MolProbity by catching subtle issues. However, if you’re already using MolProbity and PROCHECK, you may get sufficient info; use WHAT_CHECK if you want an extra layer of scrutiny.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Verify3D&lt;/strong&gt; – A &lt;strong&gt;3D-1D profile&lt;/strong&gt; method that checks &lt;strong&gt;residue environment compatibility&lt;/strong&gt;​ (17). Essentially,
-evaluates each residue in the model to see if its environment (surface vs buried, secondary structure context, etc.) is consistent with what one would expect for that amino acid. It returns a score for each residue and an overall percentage of residues that pass a threshold. Typically, you want a Verify3D result where &amp;gt;80% of residues have a score above the cutoff (0.2 in the original scoring scheme)​ (18). If Verify3D flags certain residues, it means those amino acids are in an environment that is unusual (e.g., a polar residue buried without contacts, or a hydrophobic residue exposed to solvent) – potentially indicating a modeling error or an unusual but real feature. When validating an AlphaFold model, a &lt;strong&gt;low Verify3D percentage (significantly below 80%) is a warning&lt;/strong&gt;. It could be due to a genuine peculiarity of the protein, but often it suggests some regions of the model are not structurally sound. Verify3D is available via the
-server (which bundles several validation tools).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;ERRAT&lt;/strong&gt; – A program that analyzes &lt;strong&gt;non-bonded atom-atom interactions&lt;/strong&gt; in the model and identifies regions that deviate from expected patterns​ (19).
-essentially plots a quality score across the protein and gives an overall quality factor (as a percentage). High-quality structures tend to have an ERRAT overall quality score in the high 80s or 90s (out of 100), whereas a significantly lower score might indicate problems. For example, an ERRAT score of ~79% (as seen in some homology models) is marginal, and one would try to improve the model (20). ERRAT is also available via the UCLA SAVES server. If ERRAT flags a specific region (say residues 50–60) as problematic, that region likely has odd interatomic distances (perhaps a mis-packed helix or something). Cross-check such regions with what pLDDT said – often they coincide with low pLDDT stretches.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;SwissModel Structure Assessment (QMEAN)&lt;/strong&gt; – The
-server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool that includes the QMEAN scoring function. &lt;strong&gt;QMEAN&lt;/strong&gt; (Qualitative Model Energy ANalysis) is a composite score evaluating various geometrical aspects (e.g., torsion angles, solvation, secondary structure packing) to estimate how “protein-like” a model is​ (21). When you submit a model to SwissModel’s Assessment, you receive a QMEAN score and a &lt;strong&gt;QMEAN Z-score&lt;/strong&gt; which compares your model to a baseline of experimental structures of similar size. A QMEAN Z-score around 0 is good (meaning your model is in the range of normal structures); a score significantly below -4.0 indicates a model of low quality (likely incorrect)​ (22). QMEAN also provides per-residue scores, so you can see which regions contribute to lowering the score. For AlphaFold models, QMEAN often yields scores consistent with high accuracy for high-pLDDT regions, but may penalize the low-confidence regions. Use this as an overall “sanity check” – if even QMEAN (which is trained on typical protein statistics) finds your entire model to be an outlier, you should be cautious. SwissModel will also report other descriptors like predicted secondary structure vs model secondary structure agreement, and possible buriedness mismatches.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verify3D&lt;/strong&gt; compares each residue’s environment with the environments expected for that amino acid (6). Check flagged positions in the structure. A buried polar group, for example, might have an overlooked hydrogen-bond partner. An unusual environment can also reflect an error in the model.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ERRAT&lt;/strong&gt; evaluates patterns of nonbonded atomic interactions (7). Inspect flagged segments alongside local confidence and packing. An overall score can hide a problem in the binding site. Both tools are available through
+.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;QMEAN&lt;/strong&gt; combines statistical terms for features such as packing, solvation and backbone geometry (8). The QMEAN Z-score compares the model with experimental structures of similar size (9). A strongly negative value warrants investigation. Check whether the reference set represents the protein and its environment.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;All these tools provide &lt;strong&gt;complementary views of model quality&lt;/strong&gt;. In practice, you don’t have to use every single one for every model; but it’s wise to use at least one geometry-focused tool (MolProbity/PROCHECK) and one environment-focused tool (Verify3D/ERRAT/QMEAN). Many of these can be run easily via web servers. For instance, the &lt;strong&gt;UCLA SAVES&lt;/strong&gt; web server allows you to upload a PDB and get results from PROCHECK, Verify3D, and ERRAT together. MolProbity has its own web server (as part of Phenix or standalone). SwissModel’s assessment is another one-stop option for QMEAN and additional analyses.&lt;/p&gt;
 &lt;p&gt;When you get the results, pay attention to consistent signals: e.g., if &lt;strong&gt;MolProbity and PROCHECK both say the same residue is an outlier&lt;/strong&gt; (bad geometry) and &lt;strong&gt;Verify3D also flags that region&lt;/strong&gt;, that part of the model is definitely suspect. You might then decide to remodel that segment or simply note that it’s unreliable. On the other hand, if all tools give you largely clean reports (few clashes, good Ramachandran stats, high Verify3D percentage, high ERRAT score), you can be more confident the model is reasonable.&lt;/p&gt;
@@ -6066,7 +6073,7 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;p&gt;&lt;strong&gt;Finding a reference structure:&lt;/strong&gt; First, determine if the same protein (or a homolog with significant sequence identity) has a known structure in the Protein Data Bank (PDB). You might have done this prior to running AlphaFold, but it’s worth doing a BLAST or HHPred search of your sequence against PDB. Even if an exact match isn’t found, perhaps a homologous domain or a partial structure exists. Any high-resolution structure (X-ray, cryo-EM, NMR) of a similar sequence can serve as a reference to validate fold correctness.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Structural alignment tools:&lt;/strong&gt; To compare the 3D structures, you can use alignment programs like &lt;strong&gt;TM-align&lt;/strong&gt; or built-in tools in PyMOL/Chimera.&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;TM-align&lt;/strong&gt; – A command-line tool that superimposes two protein structures and calculates the TM-score and RMSD. The &lt;strong&gt;TM-score&lt;/strong&gt; is particularly useful; it ranges from 0 to 1, where 1 indicates an identical structure. Importantly, TM-score is designed to be length-independent and sensitive to overall fold​ (23,24). A TM-score &amp;gt; 0.5 generally indicates the two structures share the same fold​ (25) (and &amp;gt;0.9 would mean almost identical). Scores &amp;lt; 0.2 indicate essentially unrelated structures (random similarity) (26). RMSD (root-mean-square deviation) in Å is also output, but RMSD can be misleading for large proteins or ones with flexible termini, so TM-score is the better metric for global accuracy. To use TM-align, download it from the Zhang Lab website and run it on your model and the reference PDB:&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TM-align&lt;/strong&gt; superposes structures and reports RMSD and TM-score (10, 11). A TM-score around 0.5 is a useful guide to fold similarity (12). Report which chain length was used for normalization and how much of each chain aligned. A similar fold can still hide a mispositioned loop in the binding site. Run TM-align on the model and reference structure as follows.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;# Example usage of TM-align
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;TMalign model.pdb reference.pdb &amp;gt; tmalign_output.txt
@@ -6085,7 +6092,7 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;li&gt;Align the model to the closest known structure (even if only part of it aligns). For example, maybe one domain matches a known protein family structure. Validate that portion: a good alignment (say TM-score &amp;gt;0.5 for that domain) gives confidence that domain is correct. The other parts of your model that have no benchmark will rely on the internal metrics and other validations we discuss.&lt;/li&gt;
 &lt;li&gt;Use multiple structure prediction approaches and compare (e.g., if there’s an older homology model or a Rosetta model for the protein). Consistency between different models can be somewhat validating, though remember they might all be wrong in the same way if based on the same inputs. Still, if AlphaFold and, say, Rosetta both produce a similar fold for a novel protein, that convergence is encouraging.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Overall, &lt;strong&gt;structural comparison is the gold standard&lt;/strong&gt; when you have an experimental reference. It can confirm that AlphaFold got it right, or pinpoint exactly where it differs. In favorable cases (AlphaFold’s high-accuracy predictions), you might find your model is virtually identical to the crystal structure of a homolog, with perhaps a TM-score ~0.9 and main-chain RMSD ~1 Å​. That level of agreement would give you great confidence moving forward. On the other hand, if the model and experiment differ significantly (low TM-score), you should trust the experiment more and treat the model with skepticism, using it only for qualitative insights in regions that do align well.&lt;/p&gt;
+&lt;p&gt;Overall, &lt;strong&gt;structural comparison is the gold standard&lt;/strong&gt; when you have an experimental reference. It can confirm that AlphaFold got it right, or pinpoint exactly where it differs. In favorable cases (AlphaFold’s high-accuracy predictions), you might find your model is virtually identical to the crystal structure of a homolog, with perhaps a TM-score ~0.9 and main-chain RMSD ~1 Å. That level of agreement would give you great confidence moving forward. On the other hand, if the model and experiment differ significantly (low TM-score), you should trust the experiment more and treat the model with skepticism, using it only for qualitative insights in regions that do align well.&lt;/p&gt;
 &lt;h2 id="functional-validation-ligand-binding-and-dynamics"&gt;Functional Validation: Ligand Binding and Dynamics&lt;/h2&gt;
 &lt;p&gt;The ultimate purpose of a protein structure is often to investigate function: how it binds to a ligand, catalyzes a reaction, or interacts with other molecules. Thus, validating an AlphaFold model also involves asking: &lt;em&gt;Does this structure make sense functionally?&lt;/em&gt; There are a few approaches to explore this:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;1. Checking Binding Sites and Docking Ligands:&lt;/strong&gt; If your protein is known (or suspected) to bind a small-molecule ligand, cofactor, or substrate, examine the predicted structure for the binding site. AlphaFold might not explicitly indicate pockets, but you can use tools or visual cues:&lt;/p&gt;
@@ -6097,7 +6104,7 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;p&gt;&lt;strong&gt;2. Protein-Protein Interactions:&lt;/strong&gt; If your protein’s function involves other macromolecules (another protein, DNA/RNA, etc.), consider validating those interfaces. AlphaFold-Multimer (a version of AlphaFold for complexes) might predict complexes, but if you only have a monomeric model, you can still simulate docking:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Use a protein-protein docking server (e.g., &lt;strong&gt;HADDOCK&lt;/strong&gt; or &lt;strong&gt;ClusPro&lt;/strong&gt;) to see if your model can interact with its partner in a way that’s consistent with known data. This is more advanced, but if an interface is known experimentally (like mutagenesis showed certain residues are important), check if those residues are surface-exposed and clustered, as they should be if an interface is there.&lt;/li&gt;
-&lt;li&gt;If the model is of a single chain that normally oligomerizes (dimer, etc.), you might superpose multiple copies or use symmetry to see if a plausible dimer can form. Again, low PAE between chains in an AlphaFold-Multimer prediction would signal a confident multimer interface​ (27), but for a single-chain prediction you have to manually inspect.&lt;/li&gt;
+&lt;li&gt;For a proposed oligomer, examine the interchain PAE in a multimer prediction. Low values suggest confidence in relative placement. Use independent evidence to assess whether the assembly exists under the conditions of interest.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;3. Molecular Dynamics (MD) Simulations:&lt;/strong&gt; This is a powerful way to &lt;strong&gt;test the stability&lt;/strong&gt; of the predicted structure and to possibly refine it. In MD, you treat the model with physical force fields and see if it holds up under simulation (e.g., in water at 300 K). MD can reveal if the structure wants to &lt;strong&gt;unfold or change&lt;/strong&gt; and can also relieve any residual strain by nudging the model into a more favorable state.&lt;/p&gt;
 &lt;p&gt;Common MD packages include &lt;strong&gt;GROMACS&lt;/strong&gt; (free, open-source), &lt;strong&gt;AMBER&lt;/strong&gt; (academic, partly free tools), and &lt;strong&gt;NAMD&lt;/strong&gt; (free, optimized for large systems). An example workflow using GROMACS will be covered in another blog post.&lt;/p&gt;
@@ -6106,7 +6113,7 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;li&gt;&lt;strong&gt;RMSD over time:&lt;/strong&gt; Does the protein rapidly drift away from the starting structure, or does it stabilize? A stable RMSD (plateauing after some fluctuation) suggests the structure is in a favourable energy well (likely a correct fold). If RMSD keeps increasing or the protein partially unfolds, that indicates the model had instabilities (perhaps that region was incorrect or inherently flexible).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Secondary structure retention:&lt;/strong&gt; You can use tools (like DSSP on each frame) to see if helices and strands remain intact. If a predicted helix quickly unravels in MD, maybe that segment wasn’t truly helical.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Key interactions:&lt;/strong&gt; Check if critical hydrogen bonds or salt bridges persist. For example, if the model suggested a salt bridge that’s important for stability, does MD maintain it or does it break?&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Refinement:&lt;/strong&gt; MD often causes side chains to adjust, sometimes resolving minor clashes automatically. You might take an &lt;strong&gt;average or low-energy structure from the simulation&lt;/strong&gt; as a refined model. Many researchers use short MD refinement to improve homology models​ (28); the same can be done for AlphaFold models, especially to relax strained loops. As one approach, you could restrain the well-defined parts of the structure (to prevent them from moving too much) and let a loop of interest move freely; this can relieve local strain​ (28).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Refinement.&lt;/strong&gt; Restrained relaxation may relieve local clashes. Compare the geometry before and after relaxation, record the restraints and check the result against independent evidence. A stable trajectory alone cannot validate a predicted fold.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;MD simulation essentially serves as a &lt;strong&gt;reality check&lt;/strong&gt;: AlphaFold’s neural network prediction isn’t guaranteed to be at an energy minimum. If the model is good, it should withstand simulation in a realistic environment. If it’s not, you might see it start to collapse or drift, which tells you that at least some interactions in the model were not favorable. Of course, MD itself is an approximation (dependent on the force field, etc.), but it’s a well-established method to refine and validate structures.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;After MD analysis:&lt;/strong&gt; If the structure proved stable, you gain confidence. You might also use the MD trajectory to estimate the flexibility of different regions (e.g., high B-factor regions in a crystal often correspond to mobile loops in MD). If the structure was unstable, identify what broke down: was it the interface between two domains? Was it a particular loop that kept swinging out? This can pinpoint the weak spots of the model that might need revision or cautious interpretation.&lt;/p&gt;
@@ -6124,7 +6131,7 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;AlphaFold Confidence (pLDDT &amp;amp; PAE)&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;Identify which regions of the model are predicted with high confidence and which are uncertain. pLDDT highlights local reliability (e.g., core vs. floppy tail) and PAE indicates confidence in domain orientation​ (29). This guides where to focus further validation: low pLDDT or high PAE regions are likely error-prone or flexible.&lt;/td&gt;
+&lt;td&gt;Identify which regions of the model are predicted with high confidence and which are uncertain. pLDDT highlights local reliability (e.g., core vs. floppy tail) and PAE indicates confidence in domain orientation (2). This guides where to focus further validation: low pLDDT or high PAE regions are likely error-prone or flexible.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Visual Inspection (PyMOL/ChimeraX/Mol)&lt;/strong&gt;&lt;/td&gt;
@@ -6132,15 +6139,15 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Geometric Validation (MolProbity, PROCHECK, WHAT_CHECK)&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;Ensure the model’s geometry is physically plausible. These tools check bond lengths, angles, dihedral angles (Ramachandran plot) and detect atomic clashes​ (29). Good geometry (few outliers, low clashscore) means the model is stereochemically sound, while many violations indicate errors or regions that may need refinement.&lt;/td&gt;
+&lt;td&gt;Ensure the model’s geometry is physically plausible. These tools check bond lengths, angles, dihedral angles (Ramachandran plot) and detect atomic clashes (4). Good geometry (few outliers, low clashscore) means the model is stereochemically sound, while many violations indicate errors or regions that may need refinement.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Residue Environment Validation (Verify3D, ERRAT, QMEAN)&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;Assess whether each residue is in a realistic environment and the model has protein-like statistical features. Verify3D and ERRAT compare the structure to empirical rules derived from real proteins​ (19). A high Verify3D score or ERRAT quality factor, and a QMEAN Z-score near 0, suggest the model is globally consistent with known protein structures. Poor scores flag unlikely regions (e.g., a hydrophobic residue exposed, or an odd packing) for further scrutiny.&lt;/td&gt;
+&lt;td&gt;Assess whether each residue is in a realistic environment and the model has protein-like statistical features. Verify3D and ERRAT compare the structure to empirical rules derived from real proteins (6, 7). A high Verify3D score or ERRAT quality factor, and a QMEAN Z-score near 0, suggest the model is globally consistent with known protein structures. Poor scores flag unlikely regions (e.g., a hydrophobic residue exposed, or an odd packing) for further scrutiny.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Comparison to Known Structures (TM-align, structural superposition)&lt;/strong&gt;&lt;/td&gt;
-&lt;td&gt;Quantify accuracy by comparing to experimental data. If a PDB structure exists, a high TM-score (≈0.5–1.0) and low RMSD confirm the model’s correctness​. Even partial matches validate domains or motifs. Discrepancies pinpoint specific errors or alternative conformations. This step effectively benchmarks the model against reality.&lt;/td&gt;
+&lt;td&gt;Quantify accuracy by comparing to experimental data. If a PDB structure exists, a high TM-score (≈0.5–1.0) and low RMSD confirm the model’s correctness. Even partial matches validate domains or motifs. Discrepancies pinpoint specific errors or alternative conformations. This step effectively benchmarks the model against reality.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Functional Site Check (Docking &amp;amp; Pockets)&lt;/strong&gt;&lt;/td&gt;
@@ -6154,66 +6161,33 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;/table&gt;
 &lt;p&gt;Each step adds evidence for or against specific parts of the model. After working through the checklist, you should have a clear view of which regions can be trusted, which should be treated as hypotheses, and where experimental data or further modeling is needed. Not every step is required for every use case, but skipping validation entirely risks drawing conclusions from regions that AlphaFold got wrong.&lt;/p&gt;
 &lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;p&gt;1- Jumper, J., Evans, R., Pritzel, A., et al. (2021). Highly accurate protein structure prediction with AlphaFold. &lt;em&gt;Nature&lt;/em&gt;, 596(7873), 583–589.
-&lt;/p&gt;
-&lt;p&gt;2- European Bioinformatics Institute. (n.d.). &lt;em&gt;pLDDT: Understanding local confidence&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;3- European Bioinformatics Institute. (n.d.). &lt;em&gt;pLDDT measures confidence in the predicted position of residues&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;4- Jumper et al., 2021 – (lDDT, pLDDT also reflects local geometry)
-&lt;/p&gt;
-&lt;p&gt;5- European Bioinformatics Institute. (n.d.). &lt;em&gt;Predicted aligned error (PAE) – Explanation&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;6- European Bioinformatics Institute. (n.d.). &lt;em&gt;Low PAE score implies confident relative positions&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;7- European Bioinformatics Institute. (n.d.). &lt;em&gt;PAE visualisation explanation&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;8- EBI (n.d.). &lt;em&gt;Image: Figure 18 – PAE plot&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;9- EBI (n.d.). &lt;em&gt;Explanation of diagonal PAE plot&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;10- EBI (n.d.). &lt;em&gt;Comparison of pLDDT and PAE&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;11- Jumper et al., 2021 – (residue confidence metric pLDDT)
-&lt;/p&gt;
-&lt;p&gt;12- EBI (n.d.). &lt;em&gt;How to view PAE plots in structure viewer&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;13- Chen, V. B., Arendall, W. B., Headd, J. J., et al. (2010). MolProbity: All-atom structure validation for macromolecular crystallography. &lt;em&gt;Acta Crystallographica Section D: Biological Crystallography&lt;/em&gt;, 66(1), 12–21.
-&lt;/p&gt;
-&lt;p&gt;14- Chen et al., 2010 – (integration with other resources)
-&lt;/p&gt;
-&lt;p&gt;15- Laskowski, R. A., MacArthur, M. W., Moss, D. S., &amp;amp; Thornton, J. M. (1993). PROCHECK: A program to check the stereochemical quality of protein structures. &lt;em&gt;Journal of Applied Crystallography&lt;/em&gt;, 26(2), 283–291.
-&lt;/p&gt;
-&lt;p&gt;16- EBI (n.d.). &lt;em&gt;PROCHECK hand menu image&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;17- SAVES. (n.d.). &lt;em&gt;VERIFY 3D&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;18- ResearchGate. (n.d.). &lt;em&gt;Interpreting ERRAT, Verify3D and PROCHECK scores&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;19- SAVES. (n.d.). &lt;em&gt;ERRAT&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;20- BioStars. (n.d.). &lt;em&gt;Verify3D result discussion&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;21- Benkert, P., Tosatto, S. C., &amp;amp; Schwede, T. (2009). QMEAN: A comprehensive scoring function for model quality assessment. &lt;em&gt;Proteins: Structure, Function, and Bioinformatics&lt;/em&gt;, 71(1), 261–277.
-&lt;/p&gt;
-&lt;p&gt;22- Bonvin Lab. (n.d.). &lt;em&gt;QMEAN Z-score&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;23- Zhang, Y., &amp;amp; Skolnick, J. (2005). TM-align: A protein structure alignment algorithm based on the TM-score. &lt;em&gt;Nucleic Acids Research&lt;/em&gt;, 33(7), 2302–2309.
-&lt;/p&gt;
-&lt;p&gt;24- ZhangGroup. (n.d.). &lt;em&gt;TM-score info&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;25- Varadi, M., Anyango, S., Deshpande, M., et al. (2022). AlphaFold Protein Structure Database: Massively expanding the structural coverage of protein-sequence space with high-accuracy models. &lt;em&gt;Nucleic Acids Research&lt;/em&gt;, 50(D1), D439–D444.
-&lt;/p&gt;
-&lt;p&gt;26- EBI (n.d.). &lt;em&gt;Residue confidence within structure prediction&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;27- EBI (n.d.). &lt;em&gt;pLDDT: More accurate structures&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;28- BioStars. (n.d.). &lt;em&gt;Simulations and MD prep&lt;/em&gt;.
-&lt;/p&gt;
-&lt;p&gt;29- Jumper et al., 2021 – (Predicted Aligned Error detail)
-&lt;/p&gt;
-&lt;p&gt;30- EBI (n.d.). &lt;em&gt;PAE score importance for AlphaFold ID&lt;/em&gt;.
-&lt;/p&gt;</description></item><item><title>Predicting brain penetration with B3DB, random forests and SHAP</title><link>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</link><pubDate>Wed, 24 May 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</guid><description>&lt;p&gt;Two compounds can share similar polarity and lipophilicity yet reach different brain concentrations. Which experiment do we want to predict?&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Jumper et al.
+. &lt;em&gt;Nature&lt;/em&gt; 596, 583–589 (2021).&lt;/li&gt;
+&lt;li&gt;EMBL-EBI.
+.&lt;/li&gt;
+&lt;li&gt;Varadi et al.
+. &lt;em&gt;Nucleic Acids Research&lt;/em&gt; 50, D439–D444 (2022).&lt;/li&gt;
+&lt;li&gt;Chen et al.
+. &lt;em&gt;Acta Crystallographica D&lt;/em&gt; 66, 12–21 (2010).&lt;/li&gt;
+&lt;li&gt;Laskowski et al.
+. &lt;em&gt;Journal of Applied Crystallography&lt;/em&gt; 26, 283–291 (1993).&lt;/li&gt;
+&lt;li&gt;Eisenberg, Lüthy and Bowie.
+. &lt;em&gt;Methods in Enzymology&lt;/em&gt; 277, 396–404 (1997).&lt;/li&gt;
+&lt;li&gt;Colovos and Yeates.
+. &lt;em&gt;Protein Science&lt;/em&gt; 2, 1511–1519 (1993).&lt;/li&gt;
+&lt;li&gt;Benkert, Tosatto and Schomburg.
+. &lt;em&gt;Proteins&lt;/em&gt; 71, 261–277 (2008).&lt;/li&gt;
+&lt;li&gt;Benkert, Biasini and Schwede.
+. &lt;em&gt;Bioinformatics&lt;/em&gt; 27, 343–350 (2011).&lt;/li&gt;
+&lt;li&gt;Zhang and Skolnick.
+. &lt;em&gt;Nucleic Acids Research&lt;/em&gt; 33, 2302–2309 (2005).&lt;/li&gt;
+&lt;li&gt;Zhang and Skolnick.
+. &lt;em&gt;Proteins&lt;/em&gt; 57, 702–710 (2004).&lt;/li&gt;
+&lt;li&gt;Xu and Zhang.
+. &lt;em&gt;Bioinformatics&lt;/em&gt; 26, 889–895 (2010).&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>Predicting brain penetration with B3DB, random forests and SHAP</title><link>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</link><pubDate>Wed, 24 May 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The example now identifies the B3DB snapshot and accounts for both SHAP output formats.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;Two compounds can share similar polarity and lipophilicity yet reach different brain concentrations. Which experiment do we want to predict?&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 292" role="img" aria-labelledby="bbb-label-title bbb-label-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
 &lt;title id="bbb-label-title"&gt;Three brain-penetration labels&lt;/title&gt;
@@ -6265,7 +6239,8 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;/svg&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; SHAP assigns each descriptor a contribution to the difference between the model’s BBB+ probability for one molecule and its baseline. Impurity importance summarizes splits across the forest. The two rankings can differ.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;The URL below pins the data to a specific commit.&lt;/p&gt;
+&lt;p&gt;This revision uses the
+of B3DB. The preprocessing code uses scikit-learn 1.2 or later.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://github.com/theochem/B3DB/raw/87240af2b4e585d56f9681a6426af6b7f2940e96/B3DB/B3DB_classification_extended.tsv.gz
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;gzip&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;shutil&lt;/span&gt;
@@ -6326,6 +6301,8 @@ server provides a &lt;strong&gt;model quality assessment&lt;/strong&gt; tool tha
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;ranking&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;head&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;15&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="shap-for-the-bbb-class"&gt;SHAP for the BBB+ class&lt;/h2&gt;
+&lt;p&gt;For models with multiple outputs,
+changed the return type from a list to an array. The example handles both layouts and selects BBB+ using the fitted class order.&lt;/p&gt;
 &lt;p&gt;Each point in the dependence plot represents one held-out molecule. The horizontal axis gives its polar surface area. The vertical axis gives the contribution assigned to that descriptor for the BBB+ output. Correlated descriptors can share attribution, so I would check the pattern across splits before using it to choose an analogue.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;shap&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;

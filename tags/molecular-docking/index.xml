@@ -144,7 +144,8 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;p&gt;&lt;strong&gt;The objective is not to build the cleanest protein structure, but the most physically relevant model for the question we are trying to answer.&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 id="reference"&gt;Reference&lt;/h2&gt;
 &lt;p&gt;Roberts, B. C. &amp;amp; Mancera, R. L. (2008). Ligand–protein docking with water molecules. &lt;em&gt;Journal of Chemical Information and Modeling&lt;/em&gt;, 48, 397–408.
-.&lt;/p&gt;</description></item><item><title>Choosing the Right PDB Structure: A Systematic Guide for Docking and MD Simulations</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p&gt;Every computational drug discovery pipeline rests on a deceptively simple foundation: a set of atomic coordinates. Before you run a single docking calculation or spin up a molecular dynamics simulation, you have to make a judgment call about which PDB structure to trust. Get that call wrong and no amount of downstream analysis will save you.&lt;/p&gt;
+.&lt;/p&gt;</description></item><item><title>Choosing the Right PDB Structure: A Systematic Guide for Docking and MD Simulations</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The timeline follows the wwPDB announcement for the 2027 archive transition.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;Every computational drug discovery pipeline rests on a deceptively simple foundation: a set of atomic coordinates. Before you run a single docking calculation or spin up a molecular dynamics simulation, you have to make a judgment call about which PDB structure to trust. Get that call wrong and no amount of downstream analysis will save you.&lt;/p&gt;
 &lt;p&gt;The PDB now hosts over 220,000 experimentally determined structures. That abundance is a gift, but it is also a minefield. This post walks through the decisions that actually matter when selecting a structure, the traps that catch even experienced practitioners, and what the looming format transition means for your workflow.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id="why-you-cannot-outsource-this-decision-to-an-llm"&gt;Why You Cannot Outsource This Decision to an LLM&lt;/h2&gt;
@@ -237,11 +238,12 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;p&gt;The &lt;code&gt;.pdb&lt;/code&gt; file format was designed in the 1970s for punch cards. Its architecture reflects that origin: strict 80-character column widths, a hard limit of 99,999 atoms, and a maximum of 62 chains. For decades these constraints were invisible because most solved structures were small enough to fit comfortably inside them. Cryo-EM changed that.&lt;/p&gt;
 &lt;p&gt;As cryo-EM enabled the determination of structures for entire viral capsids, ribosomes, and large macromolecular assemblies, the &lt;code&gt;.pdb&lt;/code&gt; format simply broke. Structures with hundreds of thousands of atoms and dozens of chains cannot be represented faithfully in the legacy format. The Worldwide Protein Data Bank responded by formally deprecating &lt;code&gt;.pdb&lt;/code&gt; in favour of PDBx/mmCIF (&lt;code&gt;.cif&lt;/code&gt;).&lt;/p&gt;
 &lt;p&gt;The mmCIF format abandons fixed column widths in favour of a dictionary-driven, key-value tokenized structure with no limits on atom count or chain number. It encodes data relationships explicitly, which makes it far easier for software to parse complex structural metadata without brittle column-offset logic.&lt;/p&gt;
-&lt;p&gt;The ID system is also changing. The familiar 4-character alphanumeric IDs are running out of combinations. The new standard uses a 12-character format: the prefix &lt;code&gt;pdb_&lt;/code&gt; followed by 8 lowercase alphanumeric characters, so a legacy ID like &lt;code&gt;2V5Z&lt;/code&gt; becomes &lt;code&gt;pdb_00002v5z&lt;/code&gt;. By mid-2027, new depositions will receive only the extended IDs, and &lt;code&gt;.pdb&lt;/code&gt; files will no longer be generated for them.&lt;/p&gt;
+&lt;p&gt;The
+sets 21 July 2027 as the switch to extended identifiers. A four-character ID such as &lt;code&gt;2V5Z&lt;/code&gt; becomes &lt;code&gt;pdb_00002v5z&lt;/code&gt;. Existing four-character IDs remain valid. New depositions after the switch will use PDBx/mmCIF or PDBML rather than legacy PDB files.&lt;/p&gt;
 &lt;figure style="margin:2rem 0;"&gt;
 &lt;svg viewBox="0 0 480 344" role="img" aria-labelledby="pdb3-title pdb3-desc" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;"&gt;
 &lt;title id="pdb3-title"&gt;PDB format transition timeline and comparison&lt;/title&gt;
-&lt;desc id="pdb3-desc"&gt;Timeline: .pdb born in the 1970s, mmCIF adopted in 2014, act now in 2026, .pdb retired by mid-2027. Comparison: legacy .pdb has 4-character IDs such as 2V5Z, at most 99,999 atoms and 62 chains, and fixed 80-character columns; PDBx/mmCIF has 12-character IDs such as pdb_00002v5z, no atom or chain limit, and a key-value format.&lt;/desc&gt;
+&lt;desc id="pdb3-desc"&gt;Timeline: .pdb born in the 1970s, mmCIF adopted in 2014, archive transition announced in 2026, extended IDs for new entries in July 2027. Comparison: legacy .pdb has 4-character IDs such as 2V5Z, at most 99,999 atoms and 62 chains, and fixed 80-character columns; PDBx/mmCIF has 12-character IDs such as pdb_00002v5z, no atom or chain limit, and a key-value format.&lt;/desc&gt;
 &lt;defs&gt;&lt;marker id="arrow-pdb3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"&gt;&lt;path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/&gt;&lt;/marker&gt;&lt;/defs&gt;
 &lt;g fill="currentColor" font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" text-anchor="middle"&gt;
 &lt;path d="M36 60 L444 60" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.45"/&gt;
@@ -253,10 +255,10 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;text x="187" y="94" font-size="17"&gt;mmCIF&lt;/text&gt;
 &lt;circle cx="308" cy="60" r="8" fill="#f2994a"/&gt;
 &lt;text x="308" y="40" font-size="17" font-weight="700"&gt;2026&lt;/text&gt;
-&lt;text x="308" y="94" font-size="17"&gt;Act now&lt;/text&gt;
+&lt;text x="308" y="94" font-size="17"&gt;Notice&lt;/text&gt;
 &lt;circle cx="429" cy="60" r="8" fill="#eb5757"/&gt;
-&lt;text x="429" y="40" font-size="17" font-weight="700"&gt;mid-2027&lt;/text&gt;
-&lt;text x="429" y="94" font-size="17"&gt;.pdb retired&lt;/text&gt;
+&lt;text x="429" y="40" font-size="17" font-weight="700"&gt;Jul 2027&lt;/text&gt;
+&lt;text x="429" y="94" font-size="17"&gt;New IDs&lt;/text&gt;
 &lt;text x="218" y="136" font-size="18" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"&gt;.pdb&lt;/text&gt;
 &lt;text x="382" y="136" font-size="18" font-weight="700" fill="#2f80ed"&gt;mmCIF&lt;/text&gt;
 &lt;rect x="16" y="152" width="448" height="44" rx="8" fill="currentColor" fill-opacity="0.05"/&gt;
@@ -275,7 +277,7 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;text x="382" y="312" font-size="17"&gt;Key-value&lt;/text&gt;
 &lt;/g&gt;
 &lt;/svg&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The legacy .pdb format reaches end-of-life for new depositions by mid-2027. The transition to mmCIF and 12-character IDs is already underway.&lt;/figcaption&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The July 2027 change affects new depositions. Test both identifier lengths and confirm that your pipeline reads PDBx/mmCIF.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;What this means for your workflow right now:&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
