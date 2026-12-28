@@ -1,7 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Drug Metabolism | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/drug-metabolism/</link><atom:link href="https://yboulaamane.github.io/tags/drug-metabolism/index.xml" rel="self" type="application/rss+xml"/><description>Drug Metabolism</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sun, 17 Apr 2022 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Drug Metabolism</title><link>https://yboulaamane.github.io/tags/drug-metabolism/</link></image><item><title>Prodrugs: Designing Drugs to Be Activated by Metabolism</title><link>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</link><pubDate>Sun, 17 Apr 2022 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</guid><description>&lt;h2 id="when-metabolism-becomes-an-advantage"&gt;When metabolism becomes an advantage&lt;/h2&gt;
-&lt;p&gt;Drug metabolism is often considered a limitation in drug discovery. It can reduce drug exposure, generate toxic metabolites, and shorten therapeutic activity. However, metabolism can also be deliberately exploited to improve drug performance through a strategy known as &lt;strong&gt;prodrug design&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;A prodrug is a pharmacologically inactive or less active compound designed to undergo chemical or enzymatic transformation within the body to generate an active drug.&lt;/p&gt;
-&lt;p&gt;Rather than directly optimizing the active molecule, medicinal chemists design a precursor with more favorable pharmaceutical or pharmacokinetic properties.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Drug Metabolism | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/drug-metabolism/</link><atom:link href="https://yboulaamane.github.io/tags/drug-metabolism/index.xml" rel="self" type="application/rss+xml"/><description>Drug Metabolism</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sun, 17 Apr 2022 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Drug Metabolism</title><link>https://yboulaamane.github.io/tags/drug-metabolism/</link></image><item><title>Prodrug Activation and the Prediction of Active Metabolite Exposure</title><link>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</link><pubDate>Sun, 17 Apr 2022 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</guid><description>&lt;p&gt;Imagine finding a compound that crosses an epithelial barrier readily and disappears quickly in a liver preparation. For an ordinary lead I’d be looking for the metabolic liability. For a prodrug I’d be looking for a chromatogram.&lt;/p&gt;
+&lt;p&gt;How much of the material that disappeared turned up as the intended active compound? A precursor can be consumed by several routes. Only some of them deliver the pharmacology we designed it for.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-split"&gt;
@@ -102,7 +100,7 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;These examples demonstrate that prodrug design extends beyond improving absorption. It can also control where, when, and how an active compound becomes available.&lt;/p&gt;
+&lt;p&gt;Look at the columns separately. An oral absorption measurement concerns delivery of material across a barrier. The exposure we ultimately want to explain belongs to the active species. Between those two observations sits the conversion step.&lt;/p&gt;
 &lt;h2 id="the-computational-chemistry-perspective"&gt;The computational chemistry perspective&lt;/h2&gt;
 &lt;p&gt;Prodrug design introduces an additional layer of complexity into conventional drug discovery workflows.&lt;/p&gt;
 &lt;p&gt;Predicting the activity of the final drug is not sufficient. We must also understand the biological processes responsible for its activation.&lt;/p&gt;
@@ -139,8 +137,6 @@
 &lt;li&gt;Insufficient selectivity for the intended tissue.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The success of a prodrug therefore depends on balancing precursor stability, activation kinetics, tissue distribution, and active drug exposure.&lt;/p&gt;
-&lt;h2 id="final-thoughts"&gt;Final thoughts&lt;/h2&gt;
-&lt;p&gt;Prodrug design illustrates how drug metabolism can be transformed from a pharmacokinetic obstacle into a therapeutic mechanism.&lt;/p&gt;
-&lt;p&gt;Instead of asking only how to prevent a molecule from being metabolized, we can ask a different question:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;How can we design a molecule whose metabolism is part of its intended therapeutic function?&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Answering this question requires integrating medicinal chemistry, enzymology, pharmacokinetics, and computational modeling into a unified drug design strategy.&lt;/p&gt;</description></item></channel></rss>
+&lt;h2 id="following-both-species"&gt;Following both species&lt;/h2&gt;
+&lt;p&gt;The most informative plot here would put the precursor and active product on the same time axis. Where feasible, I’d include a separate incubation of the active product under the same conditions. A low product concentration could reflect slow formation, rapid subsequent loss, or both.&lt;/p&gt;
+&lt;p&gt;That last experiment changes how I’d interpret the computational work. A plausible route of activation gives us a product to look for. Once we know how quickly the product itself disappears, we can start asking whether formation is actually the step that needs improving.&lt;/p&gt;</description></item></channel></rss>

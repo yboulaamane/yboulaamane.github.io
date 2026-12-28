@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Molecular Docking | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link><atom:link href="https://yboulaamane.github.io/tags/molecular-docking/index.xml" rel="self" type="application/rss+xml"/><description>Molecular Docking</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sun, 02 Aug 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Molecular Docking</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link></image><item><title>Learn CADD</title><link>https://yboulaamane.github.io/project/learncadd/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/learncadd/</guid><description>&lt;p&gt;An interactive, visual, first-principles web guide to computer-aided drug design. Covers 18 modules across ligand-receptor binding, molecular docking, pharmacophore modeling, QSAR, molecular dynamics, generative design, and ADMET prediction, each with hands-on browser playgrounds.&lt;/p&gt;</description></item><item><title>BindingDB for Computational Drug Discovery: From Experimental Affinity Data to ML and Docking Benchmarks</title><link>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</link><pubDate>Sun, 02 Aug 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</guid><description>&lt;p&gt;BindingDB stores measured affinities. A docking score, a molecular-mechanics energy, and a computed free energy do not get a row. That is the point of the table for anyone training or testing a model: the label was measured in an assay.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Molecular Docking | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link><atom:link href="https://yboulaamane.github.io/tags/molecular-docking/index.xml" rel="self" type="application/rss+xml"/><description>Molecular Docking</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sun, 02 Aug 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Molecular Docking</title><link>https://yboulaamane.github.io/tags/molecular-docking/</link></image><item><title>Learn CADD</title><link>https://yboulaamane.github.io/project/learncadd/</link><pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/project/learncadd/</guid><description>&lt;p&gt;An interactive, visual, first-principles web guide to computer-aided drug design. Covers 18 modules across ligand-receptor binding, molecular docking, pharmacophore modeling, QSAR, molecular dynamics, generative design, and ADMET prediction, each with hands-on browser playgrounds.&lt;/p&gt;</description></item><item><title>BindingDB Affinity Data for Model Training and Structure-Based Evaluation</title><link>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</link><pubDate>Sun, 02 Aug 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</guid><description>&lt;p&gt;I’d like to know how many times a particular inhibitor has been tested. There are several ways of counting it in BindingDB. I can count rows, unique ligand–target pairs, papers or distinct experiments. I’d be very surprised if all four counts agreed.&lt;/p&gt;
+&lt;p&gt;That last count takes the most work. It’s also the one I need if I plan to use the spread of the measurements to estimate assay noise.&lt;/p&gt;
 &lt;p&gt;Michael Gilson&amp;rsquo;s first BindingDB webinar, &lt;em&gt;A Massive, Publicly Accessible Knowledgebase of Protein–Ligand Binding Data&lt;/em&gt; (27 February 2025), walks through how those rows are built and which computational jobs they can supervise [1]. The
 follows the same compounds into PubChem. An earlier note on
 is the map of the neighbours.&lt;/p&gt;
@@ -17,7 +18,7 @@ is the map of the neighbours.&lt;/p&gt;
 &lt;h2 id="patent-compounds-sit-later-in-a-series"&gt;Patent compounds sit later in a series&lt;/h2&gt;
 &lt;p&gt;Gilson compared compounds curated from patents with compounds curated from articles. The patent set ran more potent, a little heavier, and a little more synthetically accessible on an RDKit score [1]. The 2024 paper quantifies the same comparison. For IC&lt;sub&gt;50&lt;/sub&gt;, K&lt;sub&gt;i&lt;/sub&gt;, and K&lt;sub&gt;d&lt;/sub&gt; combined, the patent distribution has a mode about ten-fold tighter than the article distribution. Molecular-weight modes sit near 450 Da for patents and near 400 Da for articles. On the RDKit synthetic-accessibility score (0–10, lower is easier; 2023.03 release), patent compounds score as slightly easier to make [2].&lt;/p&gt;
 &lt;p&gt;That is what a mature analogue series looks like: potent, makeable, and a bit larger. A model trained on it has learned late-stage medicinal chemistry. A model trained on a diverse screening file has learned something else. The training chemical space should be named along with the algorithm.&lt;/p&gt;
-&lt;h2 id="one-experiment-can-arrive-five-times"&gt;One experiment can arrive five times&lt;/h2&gt;
+&lt;h2 id="following-a-measurement-across-sources"&gt;Following a measurement across sources&lt;/h2&gt;
 &lt;p&gt;The same measurement can show up in the original patent, a follow-up patent, the paper, a review, and then again inside an imported ChEMBL record. ChEMBL may curate the primary article and also a review that repeats it, and both can travel downstream [1]. Experimental does not mean unique.&lt;/p&gt;
 &lt;p&gt;For a learning split, that repetition is leakage. A copied row in the test set reports memory. The
 is the same failure on a different table. Deduplication has to look at the compound, the target, the assay, the source document, and the scaffold neighbourhood, because each of those is a way for one experiment to meet itself.&lt;/p&gt;
@@ -42,7 +43,7 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;li&gt;Ask whether the scores recover the experimental affinity order.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;The same files can test rescoring, a free-energy method, pose prediction, a QSAR model, or an affinity model. They cannot test a classifier that needs a large, experimentally inactive class. The series are actives, spread across a potency range.&lt;/p&gt;
-&lt;h2 id="an-empty-cell-is-an-untested-compound"&gt;An empty cell is an untested compound&lt;/h2&gt;
+&lt;h2 id="interpreting-missing-measurements"&gt;Interpreting missing measurements&lt;/h2&gt;
 &lt;p&gt;Gilson was asked whether the table can benchmark docking by splitting actives from inactives. It can supply the actives, across a wide affinity range. It does not systematically store large sets of compounds shown not to bind [1]. Treating a missing row as inactive labels an untested compound. Where a screen did test thousands of compounds and record the failures, PubChem BioAssay is the more direct source.&lt;/p&gt;
 &lt;p&gt;What the table does support, when the endpoint is kept intact and the copies are removed:&lt;/p&gt;
 &lt;ul&gt;
@@ -57,7 +58,7 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;h2 id="write-down-the-release"&gt;Write down the release&lt;/h2&gt;
 &lt;p&gt;The live site is not the archive. BindingDB deposits releases with the UC San Diego Library, stored independently of the website [1], [2]. The release of 1 July 2026 is the citable snapshot closest to the current front page: about 3.22 million experimental measurements, DOI
 [4]. A reproducible training set names that release, or whichever release was actually downloaded, plus the selection and the preprocessing.&lt;/p&gt;
-&lt;p&gt;For a new target the order is:&lt;/p&gt;
+&lt;p&gt;Here’s the order I’d use for a new target.&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Pull the affinity rows.&lt;/li&gt;
 &lt;li&gt;Separate BindingDB-curated rows from ChEMBL-imported rows, and read the licence that applies.&lt;/li&gt;
@@ -68,8 +69,7 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;li&gt;Attach PDB complexes where the 100% set has them.&lt;/li&gt;
 &lt;li&gt;Only then dock, fit a QSAR, train a model, or run a free-energy method.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Before that last step, the list worth inspecting is short: copied compounds, stereo, target mutations, mixed assays, mixed endpoints, scaffold clumping, and the same document on both sides of the split. Any of those can move the metric as much as the choice of model.&lt;/p&gt;
-&lt;p&gt;The useful thing in the table is the supervision. Each row can be followed back to a structure, a protein, an assay, a document, and, when the match exists, a crystal structure.&lt;/p&gt;
+&lt;p&gt;Before fitting anything, pick a compound that occurs in both a patent and a paper and trace the activity back to the experimental section. Is it an independent determination, a rounded copy or a number from a different construct? I’d keep all the source identifiers even if I end up with a single training example. Otherwise the next database update gives me the pleasure of doing the same detective work again.&lt;/p&gt;
 &lt;h2 id="references"&gt;References&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;Gilson MK. BindingDB: a massive, publicly accessible knowledgebase of protein–ligand binding data. BindingDB webinar, 27 February 2025. Recording:
@@ -80,12 +80,15 @@ is the same failure on a different table. Deduplication has to look at the compo
 . Sets regenerated January 2020.&lt;/li&gt;
 &lt;li&gt;Gilson MK, Liu T, Hwang L. BindingDB dataset, 1 July 2026. UC San Diego Library Digital Collections. doi:
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Water Molecules in Molecular Docking: To Keep or Not to Keep?</title><link>https://yboulaamane.github.io/blog/water-molecules-in-molecular-docking-to-keep-or-not-to-keep/</link><pubDate>Wed, 10 Sep 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/water-molecules-in-molecular-docking-to-keep-or-not-to-keep/</guid><description>&lt;p&gt;One of the most common steps in protein preparation for molecular docking is the removal of crystallographic water molecules. It is often treated as a routine preprocessing step, but should we really remove all waters before docking?&lt;/p&gt;
-&lt;p&gt;The answer, as with many things in computational chemistry, depends on the system.&lt;/p&gt;
-&lt;h2 id="water-is-not-just-a-spectator"&gt;Water is not just a spectator&lt;/h2&gt;
-&lt;p&gt;Water molecules can play an important role in protein–ligand recognition. They can mediate hydrogen bonds between the ligand and active-site residues, stabilize binding orientations, and contribute to binding affinity and selectivity.&lt;/p&gt;
-&lt;p&gt;On the other hand, water molecules can compete with ligands for interactions within the binding pocket. Displacing certain waters can even be thermodynamically favorable.&lt;/p&gt;
-&lt;p&gt;The challenge is therefore not whether to keep or remove water molecules, but rather &lt;strong&gt;which water molecules to keep and why.&lt;/strong&gt;&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Crystallographic Water Retention and Displacement in Molecular Docking</title><link>https://yboulaamane.github.io/blog/water-molecules-in-molecular-docking-to-keep-or-not-to-keep/</link><pubDate>Wed, 10 Sep 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/water-molecules-in-molecular-docking-to-keep-or-not-to-keep/</guid><description>&lt;p&gt;Suppose you’re looking at a co-crystal and there’s a water molecule exactly where you’d like to put a substituent. The water makes a lovely hydrogen bond to the protein. You find it in three more structures.&lt;/p&gt;
+&lt;p&gt;I’d be quite happy to keep it for redocking. I’d be very reluctant to let it veto the analogue.&lt;/p&gt;
+&lt;p&gt;There’s a nice example of why in an
+. They were working in a deep pocket lined in part by Asn51 and Ser52. Several waters were visible in the crystal structures. The chemists designed compounds to displace them, and potency improved. Compound 17 bound with a reported &lt;em&gt;K&lt;/em&gt;&lt;sub&gt;d&lt;/sub&gt; of 1.3 nM.&lt;/p&gt;
+&lt;p&gt;How much of that affinity can we credit to displacing water? I wouldn’t put a number on it. The substituents changed too. What interests me for docking is that fixing those waters in place would have made it very difficult to propose the chemistry in the first place.&lt;/p&gt;
+&lt;h2 id="the-advantage-you-give-the-crystal-ligand"&gt;The advantage you give the crystal ligand&lt;/h2&gt;
+&lt;p&gt;
+found that including water improved docking accuracy overall. The detail worth remembering is how they chose the waters. They considered sites close to &lt;strong&gt;both&lt;/strong&gt; the protein and the bound ligand.&lt;/p&gt;
+&lt;p&gt;Now take the ligand away and leave a bridging water behind. You’ve retained a small piece of information about where a polar group on that ligand can sit. That’s useful information if the next compound has the same group in much the same place. It’s a curious advantage to give one chemotype in a diverse screen.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-split"&gt;
@@ -95,48 +98,17 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Criteria guiding water treatment during docking preparation. Lead optimization with conserved bridging waters favors testing both states, whereas diverse screening typically starts from an empty pocket.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2 id="when-should-we-keep-water-molecules"&gt;When should we keep water molecules?&lt;/h2&gt;
-&lt;p&gt;Retaining crystallographic waters makes sense when:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;They mediate key interactions between the ligand and binding-site residues.&lt;/li&gt;
-&lt;li&gt;They are conserved across multiple experimental structures.&lt;/li&gt;
-&lt;li&gt;They exhibit relatively low B-factors and high occupancy.&lt;/li&gt;
-&lt;li&gt;Experimental evidence or molecular dynamics simulations support their functional relevance.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;However, low B-factors and high occupancy alone do not necessarily imply that a water molecule is essential for ligand binding.&lt;/p&gt;
-&lt;h2 id="when-should-we-remove-them"&gt;When should we remove them?&lt;/h2&gt;
-&lt;p&gt;Removing water molecules may be more appropriate when:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;They occupy regions that could accommodate alternative ligand binding poses.&lt;/li&gt;
-&lt;li&gt;We are screening structurally diverse compounds or exploring new chemotypes.&lt;/li&gt;
-&lt;li&gt;Their positions vary considerably across experimental structures.&lt;/li&gt;
-&lt;li&gt;There is insufficient evidence supporting their functional relevance.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Keeping water molecules rigidly fixed during docking can introduce an artificial constraint, particularly when exploring chemical space beyond the original crystallographic ligand.&lt;/p&gt;
-&lt;h2 id="my-approach"&gt;My approach&lt;/h2&gt;
-&lt;p&gt;For exploratory virtual screening, I would generally start with a water-free binding pocket, unless there is strong evidence for the importance of specific waters.&lt;/p&gt;
-&lt;p&gt;For lead optimization, where we are working with a more defined chemical space, I would consider explicitly retaining conserved waters and performing docking under both conditions:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Docking with conserved water molecules.&lt;/li&gt;
-&lt;li&gt;Docking without conserved water molecules.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Comparing binding poses, interaction patterns, and docking performance against experimental data can help determine whether including water actually improves the model.&lt;/p&gt;
-&lt;p&gt;Molecular dynamics simulations can provide additional insights into water occupancy, residence times, and the persistence of water-mediated interactions. More advanced approaches, such as hydration-site analysis, can also help assess the thermodynamic consequences of water displacement.&lt;/p&gt;
-&lt;h2 id="final-thoughts"&gt;Final thoughts&lt;/h2&gt;
-&lt;p&gt;Protein preparation should not be a blind sequence of preprocessing steps. Every decision we make introduces assumptions into our computational model.&lt;/p&gt;
-&lt;p&gt;Removing all water molecules is an assumption. Keeping them all is another.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;The objective is not to build the cleanest protein structure, but the most physically relevant model for the question we are trying to answer.&lt;/strong&gt;&lt;/p&gt;
-&lt;h2 id="reference"&gt;Reference&lt;/h2&gt;
-&lt;p&gt;Roberts, B. C. &amp;amp; Mancera, R. L. (2008). Ligand–protein docking with water molecules. &lt;em&gt;Journal of Chemical Information and Modeling&lt;/em&gt;, 48, 397–408.
-.&lt;/p&gt;</description></item><item><title>Choosing the Right PDB Structure: A Systematic Guide for Docking and MD Simulations</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The timeline follows the wwPDB announcement for the 2027 archive transition.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Every computational drug discovery pipeline rests on a deceptively simple foundation: a set of atomic coordinates. Before you run a single docking calculation or spin up a molecular dynamics simulation, you have to make a judgment call about which PDB structure to trust. Get that call wrong and no amount of downstream analysis will save you.&lt;/p&gt;
-&lt;p&gt;The PDB now hosts over 220,000 experimentally determined structures. That abundance is a gift, but it is also a minefield. This post walks through the decisions that actually matter when selecting a structure, the traps that catch even experienced practitioners, and what the looming format transition means for your workflow.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="why-you-cannot-outsource-this-decision-to-an-llm"&gt;Why You Cannot Outsource This Decision to an LLM&lt;/h2&gt;
-&lt;p&gt;This one is worth addressing head-on. It is tempting to ask a language model for the &amp;ldquo;best PDB structure for protein X.&amp;rdquo; Do not do this, or at least do not act on the answer without verification.&lt;/p&gt;
-&lt;p&gt;The problem is structural. A good structure selection depends on live, highly specific metrics: resolution (ideally below 2.5 Å), R-free values, Ramachandran outlier percentages, chain completeness in the region you care about, ligand occupancy, and whether surface residues were mutated to force crystallization. Language models do not retrieve or compute these values at inference time. They surface whichever PDB IDs were most frequently cited in their training corpus, which reliably skews toward older, heavily cited structures that may have been superseded by better data deposited last year or last month.&lt;/p&gt;
-&lt;p&gt;The other failure mode is context blindness. Structure selection is a physical choice that depends on your specific question: Are you studying apo or holo state? Wild-type or a disease-associated variant? A monomeric fragment or the full biological assembly? No general-purpose model can answer these questions without knowing your system in detail. Use LLMs to help parse PDB metadata or draft analysis scripts. Do not let them pick your starting coordinates.&lt;/p&gt;
-&lt;hr&gt;
+&lt;h2 id="the-comparison-id-run"&gt;The comparison I’d run&lt;/h2&gt;
+&lt;p&gt;I’d start with an overlay of the available structures, aligned on the pocket. If the water turns up in four complexes, I want to know what the four ligands look like. Four close analogues presenting the same amide to the same residue tell me quite a bit about that amide. I’d learn more about the site from a fifth structure in which the amide is gone.&lt;/p&gt;
+&lt;p&gt;Occupancy and the B-factor relative to nearby atoms help me judge how much confidence to put in the modelled position. Neither tells me what it will cost the next ligand to displace that water.&lt;/p&gt;
+&lt;p&gt;For a series like this, I’d prepare two copies of the receptor, changing only the water in question. I’d dock analogues with known poses into a structure solved with a different member of the series. Does retaining the water recover the bridge where it’s observed? Can the analogue that occupies the site still adopt its experimental pose when the water is removed?&lt;/p&gt;
+&lt;p&gt;The awkward result is also the useful one. If each preparation recovers a different part of the series, I’d keep both around. Subtracting the two docking scores won’t give me a free energy of water displacement. For that I’d want a calculation that explicitly accounts for what happens to the water when the ligand binds.&lt;/p&gt;
+&lt;p&gt;For a broad screen, I’d usually start with the pocket cleared of waters and include a second preparation for a well-supported bridge. For the analogue we started with, I’d put the two poses side by side and look at the protein atom the water used to satisfy. Can the new group reach it? That’s the bit of the drawing I’d take back to the chemist.&lt;/p&gt;</description></item><item><title>Selecting PDB Structures for Docking and Molecular Dynamics</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The timeline follows the wwPDB announcement for the 2027 archive transition.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;Two structures of the same target are available. The higher-resolution structure has a missing loop beside the pocket. The other has a close analogue of your ligand bound, with density for the loop. Which one goes into the docking calculation?&lt;/p&gt;
+&lt;p&gt;I’d open the second one first. Then I’d superpose the first on the pocket and see what the loop might be doing. If it closes over a substituent unique to the co-crystallised ligand, my apparent advantage may disappear as soon as I change series.&lt;/p&gt;
+&lt;h2 id="where-i-start-in-the-validation-report"&gt;Where I start in the validation report&lt;/h2&gt;
+&lt;p&gt;Check the ligand fit to density, alternate conformations, occupancy and nearby side chains. I’d also inspect the sequence against the construct used in the assay. A mutation introduced to obtain crystals is particularly interesting if it touches a neighbour of the ligand.&lt;/p&gt;
+&lt;p&gt;A database query can sort entries by resolution, method and coverage. I’d keep the short list until I’ve looked at the site in each one. An excellent global statistic can coexist with very little local evidence for the conformation that matters.&lt;/p&gt;
 &lt;h2 id="searching-systematically-getting-past-the-noise"&gt;Searching Systematically: Getting Past the Noise&lt;/h2&gt;
 &lt;p&gt;Searching for a protein by common name on RCSB is a reliable way to produce an overwhelming, poorly filtered list. A few habits eliminate most of the noise immediately.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Use UniProt IDs, not protein names.&lt;/strong&gt; Every protein of interest has a UniProt accession specific to both the protein and the organism you are working with. Searching by accession guarantees you are looking at the exact sequence of interest and filters out homologous structures from other species that may have crystallized more readily but differ in residues you care about.&lt;/p&gt;
@@ -155,14 +127,12 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Each step addresses a different reason a structure might be unsuitable for the intended calculation.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;hr&gt;
 &lt;h2 id="x-ray-vs-nmr-a-practical-decision-framework"&gt;X-ray vs. NMR: A Practical Decision Framework&lt;/h2&gt;
 &lt;p&gt;For standard docking and MD setups, X-ray crystallography is the default choice, and the reasoning is structural rather than arbitrary.&lt;/p&gt;
 &lt;p&gt;Docking algorithms are built around the concept of a rigid receptor. X-ray crystallography delivers exactly that: a single, time-averaged, lowest-energy snapshot with well-defined coordinates for every resolved atom. The data density in a high-resolution crystal structure is high enough that you can have genuine confidence in side-chain rotamers in the binding site, which is exactly what scoring functions depend on.&lt;/p&gt;
 &lt;p&gt;NMR, by contrast, gives you an ensemble. A typical NMR PDB file contains 20 to 30 models, each a slightly different solution-state conformation. Choosing one model for docking introduces an arbitrary variable that is hard to justify or control. You can get around this with ensemble docking protocols, but that adds substantial workflow complexity and is rarely worth it when a crystal structure is available.&lt;/p&gt;
 &lt;p&gt;There is one important exception: intrinsically disordered proteins. For targets like alpha-synuclein or tau, X-ray crystallography is not an option in the physiologically relevant monomeric form because these proteins do not adopt a stable fold and cannot form ordered crystal lattices. For IDPs, NMR captures the genuine dynamic reality of the system. Cryo-EM becomes relevant when you are studying fibril aggregates associated with disease, where the ordered repeating structure can be resolved to near-atomic resolution.&lt;/p&gt;
 &lt;p&gt;The practical rule: use X-ray by default, know when NMR is your only option, and treat the two cases as genuinely different experimental problems rather than interchangeable inputs.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="biological-assembly-vs-asymmetric-unit"&gt;Biological Assembly vs. Asymmetric Unit&lt;/h2&gt;
 &lt;p&gt;This distinction trips up more users than almost any other step in structure preparation, and the consequences can be severe.&lt;/p&gt;
 &lt;p&gt;The asymmetric unit is the minimal mathematical unit from which the crystal lattice can be generated by symmetry operations. It is a crystallographic convenience, not a biological statement. Depending on the crystal packing, it might contain half of a functional dimer, four monomers wedged together in a non-physiological arrangement, or a single chain that happens to be the correct functional unit. You cannot know in advance without checking.&lt;/p&gt;
@@ -186,8 +156,7 @@ is the same failure on a different table. Deduplication has to look at the compo
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; In this dimer example, downloading one chain exposes a surface that the partner normally covers.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Always download and inspect the biological assembly first. Verify it matches the oligomeric state documented in the literature for your target. Only deviate from this when you have a specific scientific justification.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="the-format-transition-you-cannot-ignore"&gt;The Format Transition You Cannot Ignore&lt;/h2&gt;
+&lt;h2 id="coordinate-formats-and-pdb-identifiers"&gt;Coordinate formats and PDB identifiers&lt;/h2&gt;
 &lt;p&gt;The &lt;code&gt;.pdb&lt;/code&gt; file format was designed in the 1970s for punch cards. Its architecture reflects that origin: strict 80-character column widths, a hard limit of 99,999 atoms, and a maximum of 62 chains. For decades these constraints were invisible because most solved structures were small enough to fit comfortably inside them. Cryo-EM changed that.&lt;/p&gt;
 &lt;p&gt;As cryo-EM enabled the determination of structures for entire viral capsids, ribosomes, and large macromolecular assemblies, the &lt;code&gt;.pdb&lt;/code&gt; format simply broke. Structures with hundreds of thousands of atoms and dozens of chains cannot be represented faithfully in the legacy format. The Worldwide Protein Data Bank responded by formally deprecating &lt;code&gt;.pdb&lt;/code&gt; in favour of PDBx/mmCIF (&lt;code&gt;.cif&lt;/code&gt;).&lt;/p&gt;
 &lt;p&gt;The mmCIF format abandons fixed column widths in favour of a dictionary-driven, key-value tokenized structure with no limits on atom count or chain number. It encodes data relationships explicitly, which makes it far easier for software to parse complex structural metadata without brittle column-offset logic.&lt;/p&gt;
@@ -211,10 +180,7 @@ sets 21 July 2027 as the switch to extended identifiers. A four-character ID suc
 &lt;li&gt;Update PyMOL, ChimeraX, GROMACS, AutoDock Vina, and any other tools in your stack to versions with native mmCIF support. Most major tools already handle &lt;code&gt;.cif&lt;/code&gt; correctly in their current releases.&lt;/li&gt;
 &lt;li&gt;If you are maintaining legacy scripts that parse &lt;code&gt;.pdb&lt;/code&gt; files with column offsets, plan their replacement. They will break on new depositions.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;The transition is not disruptive if you address it proactively. It becomes a serious problem if you are still writing &lt;code&gt;.pdb&lt;/code&gt;-dependent code in 2027.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="a-checklist-for-structure-selection"&gt;A Checklist for Structure Selection&lt;/h2&gt;
-&lt;p&gt;To summarise the decision process into something repeatable:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Search by UniProt accession for your target protein and organism, not by protein name.&lt;/li&gt;
 &lt;li&gt;Confirm the structure matches the organism and sequence context relevant to your study.&lt;/li&gt;
@@ -225,8 +191,8 @@ sets 21 July 2027 as the switch to extended identifiers. A four-character ID suc
 &lt;li&gt;Download the biological assembly, not the asymmetric unit.&lt;/li&gt;
 &lt;li&gt;Download in &lt;code&gt;.cif&lt;/code&gt; format and confirm your downstream tools can parse it.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Structure selection is one of the few steps in a computational pipeline where careful human judgment consistently outperforms automation. Spending an extra hour at this stage is almost always cheaper than interpreting results generated from a flawed starting point.&lt;/p&gt;
-&lt;hr&gt;</description></item><item><title>Understanding Binding Energetics in Molecular Docking</title><link>https://yboulaamane.github.io/blog/understanding-binding-energetics-in-molecular-docking/</link><pubDate>Sun, 16 Jun 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/understanding-binding-energetics-in-molecular-docking/</guid><description>&lt;p&gt;A docking score is a balance sheet, not a binding free energy. Polar contacts have to pay back the water they displaced. A flexible ligand pays an entropy cost. A larger ligand often scores better because it makes more contacts. Read the score only after you know which of those terms the function even has.&lt;/p&gt;
+&lt;p&gt;My record of the choice includes the runner-up. A sentence explaining why I set that structure aside is invaluable when the next ligand turns out to need exactly the space occupied by the loop.&lt;/p&gt;</description></item><item><title>Binding Energetics and the Interpretation of Molecular Docking Scores</title><link>https://yboulaamane.github.io/blog/understanding-binding-energetics-in-molecular-docking/</link><pubDate>Sun, 16 Jun 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/understanding-binding-energetics-in-molecular-docking/</guid><description>&lt;p&gt;The analogue makes one more hydrogen bond in the docked pose and loses potency in the assay. Before moving a side chain or trying another scoring function, I’d draw the polar group twice. Once in the complex and once surrounded by water.&lt;/p&gt;
+&lt;p&gt;The contact in the first drawing is usually easy to discuss. The second drawing contains several interactions we’ve just asked the molecule to give up.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-key"&gt;
@@ -256,51 +222,39 @@ sets 21 July 2027 as the switch to extended identifiers. A four-character ID suc
 &lt;h2 id="electrostatics-and-the-solvent-around-them"&gt;Electrostatics, and the solvent around them&lt;/h2&gt;
 &lt;p&gt;Salt bridges, hydrogen bonds, and dipoles are the favorable electrostatic terms. A carboxylate next to a lysine or an arginine is the example.&lt;/p&gt;
 &lt;p&gt;The same charge is stabilized by water. Bury it without a partner and the desolvation cost can exceed the interaction you gained. The electrostatic term and the desolvation term are one argument.&lt;/p&gt;
-&lt;h2 id="larger-ligands-score-better"&gt;Larger ligands score better&lt;/h2&gt;
-&lt;p&gt;More atoms make more contacts, so many scoring functions drift toward larger molecules. Ligand efficiency (LE) divides the binding energy by the number of heavy atoms. Fit quality (FQ) is the size-adjusted efficiency named alongside it. A smaller ligand with efficient contacts can be the better lead.&lt;/p&gt;
-&lt;h2 id="what-each-scorer-actually-computes"&gt;What each scorer actually computes&lt;/h2&gt;
-&lt;p&gt;AutoDock4 is a physics-based force field. Partial charges are explicit, commonly Gasteiger-PEOE. Electrostatics are a screened Coulomb term. Hydrogen bonding and desolvation are separate terms, calibrated on experimental binding data.&lt;/p&gt;
-&lt;p&gt;Vina is an empirical function trained on experimental complexes. It does not compute partial charges and it has no classical Coulomb term. Steric fit, hydrophobic contact, and hydrogen bonds are empirical potentials. It is faster, and the electrostatics are less visible.&lt;/p&gt;
-&lt;p&gt;Smina is a Vina fork with refined empirical potentials, a torsional penalty, and a stronger hydrophobic term. It is still empirical and still does not compute partial charges.&lt;/p&gt;
+&lt;h2 id="ligand-size-and-score-distributions"&gt;Ligand size and score distributions&lt;/h2&gt;
+&lt;p&gt;Many scoring functions reward larger ligands for making more contacts. A useful diagnostic is to plot score against heavy-atom count. Dividing a docking score by that count gives a score-based proxy. For experimental ligand efficiency, state the binding measurement and sign convention used to calculate the favourable binding free energy per heavy atom.&lt;/p&gt;
+&lt;h2 id="which-energy-terms-enter-the-score"&gt;Which energy terms enter the score?&lt;/h2&gt;
+&lt;p&gt;AutoDock4 uses a semiempirical scoring function with a charge-dependent electrostatic term. The standard Vina function uses atom types, distances and empirical contact terms without a separate Coulomb calculation based on the input partial charges. Protonation can still change atom typing and donor–acceptor assignments.&lt;/p&gt;
+&lt;p&gt;For smina, check which scoring function was selected and whether any custom terms were supplied. The program name alone leaves that question open.&lt;/p&gt;
 &lt;p&gt;GNINA adds a convolutional network trained on protein–ligand complexes. The network reads the 3D pattern and does not model electrostatics as a physics term. Pose prediction is the strength named here. Detailed charge effects are the gap.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
-&lt;th&gt;Function&lt;/th&gt;
-&lt;th&gt;Electrostatics&lt;/th&gt;
-&lt;th&gt;Partial charges&lt;/th&gt;
-&lt;th&gt;Speed&lt;/th&gt;
-&lt;th&gt;Strength named here&lt;/th&gt;
+&lt;th&gt;Scoring setup&lt;/th&gt;
+&lt;th&gt;What I’d record&lt;/th&gt;
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td&gt;AutoDock4&lt;/td&gt;
-&lt;td&gt;Physics-based&lt;/td&gt;
-&lt;td&gt;Explicit&lt;/td&gt;
-&lt;td&gt;Slower&lt;/td&gt;
-&lt;td&gt;Charged systems&lt;/td&gt;
+&lt;td&gt;Charge assignment, protonation and grid maps&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;Vina / Smina&lt;/td&gt;
-&lt;td&gt;Empirical, implicit&lt;/td&gt;
-&lt;td&gt;None&lt;/td&gt;
-&lt;td&gt;Fast&lt;/td&gt;
-&lt;td&gt;Large screens&lt;/td&gt;
+&lt;td&gt;Vina or smina&lt;/td&gt;
+&lt;td&gt;Selected scoring function, weights and atom types&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;GNINA&lt;/td&gt;
-&lt;td&gt;Neural network&lt;/td&gt;
-&lt;td&gt;None&lt;/td&gt;
-&lt;td&gt;Fast&lt;/td&gt;
-&lt;td&gt;Pose prediction&lt;/td&gt;
+&lt;td&gt;CNN model, whether it was used for rescoring or refinement, and reported output&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;h2 id="how-to-read-the-number"&gt;How to read the number&lt;/h2&gt;
-&lt;p&gt;The score mixes van der Waals, electrostatics, hydrogen bonds, desolvation, and some entropy-like penalties, and several of those pieces are empirical. Use it to rank compounds in one dataset. Do not read it as an absolute affinity.&lt;/p&gt;
-&lt;p&gt;Binding is the case where the contacts, the hydrophobic fit, and the release of a bad water outweigh desolvation, the frozen ligand, and the size bias in the function you chose.&lt;/p&gt;</description></item><item><title>What Vina Is Allowed to Move</title><link>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</link><pubDate>Tue, 10 Oct 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</guid><description>&lt;p&gt;Vina searches a list of coordinates. Three of them move the ligand along x, y, and z. Three of them rotate it. Each remaining one is a bond the PDBQT marked active. That list is the degrees of freedom. A rigid ligand is the short list. A flexible ligand is a longer one, and both the search and the score feel the length.&lt;/p&gt;
-&lt;h2 id="six-then-the-torsions"&gt;Six, then the torsions&lt;/h2&gt;
+&lt;h2 id="the-extra-hydrogen-bond"&gt;The extra hydrogen bond&lt;/h2&gt;
+&lt;p&gt;I’d overlay the two poses and inspect the geometry around the new group. Is the donor buried? Is there room for a bridging water? Does making the contact force a torsion away from its preferred range? Check whether the assay is even comparing the same ionisation states under comparable conditions.&lt;/p&gt;
+&lt;p&gt;A score difference can give me a pose to examine. I’d reserve the explanation of the potency loss until I had a way to distinguish those possibilities.&lt;/p&gt;</description></item><item><title>Conformational Search and Fixed-Pose Scoring in AutoDock Vina</title><link>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</link><pubDate>Tue, 10 Oct 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-vina-is-allowed-to-move/</guid><description>&lt;p&gt;Run Vina on a crystal ligand and the output coordinates are identical to the input down to the last decimal place. Before reporting a spectacular redocking result, I’d check the command line for &lt;code&gt;--score_only&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;There are two separate choices here. The prepared files define what is allowed to move. The run mode determines whether Vina will try to move it at all.&lt;/p&gt;
+&lt;h2 id="rigid-body-motion-and-torsions"&gt;Rigid-body motion and torsions&lt;/h2&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;
@@ -337,34 +291,35 @@ sets 21 July 2027 as the switch to extended identifiers. A four-character ID suc
 &lt;p&gt;Rings stay rigid in an ordinary docking. A bond turns when the torsion tree includes it. &lt;code&gt;ROOT&lt;/code&gt;, &lt;code&gt;BRANCH&lt;/code&gt;, and &lt;code&gt;ENDBRANCH&lt;/code&gt; are that tree, one angle per branch. Preparation may already have frozen a ring, an amide, or another bond. Vina samples the tree it received.&lt;/p&gt;
 &lt;p&gt;The parser also requires a &lt;code&gt;TORSDOF&lt;/code&gt; line, and it stops if the line is missing. That integer is AutoDock 4&amp;rsquo;s bookkeeping. Vina&amp;rsquo;s flexibility term counts the rotatable bonds in the tree. A bond out to a terminal heavy atom, such as a methyl, contributes less to that count than a bond between two branched atoms, so the integer in the file and the count inside the Vina score can differ. The current manual does not state a ceiling of 32 rotatable bonds, and the docking program samples the active tree it is given.&lt;/p&gt;
 &lt;p&gt;Exhaustiveness is how many independent runs start from random conformations. In the current program the default is 8. The number of steps inside a run grows with the number of movable atoms and with the degrees of freedom, which is why a long tree costs more.&lt;/p&gt;
-&lt;h2 id="the-count-is-also-in-the-score"&gt;The count is also in the score&lt;/h2&gt;
+&lt;h2 id="how-flexibility-enters-the-score"&gt;How flexibility enters the score&lt;/h2&gt;
 &lt;p&gt;A long tree changes the score as well as the search. Vina divides the pose-dependent part of the score by a factor that grows with its rotatable-bond count [1]. Turning a bond leaves the count unchanged. The line printed as torsional free energy still changes from pose to pose, because that line is the remainder after the division. It is a piece of the docking score. The
 is why the line is not a measured free energy.&lt;/p&gt;
 &lt;p&gt;AutoDock 4 is a separate function. Its flexibility term is added from the &lt;code&gt;TORSDOF&lt;/code&gt; integer. A lower number from one function is a different result from a lower number from the other.&lt;/p&gt;
-&lt;h2 id="score-only-leaves-the-coordinates-where-they-are"&gt;Score only leaves the coordinates where they are&lt;/h2&gt;
+&lt;h2 id="evaluating-supplied-coordinates"&gt;Evaluating supplied coordinates&lt;/h2&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vina --config config.txt --score_only
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The ligand file has to already be the pose you want scored. That can be the crystal coordinates, or a pose another program wrote. The command evaluates those coordinates. Translation, rotation, and the torsions stay at the values in the file. There is no new pose, so there is no RMSD against a search result. The
 is the run that spends the degrees of freedom and can then be measured against an experimental pose.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;--local_only&lt;/code&gt; is the neighbor that does move the ligand. It minimizes in the same degrees of freedom and writes the new coordinates. A global dock is the run that carries neither flag.&lt;/p&gt;
 &lt;p&gt;Leave the box in the config. On a score-only or local-only run, Vina 1.2 can size the box from the ligand with &lt;code&gt;--autobox&lt;/code&gt; [2]. The ligand has to fall inside the maps. A pose outside them makes the scorer stop and ask for a larger box, or for a center that actually covers the coordinates you handed in.&lt;/p&gt;
-&lt;h2 id="do-partial-charges-change-the-score"&gt;Do partial charges change the score?&lt;/h2&gt;
+&lt;h2 id="partial-charges-and-protonation"&gt;Partial charges and protonation&lt;/h2&gt;
 &lt;p&gt;First check the scoring function. The standard Vina function ignores the numerical partial charges supplied in the PDBQT file. Changing protonation can still alter atom types and hydrogen-bond assignments. A comparison that changes both at once cannot isolate a charge effect.&lt;/p&gt;
-&lt;p&gt;For a score with an explicit electrostatic term, follow its parameterization and compare charge assignments with identical poses, atom types and protonation states. Report the scoring function alongside the charge model.
+&lt;p&gt;To isolate an effect of numerical charges, keep the pose, atom types and protonation state fixed. For the default Vina score, changing just the charge column should leave the result unchanged. For a function with explicit electrostatics, use the charge convention it expects. See the
 .&lt;/p&gt;
+&lt;p&gt;Put the run mode beside the score in the results table. Otherwise a single number leaves the reader guessing whether the program found the pose or was handed the answer.&lt;/p&gt;
 &lt;h2 id="references"&gt;References&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;Trott, O.; Olson, A. J. AutoDock Vina: Improving the Speed and Accuracy of Docking with a New Scoring Function, Efficient Optimization, and Multithreading. &lt;em&gt;J. Comput. Chem.&lt;/em&gt; 2010, 31, 455–461. doi:
 .&lt;/li&gt;
 &lt;li&gt;Eberhardt, J.; Santos-Martins, D.; Tillack, A. F.; Forli, S. AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; 2021, 61, 3891–3898. doi:
 .&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>No Crystal Pose, No Redocking Test</title><link>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</link><pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</guid><description>&lt;p&gt;The usual docking check puts the crystal ligand back into its own site and asks how far the new pose landed from the experimental one. The distance is a heavy-atom RMSD, with 2 Å commonly treated as the setup pass line—though recovering one crystal ligand is not a promise about the next ligand.&lt;/p&gt;
-&lt;p&gt;If this structure has no ligand, the number is not defined. An apo crystal, a homology model, and an AlphaFold model are the same in that one respect. There is no pose to recover. The
-is about whether the model is a usable structure. It is not a docking result.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Evaluating Molecular Docking in the Absence of a Co-Crystal Structure</title><link>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</link><pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/no-crystal-pose-no-redocking-test/</guid><description>&lt;p&gt;“What RMSD did you get?” is a reasonable question to ask after redocking. It becomes a surprisingly difficult one to answer when the starting structure was apo.&lt;/p&gt;
+&lt;p&gt;You can measure the RMSD between two predicted poses to several decimal places. That number tells you how far apart the predictions are. The missing quantity is the distance from either prediction to the experimental pose. Assessing the
+is a separate task. There are useful docking tests left, but each supports a narrower claim.&lt;/p&gt;
 &lt;h2 id="separate-search-from-scoring"&gt;Separate search from scoring&lt;/h2&gt;
 &lt;p&gt;A docking engine can miss the experimental geometry during sampling, or it can generate that geometry and rank it poorly. Where a reference exists, compare the best pose RMSD among all generated poses with the RMSD of the top-ranked pose. The difference tells you which stage to investigate.&lt;/p&gt;
 &lt;p&gt;Before screening, decide what you need to predict. Pose recovery, enrichment of actives near the top of a library and the ordering of measured affinities each require a different test.
 evaluated these tasks separately.&lt;/p&gt;
-&lt;h2 id="the-redock-needs-a-pose"&gt;The redock needs a pose&lt;/h2&gt;
+&lt;h2 id="choosing-a-reference-for-pose-recovery"&gt;Choosing a reference for pose recovery&lt;/h2&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;
@@ -386,7 +341,7 @@ is about putting them in one unit. A Ki mixed with a percent inhibition will sor
 &lt;p&gt;A good rank still does not mean the poses are right. The score can prefer the right molecules for a reason that never looks at the pose you are staring at. Larger ligands often pick up more contacts. The
 is where that bias sits. If you compress the ranking into an AUC, the
 is about which pairs enter the number.&lt;/p&gt;
-&lt;h2 id="a-decoy-was-never-assayed"&gt;A decoy was never assayed&lt;/h2&gt;
+&lt;h2 id="assayed-inactives-and-property-matched-decoys"&gt;Assayed inactives and property-matched decoys&lt;/h2&gt;
 &lt;p&gt;A decoy is chosen to resemble an active in simple properties, such as size and polarity, and to differ in topology. Nobody measured it against the protein. It is a control for the cheap ways a score can separate two lists. It is not an inactive.&lt;/p&gt;
 &lt;p&gt;DUD-E is a prepared benchmark of actives and property-matched decoys for a fixed set of targets [1]. It is not a tool that builds decoys for a protein outside that set. If your target is absent, stay with assayed inactives, or build a matched set on purpose and say that you did.&lt;/p&gt;
 &lt;p&gt;The way this control fails is analog bias. If the actives share a scaffold and the decoys do not, a fingerprint ranks the lists without using the pocket. Docking then gets credit for a separation that a 2D method already had. Property matching makes that cheat harder. It does not turn a decoy into a compound that was tested.&lt;/p&gt;
@@ -405,7 +360,7 @@ is about which pairs enter the number.&lt;/p&gt;
 &lt;h2 id="a-homolog-is-weaker-than-a-cross-dock"&gt;A homolog is weaker than a cross-dock&lt;/h2&gt;
 &lt;p&gt;A ligand from a related protein tells you whether your site can host that kind of molecule. It does not give you experimental coordinates for your protein. Keep the name honest. That is a homolog check.&lt;/p&gt;
 &lt;p&gt;Cross-docking is narrower. The ligand and the protein are the same, and the receptor coordinates come from a different structure. You still need one structure in which that ligand was observed, or there is nothing to measure the pose against.&lt;/p&gt;
-&lt;h2 id="agreement-is-not-a-crystal"&gt;Agreement is not a crystal&lt;/h2&gt;
+&lt;h2 id="agreement-between-scoring-methods"&gt;Agreement between scoring methods&lt;/h2&gt;
 &lt;p&gt;Two docking programs that share a bias will agree on the wrong pose. Consensus is useful when the methods disagree: the pose is not robust, so drop it or look harder. A vote among similar scores does not create an experimental structure.&lt;/p&gt;
 &lt;p&gt;Visual inspection belongs in the same bin if the interaction was specified before you looked. A hydrogen bond required by mutagenesis, or by a series you already trust, is a filter. A hydrogen bond you noticed after the pose appeared is a story you are writing about the picture.&lt;/p&gt;
 &lt;p&gt;MM-GBSA replaces one score with another score. A short MD tells you whether that pose stayed in the site for that run. A pose that leaves is a warning about the model you ran. It is not, by itself, proof that the molecule cannot bind. The
@@ -413,7 +368,8 @@ is about what a quiet trace is allowed to mean.&lt;/p&gt;
 &lt;p&gt;If any structure of this protein contains the ligand, redock it there first, then try the structure you actually mean to screen. Report the RMSD against the experimental pose. If no such ligand exists, rank assayed actives against assayed inactives, and treat decoys, a homolog, consensus, and a short simulation as the checks they are.&lt;/p&gt;
 &lt;h2 id="what-a-ligand-strain-calculation-can-tell-you"&gt;What a ligand strain calculation can tell you&lt;/h2&gt;
 &lt;p&gt;Compare the energy of the extracted ligand in its docked geometry with that of a relaxed conformer at the same level of theory. Keep protonation, stereochemistry, charge and solvent treatment consistent. Record whether you relaxed hydrogens first and which reference conformer you used.&lt;/p&gt;
-&lt;p&gt;A large energy penalty is a reason to inspect torsions and contacts. A small one tells you that the ligand can adopt this geometry cheaply. Establishing whether it occupies the proposed site still requires evidence about the complex.&lt;/p&gt;
+&lt;p&gt;A large strain estimate would send me back to the torsions, protonation state and contacts that might compensate for the penalty. A low one tells me the ligand can reach that geometry cheaply under the chosen energy model.&lt;/p&gt;
+&lt;p&gt;For an apo target with good assay data I’d be quite happy to report enrichment and put forward a pose as a hypothesis. I’d leave the pose RMSD column blank. A missing measurement is much easier to explain than an exquisitely precise distance to another guess.&lt;/p&gt;
 &lt;h2 id="references"&gt;References&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;Mysinger, M. M.; Carchia, M.; Irwin, J. J.; Shoichet, B. K. Directory of Useful Decoys, Enhanced (DUD-E): Better Ligands and Decoys for Better Benchmarking. &lt;em&gt;J. Med. Chem.&lt;/em&gt; 2012, 55, 6582–6594. doi:

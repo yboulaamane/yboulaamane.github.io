@@ -1,11 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Peptides | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/peptides/</link><atom:link href="https://yboulaamane.github.io/tags/peptides/index.xml" rel="self" type="application/rss+xml"/><description>Peptides</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Thu, 11 Jun 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Peptides</title><link>https://yboulaamane.github.io/tags/peptides/</link></image><item><title>Peptides, Hype, and Biophysical Reality: A Computational Chemist’s Perspective</title><link>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</link><pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</guid><description>&lt;p&gt;Scroll through social media or a fitness forum and &lt;strong&gt;peptide&lt;/strong&gt; can sound like a therapeutic category with one shared promise: fat loss, faster recovery, better sleep, or slower aging.&lt;/p&gt;
-&lt;p&gt;Chemically, that makes little sense. A peptide is a molecular format, not an evidence class. Peptides can differ in target, conformation, stability, exposure, formulation, and clinical validation.&lt;/p&gt;
-&lt;p&gt;Yet an approved receptor agonist with a large clinical program is often discussed beside an unapproved 15-mer with uncertain human pharmacokinetics, as if the peptide bond were the most important thing they shared.&lt;/p&gt;
-&lt;p&gt;For a computational medicinal chemist, the useful question is:&lt;/p&gt;
-&lt;blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6"&gt;
-&lt;p&gt;&lt;strong&gt;Can we connect chemical identity to target engagement, exposure, mechanism, and a meaningful human outcome?&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Semaglutide, tirzepatide, retatrutide, BPC-157, and Epitalon provide three very different answers.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Peptides | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/peptides/</link><atom:link href="https://yboulaamane.github.io/tags/peptides/index.xml" rel="self" type="application/rss+xml"/><description>Peptides</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Thu, 11 Jun 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Peptides</title><link>https://yboulaamane.github.io/tags/peptides/</link></image><item><title>Peptide Drug Design, Exposure and Translational Evidence</title><link>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</link><pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</guid><description>&lt;p&gt;There’s a great deal of medicinal chemistry in the distance between a peptide sequence and a weekly injection. In semaglutide, for example, you can point to a modification intended to reduce enzymatic cleavage and another that promotes association with albumin [1]. Each gives you a biochemical question you can investigate independently of the clinical outcome.&lt;/p&gt;
+&lt;p&gt;That’s why I find the word &lt;em&gt;peptide&lt;/em&gt; such an unhelpful starting point for comparing evidence. I’d sooner ask which molecular species reaches the tissue, at what exposure, and what was measured there. Those questions lead to very different discussions for incretin agonists, BPC-157 and Epitalon.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots peptides"&gt;
@@ -31,12 +25,10 @@
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Schematic peptide architectures. Purple indicates Aib in semaglutide and tirzepatide. Positions are illustrative.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;hr&gt;
-&lt;h2 id="incretin-agonists-what-successful-peptide-engineering-looks-like"&gt;Incretin agonists: what successful peptide engineering looks like&lt;/h2&gt;
-&lt;p&gt;The incretin field shows what peptide engineering can achieve when chemistry, structural biology, pharmacology, and clinical development are connected.&lt;/p&gt;
+&lt;h2 id="engineering-exposure-and-receptor-activity"&gt;Engineering exposure and receptor activity&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Semaglutide&lt;/strong&gt; is a modified GLP-1 analogue. An Aib substitution reduces cleavage by dipeptidyl peptidase-4, while a linked C18 fatty diacid promotes albumin association and supports once-weekly dosing.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Tirzepatide&lt;/strong&gt; is a 39-residue, GIP-based peptide designed to activate both GIPR and GLP-1R. Its C20 fatty diacid also contributes to prolonged exposure. The key achievement is the balance of receptor activity, pharmacokinetics, efficacy, and tolerability.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Retatrutide&lt;/strong&gt; adds glucagon receptor activity. Published phase-2 data showed mean weight reduction of up to 24.2% at 48 weeks. Lilly later reported 28.3% at 80 weeks in phase 3 at the 12-mg dose. Retatrutide remains investigational, so topline results should not be confused with approval.&lt;/p&gt;
+&lt;p&gt;Retatrutide adds glucagon receptor activity. The published phase 2 trial reported up to 24.2% mean weight reduction at 48 weeks [4]. In its May 2026 TRIUMPH-1 announcement, Lilly reported 28.3% at 80 weeks for the 12 mg group under the efficacy estimand [5]. The latter figure comes from the sponsor’s topline report.&lt;/p&gt;
 &lt;p&gt;For computational chemists, these molecules combine four difficult problems:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;flexible peptide ensembles;&lt;/li&gt;
@@ -45,11 +37,10 @@
 &lt;li&gt;linker, lipid, albumin-binding, and multi-receptor pharmacology.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Docking alone cannot capture that system. Useful models must connect cryo-EM structures, molecular dynamics, mutagenesis, functional signaling, and PK/PD.&lt;/p&gt;
-&lt;p&gt;The clinical evidence then closes the loop. In STEP 1, semaglutide produced a mean 14.9% weight reduction at 68 weeks. In SURMOUNT-1, tirzepatide produced up to 20.9% at 72 weeks. These results came from large randomized trials, not from molecular models.&lt;/p&gt;
+&lt;p&gt;In separate randomised trials, mean weight changes from baseline were −14.9% at 68 weeks for semaglutide in STEP 1 [2] and −20.9% at 72 weeks for the 15 mg tirzepatide group in SURMOUNT-1 [3]. Comparing these percentages across different trials, durations and populations would give a poor estimate of the treatment difference in a head-to-head study.&lt;/p&gt;
 &lt;h3 id="a-necessary-body-composition-correction"&gt;A necessary body-composition correction&lt;/h3&gt;
 &lt;p&gt;Weight loss includes fat and lean mass, but &lt;strong&gt;lean mass is not synonymous with skeletal muscle&lt;/strong&gt;. DXA changes cannot be read directly as loss of contractile tissue or function. Most incretin-associated weight loss is fat, although the lean component varies. Adequate nutrition, resistance exercise, and monitoring remain sensible, especially for vulnerable patients.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="bpc-157-promising-biology-missing-validation"&gt;BPC-157: promising biology, missing validation&lt;/h2&gt;
+&lt;h2 id="bpc-157-and-the-limits-of-preclinical-evidence"&gt;BPC-157 and the limits of preclinical evidence&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;BPC-157&lt;/strong&gt; is a linear pentadecapeptide with the sequence:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Gly–Glu–Pro–Pro–Pro–Gly–Lys–Pro–Ala–Asp–Asp–Ala–Gly–Leu–Val&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Preclinical studies report effects on wound repair, angiogenesis, inflammatory signaling, and musculoskeletal injury models. That breadth is interesting, but it also demands caution. The molecular target has not been established with the confidence expected for a mature therapeutic program.&lt;/p&gt;
@@ -60,16 +51,14 @@
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Primary structures of BPC-157 and Epitalon. Sequence identity is chemically informative, but it does not specify solution ensemble, aggregation state, degradation products, formulation, or biological target.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;If the target is unknown, docking BPC-157 into a convenient protein does not discover its mechanism. It only creates a hypothesis. A stable MD pose is also not proof of binding, particularly for a flexible peptide that can form plausible contacts in many pockets.&lt;/p&gt;
-&lt;p&gt;Human evidence remains limited to very small pilot or retrospective reports. In 2026, the FDA found insufficient information to characterize clinical safety and highlighted possible immunogenicity, aggregation, peptide-related impurities, and incomplete physicochemical characterization.&lt;/p&gt;
+&lt;p&gt;The orthopaedic evidence reviewed by Vasireddi and colleagues was largely preclinical [6]. The FDA flags limited safety information for compounded BPC-157, including concerns about potential immunogenicity, peptide-related impurities and characterisation of the active ingredient [7].&lt;/p&gt;
 &lt;p&gt;This matters for gray-market products. “99% purity” says little about sterility, endotoxin, aggregation, counterions, degradation products, or dose accuracy. For an injectable peptide, product quality is part of the pharmacology.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="epitalon-an-elegant-hypothesis-with-limited-evidence"&gt;Epitalon: an elegant hypothesis with limited evidence&lt;/h2&gt;
+&lt;h2 id="epitalon-and-the-interpretation-of-cell-assays"&gt;Epitalon and the interpretation of cell assays&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Epitalon&lt;/strong&gt;, also written Epithalon, is the tetrapeptide &lt;strong&gt;Ala–Glu–Asp–Gly&lt;/strong&gt;, or &lt;strong&gt;AEDG&lt;/strong&gt;. Cell studies have reported increased hTERT expression, telomerase activity, or telomere length. This creates an appealing chain of inference:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;telomere attrition → cellular senescence → telomerase activation → longer healthy life&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Each arrow hides a translational problem. A cell effect does not establish exposure, tissue distribution, in vivo target engagement, durable telomere changes, or improved healthspan. This small, polar peptide also raises basic questions about proteolysis, transport, and clearance.&lt;/p&gt;
 &lt;p&gt;Telomerase reactivation is common in cancer, although that does not prove Epitalon causes cancer. It means systemic activation cannot simply be assumed to be beneficial.&lt;/p&gt;
 &lt;p&gt;The defensible conclusion is modest: &lt;strong&gt;Epitalon has an interesting cell-biology hypothesis, not validated human longevity efficacy&lt;/strong&gt;. A biomarker change is not a clinical outcome.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="what-computation-can-and-cannot-contribute"&gt;What computation can and cannot contribute&lt;/h2&gt;
 &lt;p&gt;For peptide programs, computational chemistry is most valuable when it reduces a defined uncertainty.&lt;/p&gt;
 &lt;table&gt;
@@ -116,7 +105,6 @@
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The translational chain. Molecular modeling can support every stage, but later claims require new evidence rather than greater confidence in an earlier model.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;hr&gt;
 &lt;h2 id="a-practical-evidence-filter-for-peptide-claims"&gt;A practical evidence filter for peptide claims&lt;/h2&gt;
 &lt;p&gt;Before accepting a peptide claim, I would ask four questions:&lt;/p&gt;
 &lt;ol&gt;
@@ -125,7 +113,7 @@
 &lt;li&gt;&lt;strong&gt;Does intact peptide reach the relevant tissue?&lt;/strong&gt; Potency is irrelevant without exposure.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;What is the best human evidence?&lt;/strong&gt; Cell culture, animals, retrospective reports, randomized trials, and approval are different levels of evidence.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Applied to the examples here, the contrast is stark:&lt;/p&gt;
+&lt;p&gt;Here’s where I’d place each example on the evidence available in the cited studies.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -151,7 +139,7 @@
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Retatrutide&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;GIPR/GLP-1R/GCGR triple agonist&lt;/td&gt;
-&lt;td&gt;Positive published phase 2 and reported phase-3 topline results; investigational&lt;/td&gt;
+&lt;td&gt;Published phase 2 and sponsor-reported phase 3 results [4,5]&lt;/td&gt;
 &lt;td&gt;Highly promising, but still an evolving evidence package&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
@@ -168,13 +156,9 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;hr&gt;
-&lt;h2 id="final-perspective"&gt;Final perspective&lt;/h2&gt;
-&lt;p&gt;Peptides can recognize extended protein surfaces, and chemical modification can tune stability, exposure, selectivity, and dosing interval. The incretin story shows what happens when this engineering is connected to structural biology, pharmacology, formulation, manufacturing, and large clinical trials.&lt;/p&gt;
-&lt;p&gt;BPC-157 and Epitalon show the opposite risk. A molecular narrative can become popular before the translational chain is complete.&lt;/p&gt;
-&lt;p&gt;For computational medicinal chemists, the lesson is simple. A simulation can propose a binding mode, a cell assay can reveal a response, and an animal model can test a physiological hypothesis. Only a controlled human program can establish a useful medicine.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;“Peptide” tells us what kind of molecule we are looking at. It does not tell us how much evidence we have.&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
+&lt;h2 id="what-would-make-the-model-useful"&gt;What would make the model useful?&lt;/h2&gt;
+&lt;p&gt;For a peptide with a known receptor and measured activity, I can suggest a contact to perturb and specify which assay would test the idea. For a sequence associated with several phenotypes and no established molecular target, I have a more basic problem. I could spend a week improving the pose in a protein I had no good reason to choose.&lt;/p&gt;
+&lt;p&gt;That’s where I’d spend the next experimental effort. Identifying which interaction to measure would change every calculation that follows.&lt;/p&gt;
 &lt;h2 id="selected-references"&gt;Selected references&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;Knudsen, L. B.; Lau, J. “The Discovery and Development of Liraglutide and Semaglutide.” &lt;em&gt;Frontiers in Endocrinology&lt;/em&gt; &lt;strong&gt;2019&lt;/strong&gt;, 10, 155.
@@ -187,7 +171,7 @@
 .&lt;/li&gt;
 &lt;li&gt;Eli Lilly and Company. “Lilly’s Triple Agonist, Retatrutide, Delivered Powerful Weight Loss in Pivotal Phase 3 Obesity Trial.” May 21, 2026.
 .&lt;/li&gt;
-&lt;li&gt;Vasireddi, N.; et al. “Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.” &lt;em&gt;Journal of Cartilage &amp;amp; Joint Preservation&lt;/em&gt; &lt;strong&gt;2025&lt;/strong&gt;.
+&lt;li&gt;Vasireddi, N.; et al. “Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.” &lt;em&gt;HSS Journal&lt;/em&gt; &lt;strong&gt;2025&lt;/strong&gt;, 21, 485–495.
 .&lt;/li&gt;
 &lt;li&gt;U.S. Food and Drug Administration. “Certain Bulk Drug Substances for Use in Compounding That May Present Significant Safety Risks.”
 .&lt;/li&gt;

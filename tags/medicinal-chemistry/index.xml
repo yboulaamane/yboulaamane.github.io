@@ -1,6 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Medicinal Chemistry | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/medicinal-chemistry/</link><atom:link href="https://yboulaamane.github.io/tags/medicinal-chemistry/index.xml" rel="self" type="application/rss+xml"/><description>Medicinal Chemistry</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Medicinal Chemistry</title><link>https://yboulaamane.github.io/tags/medicinal-chemistry/</link></image><item><title>Small Molecules With New Jobs</title><link>https://yboulaamane.github.io/blog/small-molecules-with-new-jobs/</link><pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/small-molecules-with-new-jobs/</guid><description>&lt;p&gt;Most of the molecules in this note are still small molecules. A PROTAC, a glue, an allosteric ligand, and a covalent inhibitor all bind a protein. What changed is the job. The protein has to be destroyed, a second protein has to be held against it, a different shape has to become the common one, or a bond has to be left on one residue. A peptide can cover a flat surface that a small molecule misses. A lysosome-targeting chimera, an oligonucleotide conjugate, or an antibody–drug conjugate shows up when the protein is outside the cell, or when something else has to be carried in.&lt;/p&gt;
-&lt;p&gt;Traditional small-molecule inhibitors target proteins that offer a clear binding pocket. This note starts where that assumption changes: the pocket, or the flat surface, is available, and the open question is what you want to happen after the ligand arrives. A binding calculation still answers something real: does this ligand prefer this site? Occupancy can be required for every design below. Those designs are judged on a later event.&lt;/p&gt;
-&lt;h2 id="four-jobs-for-one-contact"&gt;Four jobs for one contact&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Medicinal Chemistry | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/medicinal-chemistry/</link><atom:link href="https://yboulaamane.github.io/tags/medicinal-chemistry/index.xml" rel="self" type="application/rss+xml"/><description>Medicinal Chemistry</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Medicinal Chemistry</title><link>https://yboulaamane.github.io/tags/medicinal-chemistry/</link></image><item><title>Molecular Recognition in Targeted Degradation, Allostery and Covalent Inhibition</title><link>https://yboulaamane.github.io/blog/small-molecules-with-new-jobs/</link><pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/small-molecules-with-new-jobs/</guid><description>&lt;p&gt;If a compound binds its target ten times more tightly, how much more protein will it degrade?&lt;/p&gt;
+&lt;p&gt;There’s a missing partner in that question. A degrader may bind the target beautifully and still bring an E3 ligase into an unproductive orientation. Even knowing both binary affinities leaves the geometry and lifetime of the ternary complex to explain.&lt;/p&gt;
+&lt;p&gt;I find it helpful to draw what has to happen immediately &lt;em&gt;after&lt;/em&gt; recognition. The next step is different for a glue, an allosteric ligand and a covalent inhibitor, and it changes what I’d calculate.&lt;/p&gt;
+&lt;h2 id="events-following-molecular-recognition"&gt;Events following molecular recognition&lt;/h2&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;
@@ -108,7 +109,7 @@ goes through the biophysics, including sequences that look plausible and are sti
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The piece that recognizes the cell and the piece that does the work can fail separately. Binding the antigen, or the uptake ligand, does not mean the payload or the oligonucleotide got where it acts.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2 id="score-the-event-not-the-habit"&gt;Score the event, not the habit&lt;/h2&gt;
+&lt;h2 id="matching-the-calculation-to-a-readout"&gt;Matching the calculation to a readout&lt;/h2&gt;
 &lt;p&gt;The calculations most of us learned first assume one protein, one ligand, one affinity, and a few filters on size and polarity. That setup is right when occupancy is the decision. The molecules above ask for other numbers.&lt;/p&gt;
 &lt;p&gt;A ternary complex can be cooperative, and a high concentration can take it apart through the hook effect. A surface that exists only in a rare conformation will not show up in one docked frame. A protein–protein contact is a patch, not a pocket with a radius. A covalent warhead has a reaction to model, not only a pose. A molecule past the Rule of Five can be thrown out by a filter that was fit on an older set of oral drugs. Getting into a tissue, or out of an endosome, is a cell event. Making the molecule bigger does not turn any of those into a binding problem.&lt;/p&gt;
 &lt;p&gt;Molecular dynamics, with some enhanced sampling when the pocket is rare, is how you see more than the starting shape. Quantum chemistry is how you compare warheads before the argument collapses into which pose scored higher. Structural bioinformatics is how you know which surface you even have. A machine-learning model can propose linkers and rank libraries, and it will learn the endpoint written on the rows. The
@@ -124,7 +125,7 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 4.&lt;/strong&gt; Keep the affinity model when occupancy is the decision. Swap the endpoint when the decision is a complex, a disappearance, or a release.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;Inhibition is still a normal design. Degradation, a stabilized complex, a covalent bond, and a delivered payload are extra jobs, and each one needs its own measurement. If the score cannot see the event you care about, it is the wrong score.&lt;/p&gt;
+&lt;p&gt;For the degrader I’d put binary binding, ternary complex formation and cellular degradation in separate columns. A compound that improves the first and loses the third is worth keeping in the discussion. Somewhere between the two measurements lies the part of the mechanism we’ve missed.&lt;/p&gt;
 &lt;h2 id="references"&gt;References&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;King, E. A.; Meyers, M.; Nomura, D. K. Induced Proximity-Based Therapeutic Modalities. &lt;em&gt;Nat. Rev. Drug Discov.&lt;/em&gt; 2026, 25, 175–203. doi:
@@ -133,22 +134,12 @@ makes that point from the assay side. An affinity model does not start predictin
 .&lt;/li&gt;
 &lt;li&gt;Gharbi, Y.; Mercado, R. A Comprehensive Review of Emerging Approaches in Machine Learning for De Novo PROTAC Design. arXiv:2406.16681, 2024. doi:
 .&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>From Molecules to Decisions: My Takeaways from EFMC-ISMC 2026</title><link>https://yboulaamane.github.io/blog/from-molecules-to-decisions-my-takeaways-from-efmc-ismc-2026/</link><pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/from-molecules-to-decisions-my-takeaways-from-efmc-ismc-2026/</guid><description>&lt;p&gt;The &lt;strong&gt;EFMC International Symposium on Medicinal Chemistry 2026&lt;/strong&gt; brought the medicinal chemistry community to Basel for five days of science spanning chemical design, computational modeling, pharmacology, structural biology, and drug development.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Compound Prioritisation and DMPK at EFMC-ISMC 2026</title><link>https://yboulaamane.github.io/blog/from-molecules-to-decisions-my-takeaways-from-efmc-ismc-2026/</link><pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/from-molecules-to-decisions-my-takeaways-from-efmc-ismc-2026/</guid><description>&lt;p&gt;Two numbers from Basel stuck with me. One team could enumerate 55,216 compounds. They chose nine for synthesis.&lt;/p&gt;
+&lt;p&gt;I kept thinking about those nine during a different presentation, on a USP1 inhibitor. A finding in human hepatocytes complicated the case for combining that inhibitor with another drug. How early would you have needed to think about the partner drug for that risk to influence a shortlist?&lt;/p&gt;
+&lt;p&gt;The examples come from separate projects presented at the &lt;strong&gt;2026 EFMC International Symposium on Medicinal Chemistry&lt;/strong&gt;. I’ve put them together here because the second is a rather good test of what we expect from the first.&lt;/p&gt;
 &lt;p&gt;According to the closing figures shared at the meeting, nearly 1,100 participants attended, with 115 scientific presentations (including eight first-time disclosures), 443 posters, and 60 flash talks.&lt;/p&gt;
-&lt;p&gt;Those numbers capture the scale of the conference, but not its central message.&lt;/p&gt;
-&lt;p&gt;The strongest theme was not simply that artificial intelligence is entering drug discovery. That transition is already well underway.&lt;/p&gt;
-&lt;p&gt;The more important shift is that drug discovery is becoming an integrated decision system in which medicinal chemistry, biology, DMPK, structural modeling, automation, and machine learning must operate together.&lt;/p&gt;
-&lt;p&gt;AI can generate molecules. Physics-based models can estimate how those molecules interact with proteins. Automated laboratories can synthesize and test them.&lt;/p&gt;
-&lt;p&gt;But none of these technologies removes the need to decide:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Which hypothesis is worth pursuing?&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Which experiment will reduce uncertainty most efficiently?&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Which molecule should advance, and which project should stop?&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;My main takeaway from EFMC-ISMC 2026 was therefore simple:&lt;/p&gt;
-&lt;blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6"&gt;
-&lt;p&gt;The future of drug discovery will depend less on producing more predictions and more on turning predictions into better decisions.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;hr&gt;
-&lt;h2 id="drug-discovery-is-becoming-a-connected-system"&gt;Drug discovery is becoming a connected system&lt;/h2&gt;
+&lt;p&gt;These are my notes on the talks that changed how I think about compound selection. I’ve kept the project numbers as presented and separated the questions they raised for me from the reported observations.&lt;/p&gt;
+&lt;h2 id="which-compounds-reach-the-assay"&gt;Which compounds reach the assay?&lt;/h2&gt;
 &lt;p&gt;For much of its history, drug discovery could be represented as a sequence of relatively distinct activities.&lt;/p&gt;
 &lt;p&gt;Chemists designed molecules. Biologists tested them. DMPK scientists investigated exposure and clearance. Computational chemists modeled binding and properties. Project teams periodically brought these results together to decide what to make next.&lt;/p&gt;
 &lt;p&gt;That sequence is becoming a continuously connected loop.&lt;/p&gt;
@@ -165,8 +156,7 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;/figure&gt;
 &lt;p&gt;This integration sounds straightforward. In practice, it requires shared data infrastructure, compatible experimental and computational workflows, and teams willing to expose uncertainty rather than protect disciplinary boundaries.&lt;/p&gt;
 &lt;p&gt;That organizational challenge appeared repeatedly throughout the meeting.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="attrition-is-not-only-a-molecular-problem"&gt;Attrition is not only a molecular problem&lt;/h2&gt;
+&lt;h2 id="attrition-and-project-decisions"&gt;Attrition and project decisions&lt;/h2&gt;
 &lt;p&gt;In an opening keynote, Dr. Muneto Mogi of Novartis Biomedical Research placed the technological excitement against the stubborn reality of pharmaceutical R&amp;amp;D.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -182,7 +172,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;&lt;strong&gt;The industry continues to invest heavily in a comparatively narrow region of biological space.&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Exploring less established targets could create new therapeutic opportunities. It also introduces greater uncertainty around target validation, disease relevance, biomarkers, translational models, and safety.&lt;/p&gt;
 &lt;p&gt;Better algorithms alone will not solve that uncertainty. They must be accompanied by better experimental design and better scientific judgment.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="from-models-to-mindset"&gt;From models to mindset&lt;/h2&gt;
 &lt;p&gt;The Novartis keynote framed the next generation of drug discovery around six complementary capabilities:&lt;/p&gt;
 &lt;ol&gt;
@@ -209,7 +198,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;Drug discovery does not fail because scientists lack ideas. Projects often fail because uncertainty is resolved too slowly, critical liabilities are discovered too late, or teams continue optimizing molecules that no longer have a credible path to a medicine.&lt;/p&gt;
 &lt;p&gt;The purpose of prediction should therefore not be to make a project look more certain.&lt;/p&gt;
 &lt;p&gt;It should be to determine &lt;strong&gt;which uncertainty matters next&lt;/strong&gt;.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="the-gps-analogy-for-machine-learning"&gt;The GPS analogy for machine learning&lt;/h2&gt;
 &lt;p&gt;One of the clearest analogies presented at the meeting compared machine learning with a navigation system.&lt;/p&gt;
 &lt;p&gt;A navigation system can evaluate many possible routes and respond to new information. It cannot decide why the journey matters or whether the destination is still appropriate.&lt;/p&gt;
@@ -235,7 +223,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;This analogy avoids two equally unhelpful extremes.&lt;/p&gt;
 &lt;p&gt;The first is the belief that machine learning will autonomously solve medicinal chemistry. The second is the belief that computational models are merely optional suggestions that can be ignored whenever they conflict with intuition.&lt;/p&gt;
 &lt;p&gt;A useful navigation system is neither an oracle nor a decoration. It is a decision-support system whose reliability must be understood.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="generative-chemistry-inside-a-closed-dmta-loop"&gt;Generative chemistry inside a closed DMTA loop&lt;/h2&gt;
 &lt;p&gt;Generative chemistry featured prominently throughout the meeting, but the most convincing examples were not demonstrations of molecules appearing on a screen.&lt;/p&gt;
 &lt;p&gt;They were examples in which generation was connected to an operational &lt;strong&gt;Design–Make–Test–Analyze cycle&lt;/strong&gt;.&lt;/p&gt;
@@ -257,18 +244,13 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;One case study began with a combinatorial design space containing 203 head groups, two central cores, and 136 tail groups. Together, these components produced 55,216 virtual combinations.&lt;/p&gt;
 &lt;p&gt;A conventional medicinal chemistry strategy might explore only a small neighborhood of that space through matched molecular pairs, requiring the synthesis of perhaps 100–200 compounds over multiple cycles.&lt;/p&gt;
 &lt;p&gt;The presented workflow instead enumerated the complete accessible library, predicted relevant properties, applied multi-parameter scoring, and selected only &lt;strong&gt;nine compounds&lt;/strong&gt; for experimental synthesis.&lt;/p&gt;
-&lt;p&gt;The important achievement was not simply numerical compression from 55,216 to nine.&lt;/p&gt;
-&lt;p&gt;The model created a defensible connection between the project objectives and the molecules that were synthesized. It also reduced the risk that promising regions of the enumerated space would remain unexplored merely because they were not obvious to the project team.&lt;/p&gt;
-&lt;p&gt;However, this efficiency depends on the reliability of the underlying property models. A molecule can only be optimized for liabilities represented in the scoring function.&lt;/p&gt;
-&lt;p&gt;An omitted objective does not disappear. It becomes an invisible risk.&lt;/p&gt;
-&lt;hr&gt;
+&lt;p&gt;I’d love to see the tenth compound. Was it effectively a duplicate of one of the nine, or did it miss a cutoff on a property whose prediction was particularly uncertain? The answer would tell us quite a bit about how much the selection depended on the scoring rule.&lt;/p&gt;
 &lt;h2 id="automation-turns-experimental-data-into-a-strategic-asset"&gt;Automation turns experimental data into a strategic asset&lt;/h2&gt;
 &lt;p&gt;The &lt;strong&gt;MicroCycle&lt;/strong&gt; platform provided a useful example of what a genuinely integrated discovery loop can look like.&lt;/p&gt;
 &lt;p&gt;MicroCycle combines microscale synthesis, automated purification, robotic handling, biological testing, and machine-learning-driven compound selection. Rather than treating experimental data as the final output of a project cycle, the platform feeds standardized results directly into the next round of decisions.&lt;/p&gt;
 &lt;p&gt;The deeper advantage is not only speed.&lt;/p&gt;
 &lt;p&gt;Automation can improve the consistency and completeness of the data generated during each cycle. Negative results become useful training information rather than disappearing into laboratory notebooks or project archives.&lt;/p&gt;
 &lt;p&gt;This changes the role of the experimental laboratory. It is no longer only a place where computational hypotheses are validated. It becomes an active &lt;strong&gt;data-generation engine&lt;/strong&gt; that continuously improves the models guiding the project.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="can-a-model-learn-medicinal-chemistry-intuition"&gt;Can a model learn medicinal chemistry intuition?&lt;/h2&gt;
 &lt;p&gt;A recurring problem in generative chemistry is that a molecule can satisfy formal property constraints while still looking unconvincing to an experienced medicinal chemist.&lt;/p&gt;
 &lt;p&gt;The objection may involve an unstable functional group, excessive synthetic complexity, an undesirable chemotype, suspicious three-dimensional geometry, a likely reactive metabolite, or a structural pattern associated with previous project failures.&lt;/p&gt;
@@ -279,7 +261,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;&lt;strong&gt;Whose intuition is the model learning?&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Medicinal chemistry preferences can contain valuable accumulated knowledge. They can also contain historical bias, organizational habits, or unnecessary aversion to unfamiliar chemistry.&lt;/p&gt;
 &lt;p&gt;Preference models therefore need the same scrutiny as property models. Their value depends on the diversity and consistency of the judgments used for training.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="predicting-clearance-and-admitting-uncertainty"&gt;Predicting clearance and admitting uncertainty&lt;/h2&gt;
 &lt;p&gt;Metabolic stability remains one of the properties that can undermine an otherwise attractive lead series.&lt;/p&gt;
 &lt;p&gt;A multispecies modeling study discussed at the meeting used a multitask graph neural network to predict in vitro intrinsic clearance, written as CL&lt;sub&gt;int&lt;/sub&gt;, across six species simultaneously.&lt;/p&gt;
@@ -288,7 +269,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;A clearance prediction without an estimate of confidence can encourage false precision. An uncertainty-aware model can distinguish between a prediction supported by related training compounds, a prediction based on sparse chemical precedent, and a molecule sufficiently unfamiliar that new experimental data are needed.&lt;/p&gt;
 &lt;p&gt;This distinction is crucial in prospective design.&lt;/p&gt;
 &lt;p&gt;The model does not need to be certain about every molecule. It needs to help the project recognize when it is uncertain.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="structural-bioinformatics-is-moving-beyond-obvious-pockets"&gt;Structural bioinformatics is moving beyond obvious pockets&lt;/h2&gt;
 &lt;p&gt;Another strong theme came from the Cournia group, whose work focused on binding sites that conventional docking workflows may overlook.&lt;/p&gt;
 &lt;p&gt;Traditional structure-based design often begins with a well-defined pocket visible in an experimental structure. Many biologically important targets do not provide such a convenient starting point.&lt;/p&gt;
@@ -312,7 +292,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;The larger lesson is more durable:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;A pocket is not allosteric simply because it exists away from the active site.&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;The important question is whether perturbing that pocket can influence function through the protein’s energetic and dynamical network.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="potency-is-only-the-beginning"&gt;Potency is only the beginning&lt;/h2&gt;
 &lt;p&gt;Some of the most instructive project disclosures concerned molecules that looked highly attractive until a later liability changed the development decision.&lt;/p&gt;
 &lt;p&gt;These examples were useful reminders that medicinal chemistry is not an optimization contest for the lowest IC&lt;sub&gt;50&lt;/sub&gt;.&lt;/p&gt;
@@ -336,7 +315,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;A molecule can succeed against its target and still fail as a medicine.&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;The CYP result was not a peripheral assay detail. It altered the therapeutic strategy.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="new-modalities-still-obey-old-constraints"&gt;New modalities still obey old constraints&lt;/h2&gt;
 &lt;p&gt;The meeting also highlighted continued expansion beyond conventional occupancy-driven inhibitors.&lt;/p&gt;
 &lt;h3 id="selective-molecular-glues"&gt;Selective molecular glues&lt;/h3&gt;
@@ -357,33 +335,11 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;li&gt;antiviral EC&lt;sub&gt;50&lt;/sub&gt;: approximately 20 nM&lt;/li&gt;
 &lt;li&gt;mGlu2 NAM IC&lt;sub&gt;50&lt;/sub&gt;: greater than 50 μM&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;This is medicinal chemistry at its most precise.&lt;/p&gt;
 &lt;p&gt;A small three-dimensional change can reorganize binding interactions sufficiently to preserve one activity while eliminating another.&lt;/p&gt;
 &lt;p&gt;Machine learning can help prioritize such changes. Only synthesis and experiment can establish what each stereoisomer actually does.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="what-i-took-away-from-the-meeting"&gt;What I took away from the meeting&lt;/h2&gt;
-&lt;p&gt;After five days of presentations, several broader conclusions stayed with me.&lt;/p&gt;
-&lt;h3 id="1-ai-is-becoming-infrastructure"&gt;1. AI is becoming infrastructure&lt;/h3&gt;
-&lt;p&gt;Machine learning is moving from occasional project support into the operational core of design, compound prioritization, property prediction, and experimental planning.&lt;/p&gt;
-&lt;p&gt;The most successful examples were not standalone models. They were models connected to chemistry, assays, automation, and project decisions.&lt;/p&gt;
-&lt;h3 id="2-multi-parameter-optimization-is-the-real-problem"&gt;2. Multi-parameter optimization is the real problem&lt;/h3&gt;
-&lt;p&gt;Generating potent molecules is rarely enough.&lt;/p&gt;
-&lt;p&gt;Drug discovery requires simultaneous movement through a landscape containing potency, selectivity, exposure, metabolism, safety, formulation, and synthesis constraints.&lt;/p&gt;
-&lt;p&gt;The goal is not the molecule with the best individual score. It is the molecule with the most credible overall path to a medicine.&lt;/p&gt;
-&lt;h3 id="3-uncertainty-must-become-a-first-class-output"&gt;3. Uncertainty must become a first-class output&lt;/h3&gt;
-&lt;p&gt;A prediction without uncertainty encourages teams to confuse numerical precision with scientific confidence.&lt;/p&gt;
-&lt;p&gt;Models should help identify when a prediction is reliable, when it is extrapolative, and when an experiment is needed.&lt;/p&gt;
-&lt;h3 id="4-structural-biology-is-becoming-more-dynamic"&gt;4. Structural biology is becoming more dynamic&lt;/h3&gt;
-&lt;p&gt;Static structures remain enormously valuable, but the field is increasingly interested in transient pockets, conformational ensembles, membrane-associated states, and allosteric networks.&lt;/p&gt;
-&lt;p&gt;The target is no longer represented adequately by one structure. It is represented by an ensemble of states with different populations, functions, and druggabilities.&lt;/p&gt;
-&lt;h3 id="5-dmpk-can-overturn-an-otherwise-successful-design"&gt;5. DMPK can overturn an otherwise successful design&lt;/h3&gt;
-&lt;p&gt;The USP1 example showed how potency and in vivo efficacy can be insufficient when a compound creates a serious combination-therapy liability.&lt;/p&gt;
-&lt;p&gt;DMPK and safety are not final filters applied after molecular design. They are part of molecular design.&lt;/p&gt;
-&lt;h3 id="6-human-judgment-remains-accountable"&gt;6. Human judgment remains accountable&lt;/h3&gt;
-&lt;p&gt;Algorithms can enumerate more molecules than a chemist could draw. They can predict dozens of properties and rank enormous virtual libraries.&lt;/p&gt;
-&lt;p&gt;But models do not carry responsibility for the decision to synthesize a compound, expose an animal, advance a candidate, or begin a clinical trial.&lt;/p&gt;
-&lt;p&gt;Scientists do.&lt;/p&gt;
-&lt;hr&gt;
+&lt;h2 id="what-id-take-back-to-a-modelling-meeting"&gt;What I’d take back to a modelling meeting&lt;/h2&gt;
+&lt;p&gt;I’d ask for a second view of a proposed compound list. Keep the structures fixed, vary the weight of the least certain property and show me the molecules that move in and out of the selection. If they all belong to one series, we may be about to abandon an entire chemical idea on the strength of a single uncertain prediction.&lt;/p&gt;
+&lt;p&gt;The hepatocyte example raises a harder problem. The importance of CYP3A4 induction depended in part on what the other drug needed for its disposition. I could improve every prediction in an optimisation model and still miss that issue if nobody had specified the intended combination. That’s the discussion I’d like to have while there are still 55,216 possibilities.&lt;/p&gt;
 &lt;h2 id="a-changing-european-scientific-landscape"&gt;A changing European scientific landscape&lt;/h2&gt;
 &lt;p&gt;The meeting also closed with announcements about the future of European medicinal chemistry and chemical biology conferences.&lt;/p&gt;
 &lt;p&gt;The inaugural &lt;strong&gt;EuroChemBio&lt;/strong&gt; meeting will take place at Palazzo Lombardia in Milan from &lt;strong&gt;5–8 October 2027&lt;/strong&gt;.&lt;/p&gt;
@@ -394,29 +350,9 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;/ul&gt;
 &lt;p&gt;This should not be confused with EFMC-ISMC, the medicinal chemistry symposium discussed in this article.&lt;/p&gt;
 &lt;p&gt;The EFMC medicinal chemistry meeting series will continue separately, with its next edition planned for Madrid in summer 2028.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="final-perspective"&gt;Final perspective&lt;/h2&gt;
-&lt;p&gt;EFMC-ISMC 2026 did not present one technology that will transform drug discovery by itself.&lt;/p&gt;
-&lt;p&gt;Instead, it showed several technologies beginning to converge:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;generative chemistry proposes molecular ideas;&lt;/li&gt;
-&lt;li&gt;physics-based modeling evaluates molecular interactions;&lt;/li&gt;
-&lt;li&gt;machine learning predicts complex properties;&lt;/li&gt;
-&lt;li&gt;structural bioinformatics reveals unconventional pockets;&lt;/li&gt;
-&lt;li&gt;automation accelerates synthesis and testing;&lt;/li&gt;
-&lt;li&gt;DMPK identifies liabilities that potency alone cannot reveal;&lt;/li&gt;
-&lt;li&gt;and medicinal chemists integrate the evidence into decisions.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;That final step remains the most difficult.&lt;/p&gt;
-&lt;p&gt;The future of drug discovery is unlikely to belong to AI alone, computational chemistry alone, or automation alone.&lt;/p&gt;
-&lt;p&gt;It will belong to teams that can connect these tools, understand their uncertainty, and make better decisions with the evidence they generate.&lt;/p&gt;
-&lt;p&gt;The frontier is not simply the ability to design more molecules.&lt;/p&gt;
-&lt;p&gt;It is the ability to learn more from every molecule we decide to make.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="notes-on-the-conference-disclosures"&gt;Notes on the conference disclosures&lt;/h2&gt;
 &lt;p&gt;Compound-level results and numerical project details in this article reflect presentations and notes from EFMC-ISMC 2026. Some were described as first-time disclosures and may not yet have corresponding peer-reviewed publications.&lt;/p&gt;
 &lt;p&gt;Published references and public resources are provided below where available.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="references-and-further-reading"&gt;References and further reading&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;
@@ -447,14 +383,8 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;p&gt;EuroChemBio 2027. Milan, Italy, 5–8 October 2027.&lt;br&gt;
 &lt;/p&gt;
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Peptides, Hype, and Biophysical Reality: A Computational Chemist’s Perspective</title><link>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</link><pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</guid><description>&lt;p&gt;Scroll through social media or a fitness forum and &lt;strong&gt;peptide&lt;/strong&gt; can sound like a therapeutic category with one shared promise: fat loss, faster recovery, better sleep, or slower aging.&lt;/p&gt;
-&lt;p&gt;Chemically, that makes little sense. A peptide is a molecular format, not an evidence class. Peptides can differ in target, conformation, stability, exposure, formulation, and clinical validation.&lt;/p&gt;
-&lt;p&gt;Yet an approved receptor agonist with a large clinical program is often discussed beside an unapproved 15-mer with uncertain human pharmacokinetics, as if the peptide bond were the most important thing they shared.&lt;/p&gt;
-&lt;p&gt;For a computational medicinal chemist, the useful question is:&lt;/p&gt;
-&lt;blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6"&gt;
-&lt;p&gt;&lt;strong&gt;Can we connect chemical identity to target engagement, exposure, mechanism, and a meaningful human outcome?&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Semaglutide, tirzepatide, retatrutide, BPC-157, and Epitalon provide three very different answers.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Peptide Drug Design, Exposure and Translational Evidence</title><link>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</link><pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/peptides-hype-and-biophysical-reality-a-computational-chemists-perspective/</guid><description>&lt;p&gt;There’s a great deal of medicinal chemistry in the distance between a peptide sequence and a weekly injection. In semaglutide, for example, you can point to a modification intended to reduce enzymatic cleavage and another that promotes association with albumin [1]. Each gives you a biochemical question you can investigate independently of the clinical outcome.&lt;/p&gt;
+&lt;p&gt;That’s why I find the word &lt;em&gt;peptide&lt;/em&gt; such an unhelpful starting point for comparing evidence. I’d sooner ask which molecular species reaches the tissue, at what exposure, and what was measured there. Those questions lead to very different discussions for incretin agonists, BPC-157 and Epitalon.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots peptides"&gt;
@@ -480,12 +410,10 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Schematic peptide architectures. Purple indicates Aib in semaglutide and tirzepatide. Positions are illustrative.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;hr&gt;
-&lt;h2 id="incretin-agonists-what-successful-peptide-engineering-looks-like"&gt;Incretin agonists: what successful peptide engineering looks like&lt;/h2&gt;
-&lt;p&gt;The incretin field shows what peptide engineering can achieve when chemistry, structural biology, pharmacology, and clinical development are connected.&lt;/p&gt;
+&lt;h2 id="engineering-exposure-and-receptor-activity"&gt;Engineering exposure and receptor activity&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Semaglutide&lt;/strong&gt; is a modified GLP-1 analogue. An Aib substitution reduces cleavage by dipeptidyl peptidase-4, while a linked C18 fatty diacid promotes albumin association and supports once-weekly dosing.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Tirzepatide&lt;/strong&gt; is a 39-residue, GIP-based peptide designed to activate both GIPR and GLP-1R. Its C20 fatty diacid also contributes to prolonged exposure. The key achievement is the balance of receptor activity, pharmacokinetics, efficacy, and tolerability.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Retatrutide&lt;/strong&gt; adds glucagon receptor activity. Published phase-2 data showed mean weight reduction of up to 24.2% at 48 weeks. Lilly later reported 28.3% at 80 weeks in phase 3 at the 12-mg dose. Retatrutide remains investigational, so topline results should not be confused with approval.&lt;/p&gt;
+&lt;p&gt;Retatrutide adds glucagon receptor activity. The published phase 2 trial reported up to 24.2% mean weight reduction at 48 weeks [4]. In its May 2026 TRIUMPH-1 announcement, Lilly reported 28.3% at 80 weeks for the 12 mg group under the efficacy estimand [5]. The latter figure comes from the sponsor’s topline report.&lt;/p&gt;
 &lt;p&gt;For computational chemists, these molecules combine four difficult problems:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;flexible peptide ensembles;&lt;/li&gt;
@@ -494,11 +422,10 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;li&gt;linker, lipid, albumin-binding, and multi-receptor pharmacology.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Docking alone cannot capture that system. Useful models must connect cryo-EM structures, molecular dynamics, mutagenesis, functional signaling, and PK/PD.&lt;/p&gt;
-&lt;p&gt;The clinical evidence then closes the loop. In STEP 1, semaglutide produced a mean 14.9% weight reduction at 68 weeks. In SURMOUNT-1, tirzepatide produced up to 20.9% at 72 weeks. These results came from large randomized trials, not from molecular models.&lt;/p&gt;
+&lt;p&gt;In separate randomised trials, mean weight changes from baseline were −14.9% at 68 weeks for semaglutide in STEP 1 [2] and −20.9% at 72 weeks for the 15 mg tirzepatide group in SURMOUNT-1 [3]. Comparing these percentages across different trials, durations and populations would give a poor estimate of the treatment difference in a head-to-head study.&lt;/p&gt;
 &lt;h3 id="a-necessary-body-composition-correction"&gt;A necessary body-composition correction&lt;/h3&gt;
 &lt;p&gt;Weight loss includes fat and lean mass, but &lt;strong&gt;lean mass is not synonymous with skeletal muscle&lt;/strong&gt;. DXA changes cannot be read directly as loss of contractile tissue or function. Most incretin-associated weight loss is fat, although the lean component varies. Adequate nutrition, resistance exercise, and monitoring remain sensible, especially for vulnerable patients.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="bpc-157-promising-biology-missing-validation"&gt;BPC-157: promising biology, missing validation&lt;/h2&gt;
+&lt;h2 id="bpc-157-and-the-limits-of-preclinical-evidence"&gt;BPC-157 and the limits of preclinical evidence&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;BPC-157&lt;/strong&gt; is a linear pentadecapeptide with the sequence:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Gly–Glu–Pro–Pro–Pro–Gly–Lys–Pro–Ala–Asp–Asp–Ala–Gly–Leu–Val&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Preclinical studies report effects on wound repair, angiogenesis, inflammatory signaling, and musculoskeletal injury models. That breadth is interesting, but it also demands caution. The molecular target has not been established with the confidence expected for a mature therapeutic program.&lt;/p&gt;
@@ -509,16 +436,14 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Primary structures of BPC-157 and Epitalon. Sequence identity is chemically informative, but it does not specify solution ensemble, aggregation state, degradation products, formulation, or biological target.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;If the target is unknown, docking BPC-157 into a convenient protein does not discover its mechanism. It only creates a hypothesis. A stable MD pose is also not proof of binding, particularly for a flexible peptide that can form plausible contacts in many pockets.&lt;/p&gt;
-&lt;p&gt;Human evidence remains limited to very small pilot or retrospective reports. In 2026, the FDA found insufficient information to characterize clinical safety and highlighted possible immunogenicity, aggregation, peptide-related impurities, and incomplete physicochemical characterization.&lt;/p&gt;
+&lt;p&gt;The orthopaedic evidence reviewed by Vasireddi and colleagues was largely preclinical [6]. The FDA flags limited safety information for compounded BPC-157, including concerns about potential immunogenicity, peptide-related impurities and characterisation of the active ingredient [7].&lt;/p&gt;
 &lt;p&gt;This matters for gray-market products. “99% purity” says little about sterility, endotoxin, aggregation, counterions, degradation products, or dose accuracy. For an injectable peptide, product quality is part of the pharmacology.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="epitalon-an-elegant-hypothesis-with-limited-evidence"&gt;Epitalon: an elegant hypothesis with limited evidence&lt;/h2&gt;
+&lt;h2 id="epitalon-and-the-interpretation-of-cell-assays"&gt;Epitalon and the interpretation of cell assays&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Epitalon&lt;/strong&gt;, also written Epithalon, is the tetrapeptide &lt;strong&gt;Ala–Glu–Asp–Gly&lt;/strong&gt;, or &lt;strong&gt;AEDG&lt;/strong&gt;. Cell studies have reported increased hTERT expression, telomerase activity, or telomere length. This creates an appealing chain of inference:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;telomere attrition → cellular senescence → telomerase activation → longer healthy life&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Each arrow hides a translational problem. A cell effect does not establish exposure, tissue distribution, in vivo target engagement, durable telomere changes, or improved healthspan. This small, polar peptide also raises basic questions about proteolysis, transport, and clearance.&lt;/p&gt;
 &lt;p&gt;Telomerase reactivation is common in cancer, although that does not prove Epitalon causes cancer. It means systemic activation cannot simply be assumed to be beneficial.&lt;/p&gt;
 &lt;p&gt;The defensible conclusion is modest: &lt;strong&gt;Epitalon has an interesting cell-biology hypothesis, not validated human longevity efficacy&lt;/strong&gt;. A biomarker change is not a clinical outcome.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="what-computation-can-and-cannot-contribute"&gt;What computation can and cannot contribute&lt;/h2&gt;
 &lt;p&gt;For peptide programs, computational chemistry is most valuable when it reduces a defined uncertainty.&lt;/p&gt;
 &lt;table&gt;
@@ -565,7 +490,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; The translational chain. Molecular modeling can support every stage, but later claims require new evidence rather than greater confidence in an earlier model.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;hr&gt;
 &lt;h2 id="a-practical-evidence-filter-for-peptide-claims"&gt;A practical evidence filter for peptide claims&lt;/h2&gt;
 &lt;p&gt;Before accepting a peptide claim, I would ask four questions:&lt;/p&gt;
 &lt;ol&gt;
@@ -574,7 +498,7 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;li&gt;&lt;strong&gt;Does intact peptide reach the relevant tissue?&lt;/strong&gt; Potency is irrelevant without exposure.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;What is the best human evidence?&lt;/strong&gt; Cell culture, animals, retrospective reports, randomized trials, and approval are different levels of evidence.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Applied to the examples here, the contrast is stark:&lt;/p&gt;
+&lt;p&gt;Here’s where I’d place each example on the evidence available in the cited studies.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -600,7 +524,7 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Retatrutide&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;GIPR/GLP-1R/GCGR triple agonist&lt;/td&gt;
-&lt;td&gt;Positive published phase 2 and reported phase-3 topline results; investigational&lt;/td&gt;
+&lt;td&gt;Published phase 2 and sponsor-reported phase 3 results [4,5]&lt;/td&gt;
 &lt;td&gt;Highly promising, but still an evolving evidence package&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
@@ -617,13 +541,9 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;hr&gt;
-&lt;h2 id="final-perspective"&gt;Final perspective&lt;/h2&gt;
-&lt;p&gt;Peptides can recognize extended protein surfaces, and chemical modification can tune stability, exposure, selectivity, and dosing interval. The incretin story shows what happens when this engineering is connected to structural biology, pharmacology, formulation, manufacturing, and large clinical trials.&lt;/p&gt;
-&lt;p&gt;BPC-157 and Epitalon show the opposite risk. A molecular narrative can become popular before the translational chain is complete.&lt;/p&gt;
-&lt;p&gt;For computational medicinal chemists, the lesson is simple. A simulation can propose a binding mode, a cell assay can reveal a response, and an animal model can test a physiological hypothesis. Only a controlled human program can establish a useful medicine.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;“Peptide” tells us what kind of molecule we are looking at. It does not tell us how much evidence we have.&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
+&lt;h2 id="what-would-make-the-model-useful"&gt;What would make the model useful?&lt;/h2&gt;
+&lt;p&gt;For a peptide with a known receptor and measured activity, I can suggest a contact to perturb and specify which assay would test the idea. For a sequence associated with several phenotypes and no established molecular target, I have a more basic problem. I could spend a week improving the pose in a protein I had no good reason to choose.&lt;/p&gt;
+&lt;p&gt;That’s where I’d spend the next experimental effort. Identifying which interaction to measure would change every calculation that follows.&lt;/p&gt;
 &lt;h2 id="selected-references"&gt;Selected references&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;Knudsen, L. B.; Lau, J. “The Discovery and Development of Liraglutide and Semaglutide.” &lt;em&gt;Frontiers in Endocrinology&lt;/em&gt; &lt;strong&gt;2019&lt;/strong&gt;, 10, 155.
@@ -636,7 +556,7 @@ makes that point from the assay side. An affinity model does not start predictin
 .&lt;/li&gt;
 &lt;li&gt;Eli Lilly and Company. “Lilly’s Triple Agonist, Retatrutide, Delivered Powerful Weight Loss in Pivotal Phase 3 Obesity Trial.” May 21, 2026.
 .&lt;/li&gt;
-&lt;li&gt;Vasireddi, N.; et al. “Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.” &lt;em&gt;Journal of Cartilage &amp;amp; Joint Preservation&lt;/em&gt; &lt;strong&gt;2025&lt;/strong&gt;.
+&lt;li&gt;Vasireddi, N.; et al. “Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.” &lt;em&gt;HSS Journal&lt;/em&gt; &lt;strong&gt;2025&lt;/strong&gt;, 21, 485–495.
 .&lt;/li&gt;
 &lt;li&gt;U.S. Food and Drug Administration. “Certain Bulk Drug Substances for Use in Compounding That May Present Significant Safety Risks.”
 .&lt;/li&gt;
@@ -644,10 +564,8 @@ makes that point from the assay side. An affinity model does not start predictin
 .&lt;/li&gt;
 &lt;li&gt;Al-dulaimi, S.; et al. “Epitalon Increases Telomere Length in Human Cell Lines through Telomerase Upregulation or ALT Activity.” &lt;em&gt;Biogerontology&lt;/em&gt; &lt;strong&gt;2025&lt;/strong&gt;.
 .&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Prodrugs: Designing Drugs to Be Activated by Metabolism</title><link>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</link><pubDate>Sun, 17 Apr 2022 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</guid><description>&lt;h2 id="when-metabolism-becomes-an-advantage"&gt;When metabolism becomes an advantage&lt;/h2&gt;
-&lt;p&gt;Drug metabolism is often considered a limitation in drug discovery. It can reduce drug exposure, generate toxic metabolites, and shorten therapeutic activity. However, metabolism can also be deliberately exploited to improve drug performance through a strategy known as &lt;strong&gt;prodrug design&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;A prodrug is a pharmacologically inactive or less active compound designed to undergo chemical or enzymatic transformation within the body to generate an active drug.&lt;/p&gt;
-&lt;p&gt;Rather than directly optimizing the active molecule, medicinal chemists design a precursor with more favorable pharmaceutical or pharmacokinetic properties.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Prodrug Activation and the Prediction of Active Metabolite Exposure</title><link>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</link><pubDate>Sun, 17 Apr 2022 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/prodrugs-designing-drugs-to-be-activated-by-metabolism/</guid><description>&lt;p&gt;Imagine finding a compound that crosses an epithelial barrier readily and disappears quickly in a liver preparation. For an ordinary lead I’d be looking for the metabolic liability. For a prodrug I’d be looking for a chromatogram.&lt;/p&gt;
+&lt;p&gt;How much of the material that disappeared turned up as the intended active compound? A precursor can be consumed by several routes. Only some of them deliver the pharmacology we designed it for.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-split"&gt;
@@ -748,7 +666,7 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;These examples demonstrate that prodrug design extends beyond improving absorption. It can also control where, when, and how an active compound becomes available.&lt;/p&gt;
+&lt;p&gt;Look at the columns separately. An oral absorption measurement concerns delivery of material across a barrier. The exposure we ultimately want to explain belongs to the active species. Between those two observations sits the conversion step.&lt;/p&gt;
 &lt;h2 id="the-computational-chemistry-perspective"&gt;The computational chemistry perspective&lt;/h2&gt;
 &lt;p&gt;Prodrug design introduces an additional layer of complexity into conventional drug discovery workflows.&lt;/p&gt;
 &lt;p&gt;Predicting the activity of the final drug is not sufficient. We must also understand the biological processes responsible for its activation.&lt;/p&gt;
@@ -785,8 +703,6 @@ makes that point from the assay side. An affinity model does not start predictin
 &lt;li&gt;Insufficient selectivity for the intended tissue.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The success of a prodrug therefore depends on balancing precursor stability, activation kinetics, tissue distribution, and active drug exposure.&lt;/p&gt;
-&lt;h2 id="final-thoughts"&gt;Final thoughts&lt;/h2&gt;
-&lt;p&gt;Prodrug design illustrates how drug metabolism can be transformed from a pharmacokinetic obstacle into a therapeutic mechanism.&lt;/p&gt;
-&lt;p&gt;Instead of asking only how to prevent a molecule from being metabolized, we can ask a different question:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;How can we design a molecule whose metabolism is part of its intended therapeutic function?&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Answering this question requires integrating medicinal chemistry, enzymology, pharmacokinetics, and computational modeling into a unified drug design strategy.&lt;/p&gt;</description></item></channel></rss>
+&lt;h2 id="following-both-species"&gt;Following both species&lt;/h2&gt;
+&lt;p&gt;The most informative plot here would put the precursor and active product on the same time axis. Where feasible, I’d include a separate incubation of the active product under the same conditions. A low product concentration could reflect slow formation, rapid subsequent loss, or both.&lt;/p&gt;
+&lt;p&gt;That last experiment changes how I’d interpret the computational work. A plausible route of activation gives us a product to look for. Once we know how quickly the product itself disappears, we can start asking whether formation is actually the step that needs improving.&lt;/p&gt;</description></item></channel></rss>

@@ -1,15 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LLMs | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/llms/</link><atom:link href="https://yboulaamane.github.io/tags/llms/index.xml" rel="self" type="application/rss+xml"/><description>LLMs</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sun, 17 May 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>LLMs</title><link>https://yboulaamane.github.io/tags/llms/</link></image><item><title>Beyond SMILES: The Evolving Landscape of Molecular Representations</title><link>https://yboulaamane.github.io/blog/beyond-smiles-the-evolving-landscape-of-molecular-representations/</link><pubDate>Sun, 17 May 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/beyond-smiles-the-evolving-landscape-of-molecular-representations/</guid><description>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LLMs | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/llms/</link><atom:link href="https://yboulaamane.github.io/tags/llms/index.xml" rel="self" type="application/rss+xml"/><description>LLMs</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sun, 17 May 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>LLMs</title><link>https://yboulaamane.github.io/tags/llms/</link></image><item><title>Discrete, Continuous and Hybrid Molecular Representations for Machine Learning</title><link>https://yboulaamane.github.io/blog/beyond-smiles-the-evolving-landscape-of-molecular-representations/</link><pubDate>Sun, 17 May 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/beyond-smiles-the-evolving-landscape-of-molecular-representations/</guid><description>
 &lt;blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6"&gt;
 &lt;p&gt;This post summarizes the key ideas from Zhang et al. (2026), &lt;em&gt;&amp;ldquo;Molecular Knowledge Representations in the Era of Artificial Intelligence,&amp;rdquo;&lt;/em&gt; a preprint published on ChemRxiv (DOI:
 ).&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;hr&gt;
-&lt;h2 id="the-core-problem"&gt;The Core Problem&lt;/h2&gt;
-&lt;p&gt;Molecules are quantum-mechanical objects. Their exact description is computationally intractable, and any real sample is a messy mixture of impurities, conformers, and side products. This means every representation of a molecule is, by necessity, an approximation - shaped by the interactions and length scales we care about.&lt;/p&gt;
-&lt;p&gt;The central challenge in modern chemical AI is therefore not just &lt;em&gt;encoding&lt;/em&gt; molecular structure, but doing so in ways that are &lt;strong&gt;simultaneously useful to machines and interpretable by humans&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;Zhang et al. organize the landscape of molecular representations through the lens of topology, distinguishing three families: &lt;strong&gt;discrete&lt;/strong&gt;, &lt;strong&gt;continuous&lt;/strong&gt;, and &lt;strong&gt;hybrid&lt;/strong&gt;.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="the-three-families-of-representation"&gt;The Three Families of Representation&lt;/h2&gt;
+&lt;h2 id="a-round-trip-through-a-molecular-representation"&gt;A round trip through a molecular representation&lt;/h2&gt;
+&lt;p&gt;Give a colleague the SMILES for a chiral molecule, including the stereochemistry, and ask them to draw the enantiomer. Now give them a vector of 768 real numbers from a molecular encoder and ask the same question. They might quite reasonably ask for the decoder.&lt;/p&gt;
+&lt;p&gt;Yet if the job is to find compounds with similar assay profiles, I’d happily try the vector. Whether the two enantiomers even have different vectors is an empirical question about the inputs and the encoder.&lt;/p&gt;
+&lt;p&gt;This is how I read the three families discussed by Zhang and colleagues. For each, it helps to specify what you want to recover at the other end.&lt;/p&gt;
+&lt;h2 id="representations-at-a-glance"&gt;Representations at a glance&lt;/h2&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-key"&gt;
@@ -20,21 +18,18 @@
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Discrete and continuous representations can be combined in the same model or workflow.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;hr&gt;
 &lt;h2 id="discrete-representations"&gt;Discrete Representations&lt;/h2&gt;
 &lt;p&gt;Discrete representations encode molecules as countable symbolic units. They are human-readable and traceable, making them foundational to both classical cheminformatics and rule-based AI.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Molecular graphs&lt;/strong&gt; represent atoms as nodes and bonds as edges. File formats like Molfile and tools like RDKit operate in this paradigm. Graph Neural Networks (GNNs) were built to process exactly this structure, preserving symmetries like atom-index invariance that string representations struggle with.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;SMILES strings&lt;/strong&gt; are the dominant text encoding - a depth-first traversal of the molecular graph serialized into a linear sequence. Extensions like SELFIES guarantee that every string decodes to a valid molecule, making them popular for generative models. SMARTS and SMIRKS extend the grammar to encode reaction transformations and substructure queries.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Expert systems&lt;/strong&gt; like DENDRAL (1960s) and LHASA were the first to formalize chemical reasoning as explicit rule sets. Modern descendants like Chematica (now SYNTHIA) combine reaction templates with heuristics and cost functions for retrosynthesis planning. Knowledge graphs (e.g., OntoSpecies, ChEBI) take this further, linking entities via formal ontologies that support automated inference.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="continuous-representations"&gt;Continuous Representations&lt;/h2&gt;
 &lt;p&gt;Continuous representations express molecular information as real-valued vectors or functions, enabling gradient-based optimization and learning.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Spatial representations&lt;/strong&gt; - Cartesian coordinates, Coulomb matrices, atomic symmetry functions - directly encode 3D geometry. They are essential for molecular dynamics, energy prediction, and conformer generation.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Neural network embeddings&lt;/strong&gt; are learned continuous representations. The key architectural choices follow the input modality: Transformers for strings, GNNs for graphs, equivariant networks for 3D coordinates. Equivariant GNNs like NequIP and MACE are particularly powerful because they build in physical symmetries (rotational, translational, permutational) by design.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Self-supervised learning&lt;/strong&gt; (SSL) addresses the chronic shortage of labelled chemical data. Models like ChemBERTa pre-train on millions of unlabelled SMILES using masked-token objectives, then fine-tune for downstream tasks. Contrastive learning adds another axis: pulling together representations of the same molecule expressed differently, and pushing apart distinct molecules.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Generative models&lt;/strong&gt; close the loop - rather than encoding known molecules, they sample novel structures from learned distributions. VAEs, diffusion models, and autoregressive language models have all been applied here, with 3D equivariant diffusion (e.g., EDM) pushing the frontier for structure-based drug design.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="hybrid-representations-the-llm-turn"&gt;Hybrid Representations: The LLM Turn&lt;/h2&gt;
+&lt;h2 id="combining-representations-with-language-models"&gt;Combining representations with language models&lt;/h2&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-flow"&gt;
@@ -56,16 +51,9 @@
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Retrieval-Augmented Generation (RAG)&lt;/strong&gt; extends LLMs beyond their training cutoff by equipping them with queryable vector databases of chemical literature, reactions, and properties - yielding measurable gains on tasks like reaction condition prediction.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;LLM-based agents&lt;/strong&gt; go further still, using tool calls (RDKit, AutoDock, quantum chemistry codes) to act on the physical and digital world. Systems like ChemCrow (integrated with 18 expert tools) and CoScientist have demonstrated autonomous synthesis planning and execution. The Model Context Protocol (MCP) is emerging as a standardized interface connecting agents to domain-specific tools.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="the-big-picture"&gt;The Big Picture&lt;/h2&gt;
-&lt;p&gt;The authors argue that representations exist on a spectrum between &lt;strong&gt;human interpretability&lt;/strong&gt; and &lt;strong&gt;machine utility&lt;/strong&gt;. No single representation dominates across all tasks:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Discrete representations&lt;/strong&gt; excel at transparency and rule-based reasoning.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Continuous representations&lt;/strong&gt; enable gradient-based learning and capture physical reality faithfully.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Hybrid LLM systems&lt;/strong&gt; bridge both, acting as universal connectors across representation types.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The frontier, they suggest, is co-designing representation ecosystems where humans and AI agents collaborate fluidly - moving from representations &lt;em&gt;for&lt;/em&gt; machines or &lt;em&gt;for&lt;/em&gt; humans, toward representations &lt;em&gt;with&lt;/em&gt; both.&lt;/p&gt;
-&lt;hr&gt;
+&lt;h2 id="an-inexpensive-check"&gt;An inexpensive check&lt;/h2&gt;
+&lt;p&gt;Here’s a small test for a new encoder. Rewrite the same molecule with a different traversal order, invert one defined stereocentre, then change the conformation while keeping connectivity and configuration fixed. Compare the outputs at each stage of the pipeline.&lt;/p&gt;
+&lt;p&gt;For an identity search, the alternative traversals should bring us back to the same entry. For a stereoselective assay I’d worry if the enantiomers were indistinguishable. A conformer-sensitive calculation asks for a different answer to the third test. This little exercise tells me more about a proposed representation than its dimensionality does.&lt;/p&gt;
 &lt;h2 id="citation"&gt;Citation&lt;/h2&gt;
 &lt;p&gt;Zhang, Z., Bai, J., Nakamura, Y., Wang, A., Leong, S. X., Zhang, S., Chen, P., Lo, A., Müller, M., Tom, G., Huang, M., Mantilla, L., Kang, Y., Bernales, V., &amp;amp; Aspuru-Guzik, A. (2026). &lt;em&gt;Molecular Knowledge Representations in the Era of Artificial Intelligence&lt;/em&gt;. ChemRxiv.
 &lt;/p&gt;</description></item></channel></rss>

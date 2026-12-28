@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Allostery | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/allostery/</link><atom:link href="https://yboulaamane.github.io/tags/allostery/index.xml" rel="self" type="application/rss+xml"/><description>Allostery</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 14 May 2022 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Allostery</title><link>https://yboulaamane.github.io/tags/allostery/</link></image><item><title>A Protein Model Is a Sequence, a Fold, and a Surface</title><link>https://yboulaamane.github.io/blog/a-protein-model-is-a-sequence-a-fold-and-a-surface/</link><pubDate>Sat, 14 May 2022 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/a-protein-model-is-a-sequence-a-fold-and-a-surface/</guid><description>&lt;p&gt;A protein in a calculation is three objects, and they are not interchangeable. The sequence is which residues are present, including the isoform and the protonation. The fold is the ensemble of shapes that sequence occupies. The surface is the patch a partner actually touches. What enters the coordinate file, what the force field is allowed to do to it, and which observable the trajectory is asked to produce are three different questions.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Allostery | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/allostery/</link><atom:link href="https://yboulaamane.github.io/tags/allostery/index.xml" rel="self" type="application/rss+xml"/><description>Allostery</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 14 May 2022 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Allostery</title><link>https://yboulaamane.github.io/tags/allostery/</link></image><item><title>Protein Sequence, Structure and Surface Properties in Molecular Modelling</title><link>https://yboulaamane.github.io/blog/a-protein-model-is-a-sequence-a-fold-and-a-surface/</link><pubDate>Sat, 14 May 2022 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/a-protein-model-is-a-sequence-a-fold-and-a-surface/</guid><description>&lt;p&gt;Two PDB files can have identical sequences and present rather different binding sites. A histidine has rotated. A loop has closed over the ligand. Even if the heavy atoms superpose beautifully, putting the proton on the other ring nitrogen of that histidine changes which side can accept a hydrogen bond.&lt;/p&gt;
+&lt;p&gt;It’s worth following what information we gain, and what we still have to supply, on the way from a sequence to a surface.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots trio compact"&gt;
@@ -29,8 +30,8 @@
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; A coordinate file captures one state. Which surface a partner encounters depends on sequence, protonation and the ensemble.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2 id="twenty-residues-are-free-and-one-is-not"&gt;Twenty residues are free, and one is not&lt;/h2&gt;
-&lt;p&gt;The standard genetic code builds proteins from twenty amino acids. Selenocysteine is inserted during translation where a UGA codon is recoded, not as a free choice at every position. Humans make it in a small set of selenoproteins, on the order of twenty-five. Pyrrolysine is not part of the human code. A rotamer library and a force field that offer selenocysteine at every site are describing a protein the cell does not make.&lt;/p&gt;
+&lt;h2 id="what-a-sequence-specifies"&gt;What a sequence specifies&lt;/h2&gt;
+&lt;p&gt;Humans use the twenty standard amino acids and, in a small set of proteins, selenocysteine. At the relevant sites the translation machinery recodes UGA. A sequence parser that treats every UGA as a stop can lose precisely the residue of interest in a selenoenzyme.&lt;/p&gt;
 &lt;p&gt;Length is a separate choice. Fifty residues is a peptide or a small domain. A chain of a few hundred residues is an ordinary globular protein. The reviewed human titin entry UniProt Q8WZ42 is 34,350 residues, and other isoforms differ, so one gene is not one chain to drop into a box [1]. What can actually be solvated is a domain, or a few domains. Titin is hundreds of those, a spring in muscle, not a single globular fold.&lt;/p&gt;
 &lt;p&gt;The sequence space of even one ordinary chain is already past any screen. For 375 positions and 20 residues at each position,&lt;/p&gt;
 $$
@@ -51,8 +52,8 @@ $$&lt;p&gt;That sits hundreds of orders of magnitude above the roughly $10^{80}$
 &lt;p&gt;The cytoplasm those chains fold in is crowded. Diffusion there is not the diffusion of one protein in a large box of water. A periodic cell with one protein and a bath answers a different physical question.&lt;/p&gt;
 &lt;p&gt;About 20,000 protein-coding genes is the right order for the human set. It is not 20,000 structures. Alternative splicing and post-translational modification produce many chains from one gene. An AlphaFold model, or a PDB entry, is one sequence in one conformation. The
 is about whether that conformation is even a plausible fold, which comes before the question of whether it is the conformation that binds.&lt;/p&gt;
-&lt;h2 id="charge-is-four-terms-in-a-force-field"&gt;Charge is four terms in a force field&lt;/h2&gt;
-&lt;p&gt;Amino acids differ in charge and polarity. The chain is synthesized as a line, and that line collapses into a fold. A force field does not carry this as one interaction called charge.&lt;/p&gt;
+&lt;h2 id="from-atom-types-to-surface-properties"&gt;From atom types to surface properties&lt;/h2&gt;
+&lt;p&gt;Take that histidine again. Two neutral tautomers have the same net charge. Their distributions of partial charge differ. In a conventional fixed-charge force field the choice enters before the first dynamics step.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;
@@ -99,7 +100,7 @@ is about whether that conformation is even a plausible fold, which comes before 
 . A quantum calculation on the ligand, as in the
 , reports the electrons of that molecule. It does not fold the protein and it does not prove the complex.&lt;/p&gt;
 &lt;p&gt;The hydrophobic effect is why an implicit-solvent or vacuum model can fold the wrong core. The chain is not clicking together by electrostatics alone. If the simulation has no water, or a solvent model that ignores that term, the compact structure it finds is answering a different physical question.&lt;/p&gt;
-&lt;h2 id="allostery-is-a-shift-in-how-often-each-shape-appears"&gt;Allostery is a shift in how often each shape appears&lt;/h2&gt;
+&lt;h2 id="conformational-populations-and-allostery"&gt;Conformational populations and allostery&lt;/h2&gt;
 &lt;p&gt;A folded chain presents a surface. A partner binds, the local charge distribution changes, and the shape changes with it. A site that was hidden can open, the protein can join a larger assembly, or the new surface can pass a signal on. The error is to treat the protein as one shape that snaps to a second shape.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -120,7 +121,7 @@ is about whether that conformation is even a plausible fold, which comes before 
 &lt;/figure&gt;
 &lt;p&gt;One crystal structure, or one minimized frame, is a sample. The
 is the argument for watching the chain move, and for not reading a short trajectory as the ensemble. Protonation belongs in the same sentence as allostery. A change in the charge of a buried histidine can shift the same populations without any ligand at all.&lt;/p&gt;
-&lt;h2 id="a-pathway-is-a-queue-of-surfaces"&gt;A pathway is a queue of surfaces&lt;/h2&gt;
+&lt;h2 id="recognition-along-a-pathway"&gt;Recognition along a pathway&lt;/h2&gt;
 &lt;p&gt;A pathway is many proteins doing one job: taking up a nutrient, running glycolysis, answering a xenobiotic. Each step is a surface finding the next surface. There is no controller in the middle. Binding and rates are the whole mechanism.&lt;/p&gt;
 &lt;p&gt;The version a cytochrome P450 project actually computes is narrower. A ligand of the aryl hydrocarbon receptor binds the cytosolic receptor. The receptor changes partners and moves to the nucleus, binds DNA with ARNT, and one of the genes that comes on is CYP1A1. The enzyme can make the incoming molecule easier to clear. It can also make it more reactive. Which of those happens is a property of the substrate and of the reaction on that isoform, not a property of the gene having turned on. A model of the sensor, a model of the enzyme, and a model of clearance are three calculations. The
 is the same warning from the data side: a clearance number mixes mechanisms, and a $K_i$ on one isoform does not.&lt;/p&gt;
@@ -155,8 +156,7 @@ is the same warning from the data side: a clearance number mixes mechanisms, and
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 5.&lt;/strong&gt; The drawings are schematic. Each one can be its own calculation. Turning the gene on does not decide whether CYP1A1 clears the molecule or makes it more reactive.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;Protein-coding exons are on the order of one percent of the human genome. The rest includes introns, regulatory sequence, and a great deal of repetitive DNA. A simulation never sees that rest. It sees the chain you chose, in the protonation you chose, in the box you built.&lt;/p&gt;
-&lt;p&gt;The calculation ends at whichever object in Figure 1 the question actually named.&lt;/p&gt;
+&lt;p&gt;A practical detail follows from all this. If I send a colleague a docking result for a histidine contact, the accession number and residue index won’t let them reproduce it. I’d send the prepared coordinates, identify the chain and protonation state, and say which alternative states I tried. All of them may have exactly the same FASTA file.&lt;/p&gt;
 &lt;h2 id="references"&gt;References&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;UniProt Consortium. Titin, Homo sapiens, accession Q8WZ42. Reviewed entry, 34,350 residues.

@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ensemble Docking | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/ensemble-docking/</link><atom:link href="https://yboulaamane.github.io/tags/ensemble-docking/index.xml" rel="self" type="application/rss+xml"/><description>Ensemble Docking</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 14 Jun 2025 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Ensemble Docking</title><link>https://yboulaamane.github.io/tags/ensemble-docking/</link></image><item><title>Ensemble Docking for Binding and Activity Prediction</title><link>https://yboulaamane.github.io/blog/ensemble-docking/</link><pubDate>Sat, 14 Jun 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/ensemble-docking/</guid><description>&lt;p&gt;Flexible macromolecular targets exist as dynamic conformational ensembles rather than static structures. Docking against a single crystal structure can bias results toward a specific conformer and fail to identify active ligands. Ensemble docking addresses this limitation by screening ligands against a diverse set of protein conformations extracted from molecular dynamics (MD) trajectories. The spread of scores shows how sensitive the ranking is to the selected conformations. It cannot establish how often those conformations occur in solution.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="methodological-overview"&gt;Methodological Overview&lt;/h2&gt;
-&lt;p&gt;Ensemble docking screens library compounds against multiple target conformations to incorporate receptor flexibility.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ensemble Docking | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/ensemble-docking/</link><atom:link href="https://yboulaamane.github.io/tags/ensemble-docking/index.xml" rel="self" type="application/rss+xml"/><description>Ensemble Docking</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Sat, 14 Jun 2025 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Ensemble Docking</title><link>https://yboulaamane.github.io/tags/ensemble-docking/</link></image><item><title>Receptor Ensemble Selection and Score Aggregation in Molecular Docking</title><link>https://yboulaamane.github.io/blog/ensemble-docking/</link><pubDate>Sat, 14 Jun 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/ensemble-docking/</guid><description>&lt;p&gt;Give a ligand ten chances to get a good docking score and keep the best one. I’d expect some improvement even if all ten calculations used the same receptor.&lt;/p&gt;
+&lt;p&gt;That makes the usual comparison between one rigid structure and an ensemble of ten a little awkward. How much did we gain by opening up the pocket, and how much by buying more lottery tickets?&lt;/p&gt;
+&lt;h2 id="what-an-ensemble-changes"&gt;What an ensemble changes&lt;/h2&gt;
+&lt;p&gt;Docking against several receptor conformations lets a compound sample alternative pocket geometries. An especially useful pair of structures might differ in the rotamer of just one residue that controls access to a subpocket.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;
@@ -24,14 +24,6 @@
 &lt;li&gt;&lt;strong&gt;Conformational Selection vs Induced Fit:&lt;/strong&gt; Modeling assumptions differ depending on whether ligand binding proceeds via conformational selection or induced fit, which is difficult to distinguish in silico.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Elevated False Positive Rates:&lt;/strong&gt; Docking against large conformational ensembles increases the probability of identifying spurious, low-energy ligand poses by chance.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="developmental-directions"&gt;Developmental Directions&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;Exascale computing to scale up conformational sampling.&lt;/li&gt;
-&lt;li&gt;Markov State Models (MSMs) to define the conformational landscape quantitatively.&lt;/li&gt;
-&lt;li&gt;Machine learning algorithms to prioritize and filter target conformers.&lt;/li&gt;
-&lt;li&gt;Integration of biophysical experimental data (NMR, HDX-MS) with simulation.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr&gt;
 &lt;h2 id="machine-learning-integration"&gt;Machine Learning Integration&lt;/h2&gt;
 &lt;p&gt;Machine learning models process the high volume of generated docked poses by performing score refinement, conformer prioritization, or learning dynamic binding patterns directly from trajectories.&lt;/p&gt;
 &lt;table&gt;
@@ -60,7 +52,6 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;hr&gt;
 &lt;h2 id="trajectory-processing-and-conformer-selection"&gt;Trajectory Processing and Conformer Selection&lt;/h2&gt;
 &lt;p&gt;Docking against every frame of a microsecond-scale trajectory is computationally inefficient due to structural redundancy. High-throughput pipelines cluster trajectories to extract a representative subset of target conformations prior to docking.&lt;/p&gt;
 &lt;table&gt;
@@ -99,7 +90,6 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;&lt;strong&gt;BitQT&lt;/strong&gt; clusters GaMD trajectories to reduce the conformational space to representative states. &lt;strong&gt;PLEC fingerprints&lt;/strong&gt; and &lt;strong&gt;RDF descriptors&lt;/strong&gt; characterize the binding mode at each docked pose, generating features for downstream machine learning models.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h2 id="dataset-curation-and-quality-control"&gt;Dataset Curation and Quality Control&lt;/h2&gt;
 &lt;p&gt;Training data selection dictates predictive performance. When building models for flexible targets:&lt;/p&gt;
 &lt;ol&gt;
@@ -118,9 +108,8 @@ data-callout-metadata=""&gt;
 &lt;div class="callout-body"&gt;&lt;p&gt;&lt;strong&gt;Caveat regarding initial structures:&lt;/strong&gt; When selecting starting crystal structures from public databases, verify resolution metrics, loop completeness, and coordinate errors. Validate covariance analyses rather than relying on default parameters.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;hr&gt;
 &lt;h2 id="the-integrated-workflow"&gt;The integrated workflow&lt;/h2&gt;
-&lt;p&gt;Putting the pieces above in sequence:&lt;/p&gt;
+&lt;p&gt;Keep the receptor identifier alongside every pose throughout this workflow. Once the scores have been reduced to one value per compound, it can be surprisingly difficult to work out which structure let the hits through.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-flow"&gt;
@@ -188,7 +177,6 @@ data-callout-metadata=""&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;The hierarchical workflow filters candidates sequentially. Enhanced sampling (GaMD) generates raw conformational breadth, clustering selects representative states, and ensemble docking identifies top-scoring binding poses. Interaction fingerprints (PLEC) encode contact patterns. High-level calculations, including QM/MM and MMPBSA, are restricted to top hits to optimize computational efficiency.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="how-i-would-test-the-ensemble"&gt;How I would test the ensemble&lt;/h2&gt;
-&lt;p&gt;Compare the ensemble against a single prepared receptor on the same ligands. Choose structures, clustering settings and the rule for combining scores on the training set. Report how many docking attempts each ligand receives. A best-of-many score can improve simply because a ligand had more chances.&lt;/p&gt;
-&lt;p&gt;Check performance on held-out series and record the cost per ligand. If a smaller panel gives the same early enrichment, use the smaller panel. Further refinement earns its place only if it improves the decision on held-out compounds.&lt;/p&gt;</description></item></channel></rss>
+&lt;h2 id="a-control-for-the-extra-attempts"&gt;A control for the extra attempts&lt;/h2&gt;
+&lt;p&gt;I’d run the same library three ways. Dock once against the chosen reference, repeat against that structure with independent search seeds, then spend the same search budget across the ensemble. Use the same aggregation rule in the two repeated conditions. Select structures and tune the rule before opening the held-out series.&lt;/p&gt;
+&lt;p&gt;Now look at enrichment at the number of compounds you can actually test. If the ensemble wins, check which receptor contributed the additional actives. One structure might rescue a whole series. Another might hand an unusually good score to almost everything. I’d be inclined to keep the first one.&lt;/p&gt;</description></item></channel></rss>
