@@ -143,8 +143,7 @@ goes through the biophysics, including sequences that look plausible and are sti
 &lt;h2 id="matching-the-calculation-to-a-readout"&gt;Matching the calculation to a readout&lt;/h2&gt;
 &lt;p&gt;The calculations most of us learned first assume one protein, one ligand, one affinity, and a few filters on size and polarity. That setup is right when occupancy is the decision. The molecules above ask for other numbers.&lt;/p&gt;
 &lt;p&gt;A ternary complex can be cooperative, and a high concentration can take it apart through the hook effect. A surface that exists only in a rare conformation will not show up in one docked frame. A protein–protein contact is a patch, not a pocket with a radius. A covalent warhead has a reaction to model, not only a pose. A molecule past the Rule of Five can be thrown out by a filter that was fit on an older set of oral drugs. Getting into a tissue, or out of an endosome, is a cell event. Making the molecule bigger does not turn any of those into a binding problem.&lt;/p&gt;
-&lt;p&gt;Molecular dynamics, with some enhanced sampling when the pocket is rare, is how you see more than the starting shape. Quantum chemistry is how you compare warheads before the argument collapses into which pose scored higher. Structural bioinformatics is how you know which surface you even have. A machine-learning model can propose linkers and rank libraries, and it will learn the endpoint written on the rows. The
-makes that point from the assay side. An affinity model does not start predicting degradation, cooperativity, or efficacy because you fed it a PROTAC.&lt;/p&gt;
+&lt;p&gt;For a transient pocket I’d start with the conformations in which it opens. For a covalent inhibitor, the geometry of the encounter complex gives me a starting point for calculating a reaction barrier. A model trained on binding affinities can help with ligand selection in either case. Predicting degradation or cooperativity requires measurements of those endpoints.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-lead"&gt;Match the endpoint to the claim&lt;/div&gt;&lt;div class="plate-key"&gt;
@@ -165,67 +164,6 @@ makes that point from the assay side. An affinity model does not start predictin
 .&lt;/li&gt;
 &lt;li&gt;Gharbi, Y.; Mercado, R. A Comprehensive Review of Emerging Approaches in Machine Learning for De Novo PROTAC Design. arXiv:2406.16681, 2024. doi:
 .&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Linking BindingDB Affinity Records to PubChem Structures and Patent Series</title><link>https://yboulaamane.github.io/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry/</link><pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The references distinguish the date of the webinar from the release of its recording.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Fourteen compounds make a pleasant change from the usual database demonstration. You can actually draw all fourteen, look at the substitutions and check what happened to each structure when you followed the link to PubChem. Try doing that after a bulk join has quietly multiplied your table by a factor of three.&lt;/p&gt;
-&lt;p&gt;That is the practical point of Christopher Southan&amp;rsquo;s BindingDB webinar, &lt;em&gt;Synergies between BindingDB and PubChem&lt;/em&gt; (17 September 2025). The recording walks a patent series from a curated affinity table into PubChem, then out again to other sources, a crystal structure, and the patent itself [1]. The two databases are not substitutes. An earlier note on
-is the map. This one is the route across it.&lt;/p&gt;
-&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"&gt;
-&lt;iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6zW8N2eAKHw?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-&lt;h2 id="what-each-database-is-for"&gt;What each database is for&lt;/h2&gt;
-&lt;p&gt;BindingDB curates experimental protein–ligand affinities: K&lt;sub&gt;d&lt;/sub&gt;, K&lt;sub&gt;i&lt;/sub&gt;, IC&lt;sub&gt;50&lt;/sub&gt;, and EC&lt;sub&gt;50&lt;/sub&gt;, with the compound, the target, the assay, the paper, and, often, the patent [2]. Patent curation is a large part of that table. Structures taken from patents are stored next to a biological measurement and a named target, which is the piece an automated structure dump does not guarantee.&lt;/p&gt;
-&lt;p&gt;PubChem is the integration layer. A Substance record (SID) is one depositor&amp;rsquo;s submission. PubChem standardizes those submissions and groups the same structure under one Compound record (CID). Many SIDs can collapse to one CID. The same molecule may have arrived from a vendor, a paper, ChEMBL, BindingDB, or a patent-extraction pipeline. The CID is the place where those arrivals can be compared. PubChem&amp;rsquo;s own 2025 update describes the scale of that layer: more than 1,000 sources, on the order of 119 million compounds and 322 million substances [3].&lt;/p&gt;
-&lt;p&gt;BindingDB deposits into PubChem, so a curated BindingDB compound can usually be opened as a CID and asked a provenance question:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Is it also in ChEMBL?&lt;/li&gt;
-&lt;li&gt;Is it in the Guide to Pharmacology?&lt;/li&gt;
-&lt;li&gt;Did an automated patent pipeline extract it?&lt;/li&gt;
-&lt;li&gt;Is there a PDB structure?&lt;/li&gt;
-&lt;li&gt;Is it sold?&lt;/li&gt;
-&lt;li&gt;Did anyone else submit an assay?&lt;/li&gt;
-&lt;li&gt;Was the same structure deposited more than once?&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Southan put a number on the gap this creates. BindingDB then held just over half a million compounds that were not in ChEMBL, and over 80% of that set came from BindingDB&amp;rsquo;s own patent curation [1]. Patent chemistry is not a side file. For a new target it can be most of the ligand set.&lt;/p&gt;
-&lt;h2 id="curated-patents-and-extracted-patents-are-not-the-same-set"&gt;Curated patents and extracted patents are not the same set&lt;/h2&gt;
-&lt;p&gt;PubChem also takes structures from large automated patent pipelines, including SureChEMBL, PATENTSCOPE, and Google Patents. Those pipelines contribute millions of structures. They miss chemistry that a person can still read: stereochemistry, Markush claims, mixtures, drawings, and names that do not resolve to one structure.&lt;/p&gt;
-&lt;p&gt;Southan&amp;rsquo;s point in the webinar was sharper than &amp;ldquo;curation is nicer.&amp;rdquo; Some compounds BindingDB had taken from a patent by hand were not recovered by the automated pipelines [1]. The overlap is large. It is not complete. A search that uses only one patent-derived set can miss the series you wanted.&lt;/p&gt;
-&lt;h2 id="fourteen-mpro-inhibitors-then-the-identifier-exchange"&gt;Fourteen Mpro inhibitors, then the identifier exchange&lt;/h2&gt;
-&lt;p&gt;The worked example is the SARS-CoV-2 main protease. Southan opened a University of Texas patent entry in BindingDB with 14 compounds, small enough to follow one by one. The most potent of them was reported at 14.5 nM [1].&lt;/p&gt;
-&lt;p&gt;BindingDB exposes the handles that make the next hop possible: PubChem CIDs, InChI and InChIKey, SMILES, and the BindingDB registry identifier. PubChem&amp;rsquo;s
-takes a list of CIDs, InChIs, InChIKeys, or SMILES and returns another identifier type. The 14 CIDs went straight across. In that example every one of them had also been caught by automated patent extraction, and none of them was in ChEMBL yet, because the series had not appeared in a journal paper [1]. That is the usual reason to read the patent: the chemistry can be public there before it is public in the literature.&lt;/p&gt;
-&lt;h2 id="compound-identifiers-and-experimental-records"&gt;Compound identifiers and experimental records&lt;/h2&gt;
-&lt;p&gt;Once the compound is a CID, the source list is the record of who submitted it. BindingDB, ChEMBL, a patent pipeline, and a vendor can all point at the same structure. Several rows do not mean several measurements. They often mean one measurement copied forward.&lt;/p&gt;
-&lt;p&gt;That matters as soon as the table is used for machine learning or for a virtual-screening set. Count experiments, not deposits. The questions worth writing down next to any field are: who submitted it, whether a person curated it or a parser extracted it, whether the number was measured here or copied from somewhere else, and whether two database rows are the same assay. Provenance is part of the descriptor, not a footnote.&lt;/p&gt;
-&lt;p&gt;PubChem errors are often upstream. PubChem is aggregating a depositor&amp;rsquo;s record. When a name or a structure is wrong, the fix usually belongs with the source that submitted it, which is also what the webinar&amp;rsquo;s discussion recommended [1].&lt;/p&gt;
-&lt;h2 id="a-saved-set-with-a-ceiling"&gt;A saved set, with a ceiling&lt;/h2&gt;
-&lt;p&gt;My NCBI can store a PubChem result as a collection and share it by URL. The 14 Mpro compounds can sit there and be filtered again: in BindingDB, in ChEMBL, from a patent, with a structure, in the Guide to Pharmacology, or sold by a vendor. Southan noted the cap. A saved set holds on the order of 1,000 records [1]. Past that, the same filters belong in a script.&lt;/p&gt;
-&lt;h2 id="from-a-crystal-structure-back-to-the-patent"&gt;From a crystal structure back to the patent&lt;/h2&gt;
-&lt;p&gt;The webinar also ran the route backwards, starting from a new PDB structure of Mpro with a non-covalent inhibitor. The ligand was searched in PubChem. An exact match was missing. A similarity search found the same connectivity with different stereochemical labels [1].&lt;/p&gt;
-&lt;p&gt;Same connectivity is not the same stereoisomer. PubChem can list the structures that share a connectivity and differ in stereo, which is the check to run when a PDB ligand, a patent drawing, and a bioactivity row disagree about a wedge bond.&lt;/p&gt;
-&lt;p&gt;That ligand belonged to an Insilico Medicine patent BindingDB had curated. Southan reported 143 active compounds in the entry, with both biochemical and cell-based assays [1]. One solved complex can therefore open onto the series around it:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;PDB ligand.&lt;/li&gt;
-&lt;li&gt;PubChem, including same-connectivity neighbours when stereo does not match.&lt;/li&gt;
-&lt;li&gt;BindingDB affinity rows.&lt;/li&gt;
-&lt;li&gt;The patent, and the assays in it.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The series is then a real set for docking checks, a pharmacophore, a short QSAR, a dynamics study, or a similarity search. It is still one series from one patent, not a general model of the target.&lt;/p&gt;
-&lt;h2 id="filters-are-intersections"&gt;Filters are intersections&lt;/h2&gt;
-&lt;p&gt;PubChem filters can be stacked: present in BindingDB, present in PDBe, sold, present in the Guide to Pharmacology, and carrying an unspecified stereocenter. In the demonstration that intersection collapsed a very large set to a handful of compounds [1]. The exact query is not the lesson. A database becomes useful when biological, structural, commercial, and provenance constraints can be applied together.&lt;/p&gt;
-&lt;h2 id="scaffolds-after-the-compounds"&gt;Scaffolds, after the compounds&lt;/h2&gt;
-&lt;p&gt;A question in the webinar asked for scaffolds, building blocks, and the spread of affinity inside a scaffold family. One route discussed there is a Python script that takes a BindingDB target table, groups compounds by scaffold, and keeps the affinities with the group [1]. The question changes from &amp;ldquo;which compounds bind?&amp;rdquo; to &amp;ldquo;which chemotypes are already crowded, and how does potency move inside them?&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;That view is what flags an over-explored series, a thin region of the set, a scaffold-level potency trend, an activity cliff, or a train/test split that has put the same chemotype on both sides.&lt;/p&gt;
-&lt;h2 id="reconciling-the-two-exports"&gt;Reconciling the two exports&lt;/h2&gt;
-&lt;p&gt;A reconciliation table for these fourteen examples fits on a single page. Give each original record a stable key, then record the CID, contributing substance records, patent example and assay identifier where available. Leave an unresolved assignment blank and explain why.&lt;/p&gt;
-&lt;p&gt;Now count the starting keys after the join. A key that disappears deserves a look. So does one that turns up six times. For a search across suppliers I may want every one of those six links. In a potency analysis, it would be unfortunate if the best-documented analogue got six votes.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Southan C. Synergies between BindingDB and PubChem. BindingDB webinar, 17 September 2025.
-posted in February 2026.&lt;/li&gt;
-&lt;li&gt;Liu T, et al. BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2025;53:D1633–D1644. doi:
-&lt;/li&gt;
-&lt;li&gt;Kim S, et al. PubChem 2025 update. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2025;53:D1516–D1525. doi:
-&lt;/li&gt;
 &lt;/ol&gt;</description></item><item><title>Molecular Embedding Fusion for Drug–Target Interaction and ADMET Prediction</title><link>https://yboulaamane.github.io/blog/mixing-molecular-embeddings/</link><pubDate>Mon, 12 Oct 2026 09:55:00 +0100</pubDate><guid>https://yboulaamane.github.io/blog/mixing-molecular-embeddings/</guid><description>&lt;p&gt;I can write a molecule as SMILES, convert it to SELFIES and build a graph from the same connectivity. Feed each through a separate encoder and I now have three embeddings. How many independent observations of the molecule have I acquired?&lt;/p&gt;
 &lt;p&gt;That’s a slightly unfair question. An encoder trained on different examples or with a different objective can make useful features easier to learn from the same underlying structure. I’d like to find out whether that explains a gain before attributing it to extra chemical information.&lt;/p&gt;
 &lt;p&gt;The idea is sometimes loosely described as a &amp;ldquo;mixture of embeddings&amp;rdquo;, although the established terms are &lt;strong&gt;embedding fusion&lt;/strong&gt;, &lt;strong&gt;multimodal molecular learning&lt;/strong&gt;, and &lt;strong&gt;multi-view representation learning&lt;/strong&gt;. It is not a new idea, but the availability of pretrained molecular foundation models makes it increasingly practical.&lt;/p&gt;
@@ -528,88 +466,6 @@ proposed MoL-MoE, combining SMILES, SELFIES and graph-based latent representatio
 &lt;li&gt;
 &lt;p&gt;EuroChemBio 2027. Milan, Italy, 5–8 October 2027.&lt;br&gt;
 &lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>BindingDB Affinity Data for Model Training and Structure-Based Evaluation</title><link>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</link><pubDate>Sun, 02 Aug 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/bindingdb-for-computational-drug-discovery/</guid><description>&lt;p&gt;I’d like to know how many times a particular inhibitor has been tested. There are several ways of counting it in BindingDB. I can count rows, unique ligand–target pairs, papers or distinct experiments. I’d be very surprised if all four counts agreed.&lt;/p&gt;
-&lt;p&gt;That last count takes the most work. It’s also the one I need if I plan to use the spread of the measurements to estimate assay noise.&lt;/p&gt;
-&lt;p&gt;Michael Gilson&amp;rsquo;s first BindingDB webinar, &lt;em&gt;A Massive, Publicly Accessible Knowledgebase of Protein–Ligand Binding Data&lt;/em&gt; (27 February 2025), walks through how those rows are built and which computational jobs they can supervise [1]. The
-follows the same compounds into PubChem. An earlier note on
-is the map of the neighbours.&lt;/p&gt;
-&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"&gt;
-&lt;iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/FaJ_eHTg41Y?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-&lt;h2 id="a-row-is-a-protein-a-ligand-and-a-number"&gt;A row is a protein, a ligand, and a number&lt;/h2&gt;
-&lt;p&gt;A BindingDB record ties a protein to a small molecule and to an experimental affinity, usually a K&lt;sub&gt;d&lt;/sub&gt;, a K&lt;sub&gt;i&lt;/sub&gt;, an IC&lt;sub&gt;50&lt;/sub&gt;, or an EC&lt;sub&gt;50&lt;/sub&gt;, plus the assay, the article or patent, the structure, and the external identifiers [1], [2]. For a reversible complex, a lower K&lt;sub&gt;d&lt;/sub&gt; means the complex is populated at a lower free-ligand concentration. The other three endpoints are experimental potency readouts from their own assays. Putting them in one column mixes those assays. The modelling choice is to keep the endpoint, and the assay, attached to the value.&lt;/p&gt;
-&lt;h2 id="where-the-rows-come-from"&gt;Where the rows come from&lt;/h2&gt;
-&lt;p&gt;The project began as a public collection of measured non-covalent binding, then narrowed to protein–small-molecule affinity because that is where the documents, and the drug-discovery use, concentrate. Early support came from NIST and the NSF, and later from the NIH [2].&lt;/p&gt;
-&lt;p&gt;Gilson described the current pipeline in three streams: US patents, journal articles, and a checked subset of ChEMBL [1]. Most of BindingDB&amp;rsquo;s own curation is now patents. Tiqing Liu&amp;rsquo;s scripts pull structured records out of the patent files into XML, load a working database, and hand the rows to curators. At least two people inspect a record before it reaches the production database [1]. ChEMBL is imported only where the protein target is defined well enough for BindingDB&amp;rsquo;s criterion, and that subset is checked again before it is loaded [2]. ChEMBL&amp;rsquo;s literature curation and BindingDB&amp;rsquo;s patent curation are the reason the two collections overlap and still differ.&lt;/p&gt;
-&lt;p&gt;Patents are why the table grew. A single patent can hold a long analogue series, the assay numbers, and compounds that never appear in a later paper. A target set built only from articles leaves that series out.&lt;/p&gt;
-&lt;h2 id="how-big-and-as-of-when"&gt;How big, and as of when&lt;/h2&gt;
-&lt;p&gt;At the webinar, and in the 2024 paper behind it, BindingDB held 2.9 million measurements, 1.3 million compounds, and about 9,000 protein targets. About half of the measurements had been curated by BindingDB, and the rest had come in from ChEMBL. Of those 2.9 million rows, 2.4 million sit on human proteins [1], [2]. A few heavily studied targets carry a large share of the rows, so the count is a poor guide to coverage of a new target.&lt;/p&gt;
-&lt;p&gt;The live collection has moved on. The BindingDB front page lists 3.2 million measurements, 1.4 million compounds, and 11.4 thousand targets, of which 1.6 million measurements were curated by BindingDB. The archived release of 1 July 2026 holds about 3.22 million measurements [4]. A methods section that says &amp;ldquo;BindingDB&amp;rdquo; without a date is describing a moving file.&lt;/p&gt;
-&lt;h2 id="patent-compounds-sit-later-in-a-series"&gt;Patent compounds sit later in a series&lt;/h2&gt;
-&lt;p&gt;Gilson compared compounds curated from patents with compounds curated from articles. The patent set ran more potent, a little heavier, and a little more synthetically accessible on an RDKit score [1]. The 2024 paper quantifies the same comparison. For IC&lt;sub&gt;50&lt;/sub&gt;, K&lt;sub&gt;i&lt;/sub&gt;, and K&lt;sub&gt;d&lt;/sub&gt; combined, the patent distribution has a mode about ten-fold tighter than the article distribution. Molecular-weight modes sit near 450 Da for patents and near 400 Da for articles. On the RDKit synthetic-accessibility score (0–10, lower is easier; 2023.03 release), patent compounds score as slightly easier to make [2].&lt;/p&gt;
-&lt;p&gt;That is what a mature analogue series looks like: potent, makeable, and a bit larger. A model trained on it has learned late-stage medicinal chemistry. A model trained on a diverse screening file has learned something else. The training chemical space should be named along with the algorithm.&lt;/p&gt;
-&lt;h2 id="following-a-measurement-across-sources"&gt;Following a measurement across sources&lt;/h2&gt;
-&lt;p&gt;The same measurement can show up in the original patent, a follow-up patent, the paper, a review, and then again inside an imported ChEMBL record. ChEMBL may curate the primary article and also a review that repeats it, and both can travel downstream [1]. Experimental does not mean unique.&lt;/p&gt;
-&lt;p&gt;For a learning split, that repetition is leakage. A copied row in the test set reports memory. The
-is the same failure on a different table. Deduplication has to look at the compound, the target, the assay, the source document, and the scaffold neighbourhood, because each of those is a way for one experiment to meet itself.&lt;/p&gt;
-&lt;p&gt;Stereochemistry needs the same pass. Curators keep the stereo the patent drew, written in the structure [1]. A large table still contains undefined stereocenters, duplicate isomers, and records that a canonicalisation step has glued together. Those checks belong with the deduplication, before the split.&lt;/p&gt;
-&lt;h2 id="what-you-can-take-away-and-under-which-licence"&gt;What you can take away, and under which licence&lt;/h2&gt;
-&lt;p&gt;Search is by protein name, UniProt accession, structure, substructure, similarity, SMILES, PubMed identifier, patent identifier, author, and affinity range, and the advanced search combines them. Results and predefined subsets download on their own. Full dumps are available as SDF, TSV, and MySQL and Oracle dumps, and some target queries are exposed as web services, including retrieval by UniProt accession [1]. Downloads and search results now carry the publication date and the BindingDB curation date of each measurement, which is the pair of dates a training table should keep.&lt;/p&gt;
-&lt;p&gt;Rows curated by BindingDB are shared under CC BY 4.0. Rows imported from ChEMBL remain under ChEMBL&amp;rsquo;s CC BY-SA 3.0 licence and are marked, so the two can be separated [2]. Gilson said the table can be used to train models, including for commercial work, and that the ChEMBL-derived rows are the subset whose licence has to be read before those rows are redistributed [1]. The licences above are the terms the project states. They are not a substitute for reading the current licence text before a release.&lt;/p&gt;
-&lt;h2 id="two-different-links-to-the-pdb"&gt;Two different links to the PDB&lt;/h2&gt;
-&lt;p&gt;BindingDB matches its protein–ligand pairs against the PDB and publishes two sets [1], [2].&lt;/p&gt;
-&lt;p&gt;PDB 100% requires a 100% protein-sequence match and the same ligand. In the 2024 paper that set held 10,126 structures. PDB 85% relaxes only the sequence cutoff, to 85% identity, and held 15,328 structures [2]. Both are linked from search results. The stricter set is the one that puts an experimental affinity on a complex of that protein and that ligand. The 85% set is a wider net, and a homologue is not the crystallised target.&lt;/p&gt;
-&lt;p&gt;Either set changes the modelling object. A ligand plus an affinity is a number to fit. A structure, the bound ligand, and the affinity is a pose and a number to test.&lt;/p&gt;
-&lt;h2 id="validation-sets-are-series-with-a-crystal-structure"&gt;Validation sets are series with a crystal structure&lt;/h2&gt;
-&lt;p&gt;BindingDB also publishes protein–ligand validation sets for parameterising and testing modelling code:
-[3]. Each series is one protein, a congeneric set of ligands with measured affinities (the page describes them as roughly 10–50 compounds), and at least one PDB complex of a ligand in the series. The generation rule is an exact protein-and-ligand match to a PDB HET group, then other BindingDB ligands for that protein whose maximum common substructure covers at least 0.6 of the HET heavy atoms and whose Tanimoto similarity to the HET group is at least 0.6. Series of five ligands or fewer are dropped, and overlapping series on the same protein are merged. Protonation and tautomers are not assigned. The 3D files are free-ligand conformers from Vconf [3].&lt;/p&gt;
-&lt;p&gt;The sets were regenerated in January 2020. The page states that a current set is unlikely to match any earlier set exactly, and the previous collection is archived separately [3]. &amp;ldquo;The BindingDB validation set&amp;rdquo; is not a fixed benchmark. Cite the regeneration, or the archived zip.&lt;/p&gt;
-&lt;p&gt;A docking check on one of these series is short:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Start from the solved complex.&lt;/li&gt;
-&lt;li&gt;Remove the crystallographic ligand.&lt;/li&gt;
-&lt;li&gt;Dock the other analogues in the series.&lt;/li&gt;
-&lt;li&gt;Score the poses.&lt;/li&gt;
-&lt;li&gt;Ask whether the scores recover the experimental affinity order.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The same files can test rescoring, a free-energy method, pose prediction, a QSAR model, or an affinity model. They cannot test a classifier that needs a large, experimentally inactive class. The series are actives, spread across a potency range.&lt;/p&gt;
-&lt;h2 id="interpreting-missing-measurements"&gt;Interpreting missing measurements&lt;/h2&gt;
-&lt;p&gt;Gilson was asked whether the table can benchmark docking by splitting actives from inactives. It can supply the actives, across a wide affinity range. It does not systematically store large sets of compounds shown not to bind [1]. Treating a missing row as inactive labels an untested compound. Where a screen did test thousands of compounds and record the failures, PubChem BioAssay is the more direct source.&lt;/p&gt;
-&lt;p&gt;What the table does support, when the endpoint is kept intact and the copies are removed:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;regression of pK&lt;sub&gt;d&lt;/sub&gt;, pK&lt;sub&gt;i&lt;/sub&gt;, or pIC&lt;sub&gt;50&lt;/sub&gt;,&lt;/li&gt;
-&lt;li&gt;ranking inside one series,&lt;/li&gt;
-&lt;li&gt;activity cliffs,&lt;/li&gt;
-&lt;li&gt;pretraining before a smaller target set,&lt;/li&gt;
-&lt;li&gt;a target model where the ligand collection is actually large.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;BindingDB also does not file compounds by mechanism. Type I and type II kinase inhibitors, allosteric and covalent ligands, agonists and antagonists are not systematic fields [1]. Those labels have to come from the paper, the patent, or another database. One table does not carry every annotation a model might want.&lt;/p&gt;
-&lt;p&gt;A browser extension closes the gap between reading and downloading. On a paper it reads the DOI. On a patent it reads the patent identifier. When BindingDB has curated that document, the extension opens the records, the SDF, the TSV, linked PDB structures, and UniProt accessions [1]. The series does not have to be redrawn from the PDF.&lt;/p&gt;
-&lt;h2 id="write-down-the-release"&gt;Write down the release&lt;/h2&gt;
-&lt;p&gt;The live site is not the archive. BindingDB deposits releases with the UC San Diego Library, stored independently of the website [1], [2]. The release of 1 July 2026 is the citable snapshot closest to the current front page: about 3.22 million experimental measurements, DOI
-[4]. A reproducible training set names that release, or whichever release was actually downloaded, plus the selection and the preprocessing.&lt;/p&gt;
-&lt;p&gt;Here’s the order I’d use for a new target.&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Pull the affinity rows.&lt;/li&gt;
-&lt;li&gt;Separate BindingDB-curated rows from ChEMBL-imported rows, and read the licence that applies.&lt;/li&gt;
-&lt;li&gt;Standardise structures, including stereo.&lt;/li&gt;
-&lt;li&gt;Remove duplicate measurements.&lt;/li&gt;
-&lt;li&gt;Keep assay types and endpoints apart.&lt;/li&gt;
-&lt;li&gt;Look at scaffolds before trusting a random split.&lt;/li&gt;
-&lt;li&gt;Attach PDB complexes where the 100% set has them.&lt;/li&gt;
-&lt;li&gt;Only then dock, fit a QSAR, train a model, or run a free-energy method.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Before fitting anything, pick a compound that occurs in both a patent and a paper and trace the activity back to the experimental section. Is it an independent determination, a rounded copy or a number from a different construct? I’d keep all the source identifiers even if I end up with a single training example. Otherwise the next database update gives me the pleasure of doing the same detective work again.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Gilson MK. BindingDB: a massive, publicly accessible knowledgebase of protein–ligand binding data. BindingDB webinar, 27 February 2025. Recording:
-.&lt;/li&gt;
-&lt;li&gt;Liu T, et al. BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data. &lt;em&gt;Nucleic Acids Res&lt;/em&gt; 2025;53:D1633–D1644. doi:
-&lt;/li&gt;
-&lt;li&gt;BindingDB. Validation sets for computational chemistry.
-. Sets regenerated January 2020.&lt;/li&gt;
-&lt;li&gt;Gilson MK, Liu T, Hwang L. BindingDB dataset, 1 July 2026. UC San Diego Library Digital Collections. doi:
 &lt;/li&gt;
 &lt;/ol&gt;</description></item><item><title>Data Requirements for Molecular Machine Learning Across a Discovery Campaign</title><link>https://yboulaamane.github.io/blog/how-much-data-does-ai-really-need-for-drug-discovery/</link><pubDate>Mon, 13 Jul 2026 16:39:00 +0100</pubDate><guid>https://yboulaamane.github.io/blog/how-much-data-does-ai-really-need-for-drug-discovery/</guid><description>&lt;p&gt;How many compounds did the model need? My answer changes quite a bit depending on when we start counting.&lt;/p&gt;
 &lt;p&gt;Consider a model that ranks a new series after five measurements. It may already have seen related ligands in a public assay, close homologues of the target in a structural database and millions of unlabelled molecules during pretraining. The five measurements are still worth celebrating if that’s all the project had to pay for. They make a rather poor description of everything the model knew.&lt;/p&gt;
@@ -1167,88 +1023,7 @@ is that comparison in general. If a graph model improves on it, ask where. Does 
 &lt;ol&gt;
 &lt;li&gt;Wellnitz, J.; Ahmad, S.; Bagale, N.; et al. Enabling Open Machine Learning of Deoxyribonucleic Acid-Encoded Library Selections to Accelerate the Discovery of Small Molecule Protein Binders. &lt;em&gt;J. Med. Chem.&lt;/em&gt; 2025, 68, 21635–21648.
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Molecular Generation, Ranking and Experimental Selection in AI-Assisted Drug Discovery</title><link>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</link><pubDate>Tue, 20 Jan 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The evaluation section includes the OpenADMET results and the subsequent recorded talk.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Which compounds would I be prepared to leave out of the next assay? I find that a harder question than asking a model to put the most promising molecules at the top. I may be quite happy to test a few poor suggestions. I’ll have a much harder time finding out what happened to a good molecule that never made the list.&lt;/p&gt;
-&lt;p&gt;That was my takeaway from putting five drug-discovery talks side by side. They cover molecular generation, graph networks, simulation, and blind ADMET benchmarks. What made them click for me was separating three jobs: &lt;strong&gt;propose molecules, rank them, and decide what to test&lt;/strong&gt;. A good model for one job is not automatically good at the others.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;One experimental cycle&lt;/div&gt;&lt;div class="plate-flow"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Propose&lt;/b&gt;&lt;span&gt;Molecules to make&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Rank&lt;/b&gt;&lt;span&gt;GNN, ADMET and QSAR models&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Select&lt;/b&gt;&lt;span&gt;Triage and physics checks&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Test&lt;/b&gt;&lt;span&gt;Synthesis and assay&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;div class="plate-note"&gt;↺ Feed the measurements back into design&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Use the assay result to revise the next round of proposals and tests.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="generating-candidates-under-chemical-constraints"&gt;Generating candidates under chemical constraints&lt;/h2&gt;
-&lt;p&gt;Design starts with a wish list and works backwards: what structure could have the properties I want? The
-makes that distinction clear. A property predictor goes from structure to a prediction. A design method has to search in the opposite direction, often with several properties in tension.&lt;/p&gt;
-&lt;p&gt;I like the motif-based example from the lecture because it makes one choice visible: build from familiar pieces rather than treating every atom as an equally free decision.
-puts that sort of choice in a broader funnel. A structure that looks novel is still just a suggestion until you can make or acquire it and test the property you designed it for.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-key"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Strings&lt;/b&gt;&lt;span&gt;SMILES language models&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Graphs&lt;/b&gt;&lt;span&gt;Atoms or motifs&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Reactions&lt;/b&gt;&lt;span&gt;Allowed chemical transformations&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;3D generation&lt;/b&gt;&lt;span&gt;Poses requiring validation&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Different generators constrain the search in different ways. My first comparison would still be against accessible analogues or reaction-based enumeration.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="ranking-candidates-with-molecular-representations"&gt;Ranking candidates with molecular representations&lt;/h2&gt;
-&lt;p&gt;The
-is useful for understanding message passing. It does not settle whether a graph model will beat fingerprints on your assay. The
-is that comparison, and the
-is why two activity columns may not be one label. That requires matching the split and the information available at prediction time. If the graph has 3D context that the other model never sees, you are comparing representations as well as architectures. That&amp;rsquo;s fine, but name the comparison.&lt;/p&gt;
-&lt;p&gt;The
-offers a different check: predictions have to hold up on measurements participants haven&amp;rsquo;t seen. For a real project, I&amp;rsquo;d go one step further and ask which measurements are actually comparable. Adding data from a differently run assay can change the question rather than sharpen the answer. A stronger leaderboard score isn&amp;rsquo;t the same thing as a more useful shortlist in your setting.&lt;/p&gt;
-&lt;h2 id="spending-the-experimental-budget"&gt;Spending the experimental budget&lt;/h2&gt;
-&lt;p&gt;A cheap model can help decide where a slower calculation or an experiment is worth spending. It can also confidently steer you toward a corner of chemical space where its predictions are unreliable. The
-made me think about separating the roles: let one method suggest candidates, a second decide which are worth an expensive check, and let the measured result be the thing that settles the question.&lt;/p&gt;
-&lt;p&gt;I would build a small batch around three reasons to test: a strong predicted candidate, a candidate where methods disagree in a useful way, and a control. If they all confirm what the model already believed, you get a shortlist. If they don&amp;rsquo;t, you learn which assumption to revisit. Either outcome is more useful than running a costly method on every molecule just because you can.&lt;/p&gt;
-&lt;h2 id="the-test-i-want-to-run-on-cyp3a4"&gt;The test I want to run on CYP3A4&lt;/h2&gt;
-&lt;p&gt;For substrate prediction, I&amp;rsquo;m interested in one question: &lt;strong&gt;does receptor geometry improve the decision beyond what you can infer from the ligand alone?&lt;/strong&gt; A ligand can score well in a pocket and still present the wrong part of the molecule towards the heme. But a model could also do well simply by recognizing familiar substrate chemotypes. Those are different explanations for the same headline metric.&lt;/p&gt;
-&lt;p&gt;I&amp;rsquo;d compare three models on the same held-out compounds:&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Model&lt;/th&gt;
-&lt;th&gt;What it gets to see&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Fingerprint baseline&lt;/td&gt;
-&lt;td&gt;Ligand substructures&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Ligand-only GNN&lt;/td&gt;
-&lt;td&gt;The ligand&amp;rsquo;s molecular graph&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Ensemble model&lt;/td&gt;
-&lt;td&gt;Ligand information plus pose and receptor context across conformers&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Keep all poses for a compound on the same side of the split. Hold out chemical series where possible, and use the same labels and evaluation set across models. Then remove or shuffle the receptor context in the ensemble model while keeping the ligand and split fixed. That check helps distinguish a contribution from geometry from a gain you might get simply by giving a model more capacity or more chances to score a compound.&lt;/p&gt;
-&lt;p&gt;The result I&amp;rsquo;d want to show isn&amp;rsquo;t just a higher AUROC. I&amp;rsquo;d pick a fixed shortlist size, compare how many substrates each model recovers, and inspect where the models disagree: which examples does the ensemble help, which does it hurt, and where might a plausible-looking pose be misleading? That would be a &lt;strong&gt;proposed test&lt;/strong&gt;, not a result. Even if the ensemble helps classify substrates, that doesn&amp;rsquo;t by itself prove it found the correct site of metabolism. That&amp;rsquo;s another endpoint with its own validation.&lt;/p&gt;
-&lt;h2 id="watch-in-this-order"&gt;Watch in this order&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;
-, for the distinction between predicting and designing.&lt;/li&gt;
-&lt;li&gt;
-, for how graph models actually move information between atoms.&lt;/li&gt;
-&lt;li&gt;
-, for thinking about where to spend expensive evaluations.&lt;/li&gt;
-&lt;li&gt;
-, recorded talk posted in March 2026, for what changes when the test measurements are hidden.&lt;/li&gt;
-&lt;li&gt;
-, for putting generation back in the context of synthesis and testing.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;For the CYP3A4 comparison I’d reserve a few assay slots for compounds the models rank very differently, including some that the ensemble puts near the bottom. Keep those results separate from the top-ranked hit rate. If we test only the winners, the mistakes I’m most interested in will stay in the spreadsheet.&lt;/p&gt;</description></item><item><title>Sensitivity of UMAP-Based Molecular Data Splits to Random Seed Selection</title><link>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</link><pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</guid><description>&lt;p&gt;Seed 42 gives a test correlation of 0.72 in the example below. Run the same script tomorrow with the same environment and you can get 0.72 again. Across thirty choices of the embedding seed, the mean in this illustration is 0.60.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Sensitivity of UMAP-Based Molecular Data Splits to Random Seed Selection</title><link>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</link><pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</guid><description>&lt;p&gt;Seed 42 gives a test correlation of 0.72 in the example below. Run the same script tomorrow with the same environment and you can get 0.72 again. Across thirty choices of the embedding seed, the mean in this illustration is 0.60.&lt;/p&gt;
 &lt;p&gt;If I were reviewing the paper, I’d want the seed that reproduces the published figure. If I were deciding whether to use the model, I’d want the other 29 results as well.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -2057,8 +1832,7 @@ data-callout-metadata=""&gt;
 &lt;p&gt;The hierarchical workflow filters candidates sequentially. Enhanced sampling (GaMD) generates raw conformational breadth, clustering selects representative states, and ensemble docking identifies top-scoring binding poses. Interaction fingerprints (PLEC) encode contact patterns. High-level calculations, including QM/MM and MMPBSA, are restricted to top hits to optimize computational efficiency.&lt;/p&gt;
 &lt;h2 id="a-control-for-the-extra-attempts"&gt;A control for the extra attempts&lt;/h2&gt;
 &lt;p&gt;I’d run the same library three ways. Dock once against the chosen reference, repeat against that structure with independent search seeds, then spend the same search budget across the ensemble. Use the same aggregation rule in the two repeated conditions. Select structures and tune the rule before opening the held-out series.&lt;/p&gt;
-&lt;p&gt;Now look at enrichment at the number of compounds you can actually test. If the ensemble wins, check which receptor contributed the additional actives. One structure might rescue a whole series. Another might hand an unusually good score to almost everything. I’d be inclined to keep the first one.&lt;/p&gt;</description></item><item><title>Tool Use and Multi-Agent Architectures in Computational Drug Discovery</title><link>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The software examples reflect the tools available at this revision, including projects released after the original article.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Where in the code does the molecule change? That’s the first thing I look for in a chemistry agent. Somewhere between a database query and a docking job, a salt may have been stripped, a tautomer selected or a stereocentre left unspecified. I’d like to know which component made that choice and whether I can recover the input.&lt;/p&gt;
+&lt;p&gt;Now look at enrichment at the number of compounds you can actually test. If the ensemble wins, check which receptor contributed the additional actives. One structure might rescue a whole series. Another might hand an unusually good score to almost everything. I’d be inclined to keep the first one.&lt;/p&gt;</description></item><item><title>Tool Use and Multi-Agent Architectures in Computational Drug Discovery</title><link>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</guid><description>&lt;p&gt;Where in the code does the molecule change? That’s the first thing I look for in a chemistry agent. Somewhere between a database query and a docking job, a salt may have been stripped, a tautomer selected or a stereocentre left unspecified. I’d like to know which component made that choice and whether I can recover the input.&lt;/p&gt;
 &lt;p&gt;Following a single compound through a repository is a useful way to distinguish the jobs people group together under the name &lt;em&gt;agent&lt;/em&gt;.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -2086,7 +1860,7 @@ is an open standard for exposing tools, data sources, and functions to an LLM th
 &lt;li&gt;&lt;strong&gt;Tool-augmented control.&lt;/strong&gt; The LLM is a controller over a toolbox - docking, molecular dynamics, QM, property predictors - and contributes orchestration and interpretation, not the underlying physics.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id="five-implementations"&gt;Five implementations&lt;/h2&gt;
-&lt;p&gt;Try following one request through each repository. Some provide the planning logic, others expose a set of tools. Check the version and licence of the individual components before combining them.&lt;/p&gt;
+&lt;p&gt;The five examples below reflect the repositories as they stood in December 2026. Follow a single request through each one and look for the point where the software hands a structure to a tool.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-lead"&gt;Project and primary design&lt;/div&gt;&lt;div class="plate-key"&gt;
@@ -2138,177 +1912,7 @@ is an open standard for exposing tools, data sources, and functions to an LLM th
 &lt;/ul&gt;
 &lt;h2 id="a-small-audit-for-a-new-repository"&gt;A small audit for a new repository&lt;/h2&gt;
 &lt;p&gt;Take one molecule for which you know the expected result and save the structure at each handoff. Repeat the request with an ambiguous identifier. I’d inspect where the two runs first diverge and whether the ambiguity survives into the final report.&lt;/p&gt;
-&lt;p&gt;That test gives me a reason to choose between architectures. A second agent that can retrieve the original record may catch a bad assignment. A second agent that sees only the first agent’s summary inherits the error along with the job.&lt;/p&gt;</description></item><item><title>Assay Curation and Model Evaluation in QSAR for Drug Discovery</title><link>https://yboulaamane.github.io/blog/honest-qsar-models-start-with-the-assay-not-the-algorithm/</link><pubDate>Fri, 18 Apr 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/honest-qsar-models-start-with-the-assay-not-the-algorithm/</guid><description>&lt;p&gt;The number six in a p&lt;em&gt;K&lt;/em&gt;ᵢ calculation is a useful clue about the spreadsheet that came before it. It means someone started with micromolar values. If you reuse the calculation on a nanomolar export, every activity shifts by three log units. The histogram can still look lovely.&lt;/p&gt;
-&lt;p&gt;There’s a worked example towards the end of this note with 129 M5 receptor ligands. The parts I’d borrow for a new project are the decisions that precede the fit.&lt;/p&gt;
-&lt;p&gt;Tamsin Mansley and Mario Öeren gave the webinar on 18 February 2025 [1]. Mansley is President of Optibrium Inc. and Global Head of Application Science. Öeren is a Principal Scientist there. The demonstration is StarDrop&amp;rsquo;s Auto-Modeller on a public ChEMBL set. The order does not belong to the software.&lt;/p&gt;
-&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"&gt;
-&lt;iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/TGXPwi-Z5sY?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-&lt;h2 id="what-is-worth-predicting"&gt;What is worth predicting&lt;/h2&gt;
-&lt;p&gt;In a multi-parameter optimization the potency model is one column. Solubility, $\log P$ or $\log D$, permeability, clearance, and an off-target liability are the others, and a compound fails the project by failing one of them. A model is there to remove compounds before they are made, not to replace the assay that will be run on the ones that remain.&lt;/p&gt;
-&lt;p&gt;Three situations are where Mansley says the model stops being the right tool [1].&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-key"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Clearance&lt;/b&gt;&lt;span&gt;Several mechanisms contribute to one value.&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Few inactives&lt;/b&gt;&lt;span&gt;Accuracy can reward a trivial classifier.&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Unfamiliar scaffold&lt;/b&gt;&lt;span&gt;The query is outside the training chemistry.&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Check the label, the class balance and the chemical coverage before adding more descriptors.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;In vivo clearance is the first. The number can move because of hepatic blood flow, plasma protein binding, uptake, several cytochrome P450 isoforms, or a conjugation. A fingerprint model is being asked to learn all of those from the structure of the parent compound. A promiscuous target is the second: if nearly every tested compound is active, there is no inactive class, and a classifier that says &amp;ldquo;active&amp;rdquo; for everything looks accurate. The third is distance. A model fit on one series degrades on chemistry it has not seen. That limit is the applicability domain, and Optibrium treats it as one of the checks a model has to pass, not as a footnote [2].&lt;/p&gt;
-&lt;p&gt;For a cytochrome P450 project those three boxes are easy to confuse. An assay of one isoform, a $K_i$ or an $\mathrm{IC}_{50}$ against CYP3A4 or CYP2D6, is a single biochemical question. Human clearance, or even a microsomal clearance that several enzymes can produce, is not. The webinar&amp;rsquo;s advice is to notice which label is in the column before trusting the fit. StarDrop&amp;rsquo;s own ADME module keeps them separate: isoform affinities on one line, a human-liver-microsome clearance category on another [3].&lt;/p&gt;
-&lt;h3 id="could-i-have-filled-in-this-row-before-the-experiment"&gt;Could I have filled in this row before the experiment?&lt;/h3&gt;
-&lt;p&gt;For each column, record its source and when it became available. A structure and planned assay conditions may be known when the next compound is selected. A quality flag assigned after the readout can quietly reveal the answer. Freeze the available columns at the selection date and keep later measurements for evaluation.&lt;/p&gt;
-&lt;h2 id="from-assay-records-to-a-validation-set"&gt;From assay records to a validation set&lt;/h2&gt;
-&lt;p&gt;Öeren&amp;rsquo;s half of the webinar is the build, in an order [1]. Optibrium has also written the same discipline as four pillars: clean data, an appropriate method, validation with the right metrics, and the domain of applicability [2]. The domain is the bar under the other three. A careful split of the wrong chemical space is still the wrong chemical space.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;From assay to prediction&lt;/div&gt;&lt;div class="plate-flow"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Curate&lt;/b&gt;&lt;span&gt;Resolve conflicts and align units&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Choose the task&lt;/b&gt;&lt;span&gt;Regression or classification&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Split&lt;/b&gt;&lt;span&gt;Tune on validation and test once&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Evaluate&lt;/b&gt;&lt;span&gt;Inspect predictions and errors&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;div class="plate-note"&gt;Define the chemical domain before applying the model.&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; The choice of algorithm comes after the assay definition. A contaminated test set cannot measure generalization.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h3 id="curate-the-column"&gt;Curate the column&lt;/h3&gt;
-&lt;p&gt;A smaller clean set beats a larger noisy one. The work is resolving rows that disagree: different units, a $K_i$ and an $\mathrm{IC}_{50}$ in the same column, duplicates with different values, a qualifier (&lt;code&gt;&amp;lt;&lt;/code&gt;, &lt;code&gt;&amp;gt;&lt;/code&gt;) treated as a point. ChEMBL will hand you the rows. It will not decide which of two conflicting $K_i$ values is the one to fit. The
-is that sorting, for bioactivity tables in general.&lt;/p&gt;
-&lt;p&gt;Dataset size chooses the kind of model, not just the confidence interval. A large set can support a global model on fast 2D descriptors or fingerprints, meant to cover many series. A small set, one series, is a local model. If the local set is too small for a statistical fit, Öeren&amp;rsquo;s alternative is a physics-based descriptor, such as a docking score, rather than a fingerprint asked to invent a trend from twenty compounds [1]. No cutoff for &amp;ldquo;large&amp;rdquo; is a law. The question is whether the table contains enough distinct chemistry for the pattern you want to claim.&lt;/p&gt;
-&lt;h3 id="match-the-method-to-the-noise"&gt;Match the method to the noise&lt;/h3&gt;
-&lt;p&gt;If the assay is too noisy for a continuous fit, binning into active and inactive can still produce a filter. The filter answers &amp;ldquo;worth making?&amp;rdquo;, not &amp;ldquo;what is the $K_i$?&amp;rdquo;. That is a different model, and it should be reported as one.&lt;/p&gt;
-&lt;p&gt;Auto-Modeller fits several methods and keeps the one that wins on the validation set. The webinar discusses decision trees, random forests, and Gaussian processes [1]. The module also offers partial least squares and radial basis functions [4]. The point of trying more than one is that the validation score, not habit, picks the method. A random forest is not the right answer because it was the right answer on the demonstration set.&lt;/p&gt;
-&lt;h3 id="separating-model-selection-from-evaluation"&gt;Separating model selection from evaluation&lt;/h3&gt;
-&lt;p&gt;The split they recommend is 70% training, 15% validation, 15% test [1]. Training fits the weights. Validation is where descriptors are dropped and the method is chosen. The test set is scored once, at the end. Using it to pick a model makes the test number another validation number, and the optimism is baked in. The
-calls that leakage. An 80/10/10 cut is a common default, not this webinar&amp;rsquo;s, and not a reason to skip the single look.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="strip"&gt;&lt;span style="flex:70"&gt;&lt;/span&gt;&lt;span style="flex:15"&gt;&lt;/span&gt;&lt;span style="flex:15"&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class="plate-legend"&gt;&lt;span style="--spot:var(--fig-blue)"&gt;70% train&lt;/span&gt;&lt;span style="--spot:var(--fig-green)"&gt;15% validate&lt;/span&gt;&lt;span style="--spot:var(--fig-orange)"&gt;15% test&lt;/span&gt;&lt;/div&gt;&lt;div class="plate-note"&gt;Fit → tune → score once&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 3.&lt;/strong&gt; Keep the test set separate during feature selection and tuning. Group close analogues when the goal is prediction on new series.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;On a small table, a 15% test set may be a handful of compounds. The webinar&amp;rsquo;s alternative is $k$-fold cross-validation, 5-fold or 10-fold, and a consensus of models rather than one fit [1]. Consensus matters because a single fold can flatter a method. The
-is the next layer: the $R^2$, $Q^2$, and concordance cuts used when a paper or a filing has to defend the model. Those cuts assume the split was honest. They do not create the honesty.&lt;/p&gt;
-&lt;p&gt;Class balance is part of the split. A screen that is mostly inactive will reward a model that predicts inactive. The remedies named in the webinar are oversampling the rare class, or a loss that weights it, and then a metric that does not ignore the imbalance [1].&lt;/p&gt;
-&lt;h3 id="reading-the-residuals"&gt;Reading the residuals&lt;/h3&gt;
-&lt;p&gt;Anscombe built four tiny datasets with the same means, the same variances, the same correlation, and the same straight-line fit, $R^2$ about 0.67 [5]. One is a noisy line. One is a curve. One is a line plus an outlier. One is a vertical stack whose entire slope comes from a single point. The regression summary cannot tell them apart. The scatter plot can. Mansley uses that quartet so a QSAR report does not stop at $R^2$ [1].&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-plots duo"&gt;
-&lt;div class="plot"&gt;&lt;b&gt;Noisy line&lt;/b&gt;&lt;svg viewBox="21 38 155 144" aria-label="Noisy line" role="img"&gt;&lt;defs&gt;&lt;g id="plate-drawing-56"&gt;&lt;g fill="none" stroke-width="2"&gt;
-&lt;path d="M36 150 L160 60" stroke="var(--fig-blue, #2f80ed)"/&gt;
-&lt;circle cx="60" cy="140" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="80" cy="118" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="100" cy="108" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="120" cy="90" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="140" cy="78" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;path d="M211 140 Q273 40 336 130" stroke="var(--fig-blue, #2f80ed)"/&gt;
-&lt;circle cx="230" cy="120" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="255" cy="78" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="275" cy="62" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="300" cy="78" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="320" cy="112" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;path d="M386 150 L510 64" stroke="var(--fig-blue, #2f80ed)"/&gt;
-&lt;circle cx="410" cy="136" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="435" cy="118" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="460" cy="102" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="485" cy="86" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="500" cy="130" r="5" fill="var(--fig-purple, #9b51e0)" stroke="none"/&gt;
-&lt;path d="M561 150 L684 70" stroke="var(--fig-blue, #2f80ed)"/&gt;
-&lt;circle cx="590" cy="100" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="590" cy="116" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="590" cy="132" r="3.5" fill="var(--fig-orange, #f2994a)" stroke="none"/&gt;
-&lt;circle cx="668" cy="78" r="5" fill="var(--fig-purple, #9b51e0)" stroke="none"/&gt;
-&lt;/g&gt;&lt;/g&gt;&lt;/defs&gt;&lt;use href="#plate-drawing-56"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="plot"&gt;&lt;b&gt;Curve&lt;/b&gt;&lt;svg viewBox="196 38 155 144" aria-label="Curve" role="img"&gt;&lt;use href="#plate-drawing-56"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="plot"&gt;&lt;b&gt;One outlier&lt;/b&gt;&lt;svg viewBox="371 38 155 144" aria-label="One outlier" role="img"&gt;&lt;use href="#plate-drawing-56"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;div class="plot"&gt;&lt;b&gt;High leverage&lt;/b&gt;&lt;svg viewBox="546 38 155 144" aria-label="High leverage" role="img"&gt;&lt;use href="#plate-drawing-56"/&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 4.&lt;/strong&gt; Illustrations of Anscombe’s quartet [5]. Similar R² values can hide curvature, outliers or a single influential point.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;For regression, report RMSE and MAE next to the plot. RMSE is in the units of the modeled number, so an RMSE of 0.5 on a $\mathrm{p}K_i$ is half a log unit, about threefold in $K_i$, and it is readable. $R^2$ has no units and no picture. The
-separates the loss the model minimizes from the metric you use to keep it. This is that distinction on an assay table.&lt;/p&gt;
-&lt;p&gt;For classification, accuracy is the metric that flatters the majority class. Balanced accuracy is the average of the true-positive rate and the true-negative rate:&lt;/p&gt;
-$$
-\mathrm{BA} = \frac{\mathrm{TPR} + \mathrm{TNR}}{2}.
-$$&lt;p&gt;Cohen&amp;rsquo;s $\kappa$ subtracts the agreement you would get from the class frequencies alone:&lt;/p&gt;
-$$
-\kappa = \frac{p_o - p_e}{1 - p_e}.
-$$&lt;p&gt;$p_o$ is the observed agreement. $p_e$ is the agreement expected by chance. A model that calls everything inactive can have a high accuracy and a $\kappa$ near zero. The webinar names both metrics for that reason [1].&lt;/p&gt;
-&lt;h2 id="the-m5-demonstration"&gt;The M5 demonstration&lt;/h2&gt;
-&lt;p&gt;The live session uses Optibrium&amp;rsquo;s public muscarinic acetylcholine receptor $M_5$ example: 129 compounds with ChEMBL $K_i$ values [1], [6]. The raw $K_i$ distribution is skewed. In that worked example the column is micromolar, and the modeled number is&lt;/p&gt;
-$$
-\mathrm{p}K_i = 6 - \log_{10}(K_i / \mu\mathrm{M}),
-$$&lt;p&gt;which is $-\log_{10}(K_i)$ with $K_i$ in molar. The $\mathrm{p}K_i$ values sit in a roughly bell-shaped range that a continuous model can fit. The same transform is the one a P450 inhibition table usually needs. An $\mathrm{IC}_{50}$ in micromolar becomes a $\mathrm{pIC}_{50}$ by the same shift of 6. Leaving the column in micromolar asks the model to treat a change from 0.01 to 0.1 as a different kind of error from a change from 10 to 100.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-plots duo"&gt;
-&lt;div class="plot"&gt;&lt;b&gt;Kᵢ in µM&lt;/b&gt;&lt;svg viewBox="32 43 244 140" aria-label="Kᵢ in µM Concentrated near zero" role="img"&gt;&lt;defs&gt;&lt;g id="plate-drawing-57"&gt;&lt;g fill="var(--fig-blue, #2f80ed)" fill-opacity="0.75"&gt;
-&lt;rect x="48" y="70" width="28" height="100"/&gt;
-&lt;rect x="80" y="100" width="28" height="70"/&gt;
-&lt;rect x="112" y="130" width="28" height="40"/&gt;
-&lt;rect x="144" y="148" width="28" height="22"/&gt;
-&lt;rect x="176" y="158" width="28" height="12"/&gt;
-&lt;rect x="208" y="164" width="28" height="6"/&gt;
-&lt;/g&gt;
-&lt;g fill="var(--fig-green, #27ae60)" fill-opacity="0.75"&gt;
-&lt;rect x="400" y="150" width="28" height="20"/&gt;
-&lt;rect x="432" y="120" width="28" height="50"/&gt;
-&lt;rect x="464" y="80" width="28" height="90"/&gt;
-&lt;rect x="496" y="70" width="28" height="100"/&gt;
-&lt;rect x="528" y="100" width="28" height="70"/&gt;
-&lt;rect x="560" y="140" width="28" height="30"/&gt;
-&lt;/g&gt;
-&lt;g fill="none" stroke="currentColor" stroke-width="1.5"&gt;
-&lt;path d="M40 170 H250"/&gt;
-&lt;path d="M392 170 H620"/&gt;
-&lt;/g&gt;&lt;/g&gt;&lt;/defs&gt;&lt;use href="#plate-drawing-57"/&gt;&lt;/svg&gt;&lt;span&gt;Concentrated near zero&lt;/span&gt;&lt;/div&gt;
-&lt;div class="plot"&gt;&lt;b&gt;pKᵢ&lt;/b&gt;&lt;svg viewBox="382 43 244 140" aria-label="pKᵢ 6 − log₁₀(Kᵢ in µM)" role="img"&gt;&lt;use href="#plate-drawing-57"/&gt;&lt;/svg&gt;&lt;span&gt;6 − log₁₀(Kᵢ in µM)&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 5.&lt;/strong&gt; A logarithmic transformation changes the distribution. These illustrative histograms do not use the 129-row dataset.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;Auto-Modeller then splits the set. In the demonstration the split is a Tanimoto clustering, so near analogues are not free to land in both training and test by chance [1]. Correlated and redundant descriptors are dropped before the fit. On this set a random forest was the method the validation score preferred [1]. That is a result about these 129 compounds. It is not a standing recommendation to reach for a forest.&lt;/p&gt;
-&lt;p&gt;The Glowing Molecule view is how StarDrop draws the model back onto the structure. Red marks a region that raises the predicted number. Blue marks a region that lowers it [7]. On a $\mathrm{p}K_i$ model, red is higher predicted affinity. On a clearance model, red is higher predicted clearance, which is often the liability you are trying to remove. The color is about the direction of the number, not about whether the change is good.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-plots solo"&gt;
-&lt;div class="plot"&gt;&lt;b&gt;Contribution to the predicted value&lt;/b&gt;&lt;svg viewBox="180 21 300 138" aria-label="Contribution to the predicted value" role="img"&gt;&lt;g fill="none" stroke-width="2"&gt;
-&lt;circle cx="250" cy="90" r="36" fill="var(--fig-red, #eb5757)" fill-opacity="0.35" stroke="var(--fig-red, #eb5757)"/&gt;
-&lt;circle cx="330" cy="90" r="36" fill="currentColor" fill-opacity="0.06" stroke="currentColor"/&gt;
-&lt;circle cx="410" cy="90" r="36" fill="var(--fig-blue, #2f80ed)" fill-opacity="0.35" stroke="var(--fig-blue, #2f80ed)"/&gt;
-&lt;path d="M286 90 H294" stroke="currentColor"/&gt;
-&lt;path d="M366 90 H374" stroke="currentColor"/&gt;
-&lt;/g&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;div class="plate-legend"&gt;&lt;span style="--spot:var(--fig-red)"&gt;Increases&lt;/span&gt;&lt;span style="--spot:var(--fig-blue)"&gt;Decreases&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 6.&lt;/strong&gt; The same color can have different implications. Red indicates higher affinity for pKᵢ and higher clearance for a clearance model [7].&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="applying-the-same-reasoning-to-p450-data"&gt;Applying the same reasoning to P450 data&lt;/h2&gt;
-&lt;p&gt;For a P450 project I’d start by writing the isoform, assay and endpoint above the activity column. A measured inhibition constant for one isoform and a clearance value to which several enzymes contribute call for different models [1]. A single structural change can affect them through different routes.&lt;/p&gt;
-&lt;p&gt;Then I’d take one row through the entire calculation by hand. A &lt;em&gt;K&lt;/em&gt;ᵢ of 1 µM is 1,000 nM. Either route should give a p&lt;em&gt;K&lt;/em&gt;ᵢ of 6. That’s a very cheap unit test to run before spending the afternoon interpreting an activity distribution.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Mansley T, Öeren M. How to build a better QSAR model. Optibrium webinar, 18 February 2025.
-. Recording:
-.&lt;/li&gt;
-&lt;li&gt;Optibrium. How do I know if Optibrium&amp;rsquo;s predictive models work? The four pillars named there are clean data, an appropriate method, validation with appropriate metrics, and the domain of applicability.
-.&lt;/li&gt;
-&lt;li&gt;Optibrium. ADME QSAR models in StarDrop, including CYP2C9 and CYP2D6 affinities and a human-liver-microsome intrinsic-clearance category.
-.&lt;/li&gt;
-&lt;li&gt;Optibrium. StarDrop Auto-Modeller. Methods listed include Gaussian processes, random forests, radial basis functions, partial least squares, and decision trees.
-.&lt;/li&gt;
-&lt;li&gt;Anscombe FJ. Graphs in statistical analysis. &lt;em&gt;Am Stat&lt;/em&gt; 1973;27:17–21. doi:
-. The four datasets share a linear $R^2$ of about 0.67.&lt;/li&gt;
-&lt;li&gt;Optibrium. Automatic QSAR model building and validation in StarDrop. Worked example: 129 ChEMBL compounds, muscarinic acetylcholine receptor $M_5$, $K_i$ in micromolar converted to $\mathrm{p}K_i$.
-.&lt;/li&gt;
-&lt;li&gt;Optibrium. Glowing Molecule in StarDrop. Regions that increase the predicted value are shown in red. Regions that decrease it are shown in blue.
-. The color rule is also stated in StarDrop&amp;rsquo;s worked example on guided multi-parameter optimization.&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Deriving a Structure-Based 3D Pharmacophore from PDB Ligands in Python</title><link>https://yboulaamane.github.io/blog/building-a-3d-pharmacophore-model-from-pdb-data-a-free-python-workflow/</link><pubDate>Sun, 02 Mar 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/building-a-3d-pharmacophore-model-from-pdb-data-a-free-python-workflow/</guid><description>&lt;p&gt;A beautifully tight cluster of hydrogen-bond acceptors can mean you’ve found a conserved recognition feature. It can also mean someone crystallised the same hinge-binding scaffold a dozen times.&lt;/p&gt;
+&lt;p&gt;That test gives me a reason to choose between architectures. A second agent that can retrieve the original record may catch a bad assignment. A second agent that sees only the first agent’s summary inherits the error along with the job.&lt;/p&gt;</description></item><item><title>Deriving a Structure-Based 3D Pharmacophore from PDB Ligands in Python</title><link>https://yboulaamane.github.io/blog/building-a-3d-pharmacophore-model-from-pdb-data-a-free-python-workflow/</link><pubDate>Sun, 02 Mar 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/building-a-3d-pharmacophore-model-from-pdb-data-a-free-python-workflow/</guid><description>&lt;p&gt;A beautifully tight cluster of hydrogen-bond acceptors can mean you’ve found a conserved recognition feature. It can also mean someone crystallised the same hinge-binding scaffold a dozen times.&lt;/p&gt;
 &lt;p&gt;In this workflow the protein provides the frame of reference, while the bound ligands supply the features. Keep the PDB entry and ligand identity attached to each observation. By the time the clustering code prints a set of coordinates, you’ll want to know how many distinct chemotypes put each point there.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -2660,8 +2264,7 @@ is an enzyme information system compiled from the primary literature. The name c
 &lt;p&gt;Whichever source you choose, try writing the methods sentence for one row before downloading the rest. If it says only that the molecule was “active against the enzyme”, I’d go back for the assay description while I still have the record open.&lt;/p&gt;
 &lt;h2 id="reference"&gt;Reference&lt;/h2&gt;
 &lt;p&gt;[1] Liu, T. et al. BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data. &lt;em&gt;Nucleic Acids Research&lt;/em&gt;, 2025, 53, D1633–D1644.
-&lt;/p&gt;</description></item><item><title>Binding Affinity Prediction on PDBbind with Full-Complex and Single-Partner GNNs</title><link>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</link><pubDate>Thu, 09 Jan 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; This revision covers the GEMS split comparison and distinguishes the original preprint from the published paper.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;I went into this expecting to write about data leakage. I trained a small graph neural network on PDBbind, removed training complexes that overlapped the test set under the GEMS criteria and waited for the correlation to drop.&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>Binding Affinity Prediction on PDBbind with Full-Complex and Single-Partner GNNs</title><link>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</link><pubDate>Thu, 09 Jan 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</guid><description>&lt;p&gt;I went into this expecting to write about data leakage. I trained a small graph neural network on PDBbind, removed training complexes that overlapped the test set under the GEMS criteria and waited for the correlation to drop.&lt;/p&gt;
 &lt;p&gt;Pearson’s &lt;em&gt;r&lt;/em&gt; went up, from 0.663 to 0.677.&lt;/p&gt;
 &lt;p&gt;I wouldn’t make much of those fourteen thousandths. The number I keep coming back to is &lt;strong&gt;0.609&lt;/strong&gt;. That’s the correlation on the cleaned split when I gave the model just the protein pocket.&lt;/p&gt;
 &lt;p&gt;There’s a catch in the word &lt;em&gt;just&lt;/em&gt;. I’d used the ligand to decide which protein atoms to keep.&lt;/p&gt;
@@ -3024,8 +2627,7 @@ table.val-table tr:hover td { background: rgba(127,127,127,0.05); }
 &lt;li&gt;Chirico, N.; Gramatica, P. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; &lt;strong&gt;2011&lt;/strong&gt;, &lt;em&gt;51&lt;/em&gt;, 2320-2335.&lt;/li&gt;
 &lt;li&gt;Consonni, V.; Ballabio, D.; Todeschini, R. &lt;em&gt;J. Chem. Inf. Model.&lt;/em&gt; &lt;strong&gt;2009&lt;/strong&gt;, &lt;em&gt;49&lt;/em&gt;, 1669-1678.&lt;/li&gt;
 &lt;li&gt;OECD. &lt;em&gt;Guidance Document on the Validation of (Q)SAR Models.&lt;/em&gt; ENV/JM/MONO(2007)2.&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>Selecting PDB Structures for Docking and Molecular Dynamics</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The timeline follows the wwPDB announcement for the 2027 archive transition.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Two structures of the same target are available. The higher-resolution structure has a missing loop beside the pocket. The other has a close analogue of your ligand bound, with density for the loop. Which one goes into the docking calculation?&lt;/p&gt;
+&lt;/ul&gt;</description></item><item><title>Selecting PDB Structures for Docking and Molecular Dynamics</title><link>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</link><pubDate>Wed, 23 Oct 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/</guid><description>&lt;p&gt;Two structures of the same target are available. The higher-resolution structure has a missing loop beside the pocket. The other has a close analogue of your ligand bound, with density for the loop. Which one goes into the docking calculation?&lt;/p&gt;
 &lt;p&gt;I’d open the second one first. Then I’d superpose the first on the pocket and see what the loop might be doing. If it closes over a substituent unique to the co-crystallised ligand, my apparent advantage may disappear as soon as I change series.&lt;/p&gt;
 &lt;h2 id="where-i-start-in-the-validation-report"&gt;Where I start in the validation report&lt;/h2&gt;
 &lt;p&gt;Check the ligand fit to density, alternate conformations, occupancy and nearby side chains. I’d also inspect the sequence against the construct used in the assay. A mutation introduced to obtain crystals is particularly interesting if it touches a neighbour of the ligand.&lt;/p&gt;
@@ -4593,8 +4195,7 @@ after aligning the second structure. Running &lt;code&gt;orient&lt;/code&gt; ind
 &lt;figcaption&gt;&lt;strong&gt;Figure 9.&lt;/strong&gt; Illustrative free-energy landscape; no numerical or simulation-derived values.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Put a second ligand into a CYP3A4 model and you may change the first ligand’s orientation. Change membrane tension around Piezo1 and the energetics of opening can change with it. In both cases an important variable lives outside the coordinates of the isolated protein.&lt;/p&gt;
-&lt;p&gt;The most useful annotation on a structure figure might therefore be a description of what else was in the system. Without it, a reader can reproduce the protein beautifully and still be studying a different state.&lt;/p&gt;</description></item><item><title>Assessing AlphaFold Confidence and Binding-Site Geometry for Molecular Modelling</title><link>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</link><pubDate>Mon, 19 Jun 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The references now distinguish the prediction method, the database and the validation tools.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Imagine a binding cleft with one wall supplied by each of two domains. Both walls are dark blue in the AlphaFold viewer. I’d still hesitate to measure the width of that cleft.&lt;/p&gt;
+&lt;p&gt;The most useful annotation on a structure figure might therefore be a description of what else was in the system. Without it, a reader can reproduce the protein beautifully and still be studying a different state.&lt;/p&gt;</description></item><item><title>Assessing AlphaFold Confidence and Binding-Site Geometry for Molecular Modelling</title><link>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</link><pubDate>Mon, 19 Jun 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/how-to-validate-alphafold-structures/</guid><description>&lt;p&gt;Imagine a binding cleft with one wall supplied by each of two domains. Both walls are dark blue in the AlphaFold viewer. I’d still hesitate to measure the width of that cleft.&lt;/p&gt;
 &lt;p&gt;I want to know how confidently the two domains are placed &lt;em&gt;relative to each other&lt;/em&gt;. A model can give a good account of the local fold on either side while leaving considerable uncertainty in the gap where I plan to dock a ligand. Here’s how I’d work through that particular model.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -4708,8 +4309,7 @@ is an extensive consistency check for protein structures. It examines a wide ran
 . &lt;em&gt;Proteins&lt;/em&gt; 57, 702–710 (2004).&lt;/li&gt;
 &lt;li&gt;Xu and Zhang.
 . &lt;em&gt;Bioinformatics&lt;/em&gt; 26, 889–895 (2010).&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Interpreting Blood–Brain Barrier Classification with Molecular Descriptors and SHAP</title><link>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</link><pubDate>Wed, 24 May 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The example now identifies the B3DB snapshot and accounts for both SHAP output formats.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Suppose a SHAP plot tells you that lower polar surface area helped push a compound towards BBB+. Would lowering it further improve brain exposure?&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Interpreting Blood–Brain Barrier Classification with Molecular Descriptors and SHAP</title><link>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</link><pubDate>Wed, 24 May 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</guid><description>&lt;p&gt;Suppose a SHAP plot tells you that lower polar surface area helped push a compound towards BBB+. Would lowering it further improve brain exposure?&lt;/p&gt;
 &lt;p&gt;I’d stop at the word &lt;em&gt;helped&lt;/em&gt;. It describes a contribution to a fitted classifier for this particular molecule. To turn that into a design suggestion I’d want to see measured analogues and know what the original label meant.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -4732,7 +4332,7 @@ is an extensive consistency check for protein structures. It examines a wide ran
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; SHAP assigns each descriptor a contribution to the difference between the model’s BBB+ probability for one molecule and its baseline. Impurity importance summarizes splits across the forest. The two rankings can differ.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;This revision uses the
+&lt;p&gt;The code uses the
 of B3DB. The preprocessing code uses scikit-learn 1.2 or later.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://github.com/theochem/B3DB/raw/87240af2b4e585d56f9681a6426af6b7f2940e96/B3DB/B3DB_classification_extended.tsv.gz
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;gzip&lt;/span&gt;
@@ -4850,9 +4450,9 @@ changed the return type from a list to an array. The example handles both layout
 &lt;/figure&gt;
 &lt;p&gt;Public Ki values already scatter when the measurement is repeated for real. Kramer, Kalliokoski, Gedeck, and Vulpetti estimated that scatter on heterogeneous ChEMBL Ki data after filtering [2]. Independent measurements differed by a mean of 0.44 pKi units, with a standard deviation of 0.54 and a median of 0.34. They also found that 90% of the pairs in the unfiltered comparison were the same measurement cited twice. A second row is not a replicate until it is a second experiment. Unit-transcription errors and stereoisomers drawn as one structure were part of what they had to remove before that estimate.&lt;/p&gt;
 &lt;p&gt;The 0.54 figure is useful context for a gap of a few tenths of a log unit. I wouldn’t turn it into a universal cliff threshold. Two compounds assayed on the same plate and two values retrieved from different laboratories present quite different uncertainty problems.&lt;/p&gt;
-&lt;p&gt;Ki from one protocol and IC50 from another are different columns. So are a percent inhibition and a concentration, and a qualifier (&lt;code&gt;&amp;lt;&lt;/code&gt;, &lt;code&gt;&amp;gt;&lt;/code&gt;) stored as if it were a point. The
-builds a practice set by averaging IC50 on a linear nanomolar scale, and it says that average is not assay-aware curation. The
-is where a Ki and an IC50 get refused as one training column. This note is the pair that makes those choices visible: two similar structures, one dramatic gap, and a table that may have manufactured it.&lt;/p&gt;
+&lt;p&gt;Suppose one paper gives a &lt;em&gt;K&lt;/em&gt;ᵢ and another reports an IC₅₀. Converting both to nanomolar units still leaves two different endpoints. Check the assay conditions and keep the qualifiers. An IC₅₀ above 10 µM gives a bound on the gap, and treating it as exactly 10 µM can change which pairs make the list.&lt;/p&gt;
+&lt;p&gt;The
+shows how much a classification can depend on the way replicate values are combined. For a suspected cliff, I’d go back to the individual measurements.&lt;/p&gt;
 &lt;h2 id="checking-the-pair-against-the-structures"&gt;Checking the pair against the structures&lt;/h2&gt;
 &lt;p&gt;A cliff is a claim about a small structural change. If the file has dropped a stereocenter, kept a salt as a second molecule, or stored a tautomer as a different series, the &amp;ldquo;small change&amp;rdquo; is a drawing. Kramer and colleagues had to separate undifferentiated stereoisomers before the Ki comparison meant anything [2]. Fourches, Muratov, and Tropsha put that structure check ahead of the model [3].&lt;/p&gt;
 &lt;p&gt;The similarity metric can invent the pair as well. A fingerprint calls two molecules neighbors in that fingerprint. Bits that ignore stereochemistry will report a neighbor that the assay treated as a different compound. Bits that flip on a one-atom edit will hide an analog that should have been in the list. The
@@ -4902,9 +4502,8 @@ is the cleaner comparison: one defined swap, and a distribution of what that swa
 .&lt;/p&gt;
 &lt;h2 id="make-the-first-model-hard-to-beat-for-the-right-reasons"&gt;Make the first model hard to beat for the right reasons&lt;/h2&gt;
 &lt;p&gt;On a small activity set I start with a circular fingerprint and a random forest or a boosting model, then a few descriptors a chemist can name. Report the fingerprint and the standardization. If a graph model is supposed to add something, such as a 3D interaction the fingerprint never saw, compare it on the same rows and remove that extra information in an ablation.&lt;/p&gt;
-&lt;p&gt;Look at activity cliffs as well as the average metric. A large gap is not yet a cliff until the structures and the assay are the ones you think they are. That argument is the
-. An attribution plot can highlight a motif the model uses. It does not show that the motif caused the activity. Test it against matched analogues and against counterexamples. The labels themselves have to be one experiment. That is the
-.&lt;/p&gt;
+&lt;p&gt;Draw the
+in the test set and check the assay records behind each pair. A model may be penalised for missing a potency difference that disappears once the measurements come from the same protocol. If the difference survives, check whether the feature highlighted by the model also distinguishes other matched pairs.&lt;/p&gt;
 &lt;p&gt;Rodríguez-Pérez, Miljković, and Bajorath review machine learning in this setting [1]. The split and the baseline above are the checks I want in the paper. They are not a summary of that review.&lt;/p&gt;
 &lt;h2 id="inspecting-the-disagreements"&gt;Inspecting the disagreements&lt;/h2&gt;
 &lt;p&gt;Take the top twenty from each model if twenty is the assay budget. Count the overlap, draw the structures unique to each list and inspect their closest training neighbours. In a retrospective test, compare the actives and distinct active series in those two sets under exactly the same inclusion rules.&lt;/p&gt;
@@ -6636,8 +6235,8 @@ is about whether that conformation is even a plausible fold, which comes before 
 is the argument for watching the chain move, and for not reading a short trajectory as the ensemble. Protonation belongs in the same sentence as allostery. A change in the charge of a buried histidine can shift the same populations without any ligand at all.&lt;/p&gt;
 &lt;h2 id="recognition-along-a-pathway"&gt;Recognition along a pathway&lt;/h2&gt;
 &lt;p&gt;A pathway is many proteins doing one job: taking up a nutrient, running glycolysis, answering a xenobiotic. Each step is a surface finding the next surface. There is no controller in the middle. Binding and rates are the whole mechanism.&lt;/p&gt;
-&lt;p&gt;The version a cytochrome P450 project actually computes is narrower. A ligand of the aryl hydrocarbon receptor binds the cytosolic receptor. The receptor changes partners and moves to the nucleus, binds DNA with ARNT, and one of the genes that comes on is CYP1A1. The enzyme can make the incoming molecule easier to clear. It can also make it more reactive. Which of those happens is a property of the substrate and of the reaction on that isoform, not a property of the gene having turned on. A model of the sensor, a model of the enzyme, and a model of clearance are three calculations. The
-is the same warning from the data side: a clearance number mixes mechanisms, and a $K_i$ on one isoform does not.&lt;/p&gt;
+&lt;p&gt;Consider the aryl hydrocarbon receptor. Ligand binding can lead to nuclear translocation, association with ARNT and expression of CYP1A1. Whether the induced enzyme clears the incoming compound or generates a more reactive metabolite depends on the chemistry of that substrate.&lt;/p&gt;
+&lt;p&gt;A prediction of receptor binding answers the first question in that sequence. Estimating clearance requires evidence about the reactions that follow. A measured &lt;em&gt;K&lt;/em&gt;ᵢ for one isoform can’t supply that information on its own.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;

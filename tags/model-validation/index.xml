@@ -417,9 +417,8 @@ is about what a quiet trace is allowed to mean.&lt;/p&gt;
 .&lt;/p&gt;
 &lt;h2 id="make-the-first-model-hard-to-beat-for-the-right-reasons"&gt;Make the first model hard to beat for the right reasons&lt;/h2&gt;
 &lt;p&gt;On a small activity set I start with a circular fingerprint and a random forest or a boosting model, then a few descriptors a chemist can name. Report the fingerprint and the standardization. If a graph model is supposed to add something, such as a 3D interaction the fingerprint never saw, compare it on the same rows and remove that extra information in an ablation.&lt;/p&gt;
-&lt;p&gt;Look at activity cliffs as well as the average metric. A large gap is not yet a cliff until the structures and the assay are the ones you think they are. That argument is the
-. An attribution plot can highlight a motif the model uses. It does not show that the motif caused the activity. Test it against matched analogues and against counterexamples. The labels themselves have to be one experiment. That is the
-.&lt;/p&gt;
+&lt;p&gt;Draw the
+in the test set and check the assay records behind each pair. A model may be penalised for missing a potency difference that disappears once the measurements come from the same protocol. If the difference survives, check whether the feature highlighted by the model also distinguishes other matched pairs.&lt;/p&gt;
 &lt;p&gt;Rodríguez-Pérez, Miljković, and Bajorath review machine learning in this setting [1]. The split and the baseline above are the checks I want in the paper. They are not a summary of that review.&lt;/p&gt;
 &lt;h2 id="inspecting-the-disagreements"&gt;Inspecting the disagreements&lt;/h2&gt;
 &lt;p&gt;Take the top twenty from each model if twenty is the assay budget. Count the overlap, draw the structures unique to each list and inspect their closest training neighbours. In a retrospective test, compare the actives and distinct active series in those two sets under exactly the same inclusion rules.&lt;/p&gt;

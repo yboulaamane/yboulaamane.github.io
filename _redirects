@@ -2,7 +2,11 @@
 # Automatically generated
 # Documentation: https://docs.netlify.com/routing/redirects/
 /blog/stop-asking-llms-to-do-chemistry /blog/verifying-structure-activity-data-extracted-by-ai-agents/
-/blog/data-driven-chemistry-how-data-science-empowers-drug-discovery /blog/honest-qsar-models-start-with-the-assay-not-the-algorithm/
+/blog/where-ai-actually-helps-in-drug-discovery /blog/how-much-data-does-ai-really-need-for-drug-discovery/
+/blog/bindingdb-for-computational-drug-discovery /blog/chemical-databases-machine-learning-drug-discovery/
+/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry /blog/chemical-databases-machine-learning-drug-discovery/
+/blog/honest-qsar-models-start-with-the-assay-not-the-algorithm /blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/
+/blog/data-driven-chemistry-how-data-science-empowers-drug-discovery /blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/
 /blog/practical-system-preparation-tips-for-molecular-dynamics-simulations /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
 /blog/molecular-dynamics-before-production /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
 /blog/most-accurate-semi-empirical-partial-charges-for-molecular-docking /blog/what-vina-is-allowed-to-move/

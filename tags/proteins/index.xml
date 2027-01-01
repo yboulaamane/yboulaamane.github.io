@@ -123,8 +123,8 @@ is about whether that conformation is even a plausible fold, which comes before 
 is the argument for watching the chain move, and for not reading a short trajectory as the ensemble. Protonation belongs in the same sentence as allostery. A change in the charge of a buried histidine can shift the same populations without any ligand at all.&lt;/p&gt;
 &lt;h2 id="recognition-along-a-pathway"&gt;Recognition along a pathway&lt;/h2&gt;
 &lt;p&gt;A pathway is many proteins doing one job: taking up a nutrient, running glycolysis, answering a xenobiotic. Each step is a surface finding the next surface. There is no controller in the middle. Binding and rates are the whole mechanism.&lt;/p&gt;
-&lt;p&gt;The version a cytochrome P450 project actually computes is narrower. A ligand of the aryl hydrocarbon receptor binds the cytosolic receptor. The receptor changes partners and moves to the nucleus, binds DNA with ARNT, and one of the genes that comes on is CYP1A1. The enzyme can make the incoming molecule easier to clear. It can also make it more reactive. Which of those happens is a property of the substrate and of the reaction on that isoform, not a property of the gene having turned on. A model of the sensor, a model of the enzyme, and a model of clearance are three calculations. The
-is the same warning from the data side: a clearance number mixes mechanisms, and a $K_i$ on one isoform does not.&lt;/p&gt;
+&lt;p&gt;Consider the aryl hydrocarbon receptor. Ligand binding can lead to nuclear translocation, association with ARNT and expression of CYP1A1. Whether the induced enzyme clears the incoming compound or generates a more reactive metabolite depends on the chemistry of that substrate.&lt;/p&gt;
+&lt;p&gt;A prediction of receptor binding answers the first question in that sequence. Estimating clearance requires evidence about the reactions that follow. A measured &lt;em&gt;K&lt;/em&gt;ᵢ for one isoform can’t supply that information on its own.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;

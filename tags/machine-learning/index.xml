@@ -299,88 +299,7 @@ is that comparison in general. If a graph model improves on it, ask where. Does 
 &lt;ol&gt;
 &lt;li&gt;Wellnitz, J.; Ahmad, S.; Bagale, N.; et al. Enabling Open Machine Learning of Deoxyribonucleic Acid-Encoded Library Selections to Accelerate the Discovery of Small Molecule Protein Binders. &lt;em&gt;J. Med. Chem.&lt;/em&gt; 2025, 68, 21635–21648.
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Molecular Generation, Ranking and Experimental Selection in AI-Assisted Drug Discovery</title><link>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</link><pubDate>Tue, 20 Jan 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/where-ai-actually-helps-in-drug-discovery/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The evaluation section includes the OpenADMET results and the subsequent recorded talk.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Which compounds would I be prepared to leave out of the next assay? I find that a harder question than asking a model to put the most promising molecules at the top. I may be quite happy to test a few poor suggestions. I’ll have a much harder time finding out what happened to a good molecule that never made the list.&lt;/p&gt;
-&lt;p&gt;That was my takeaway from putting five drug-discovery talks side by side. They cover molecular generation, graph networks, simulation, and blind ADMET benchmarks. What made them click for me was separating three jobs: &lt;strong&gt;propose molecules, rank them, and decide what to test&lt;/strong&gt;. A good model for one job is not automatically good at the others.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;One experimental cycle&lt;/div&gt;&lt;div class="plate-flow"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Propose&lt;/b&gt;&lt;span&gt;Molecules to make&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Rank&lt;/b&gt;&lt;span&gt;GNN, ADMET and QSAR models&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Select&lt;/b&gt;&lt;span&gt;Triage and physics checks&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Test&lt;/b&gt;&lt;span&gt;Synthesis and assay&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;div class="plate-note"&gt;↺ Feed the measurements back into design&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Use the assay result to revise the next round of proposals and tests.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="generating-candidates-under-chemical-constraints"&gt;Generating candidates under chemical constraints&lt;/h2&gt;
-&lt;p&gt;Design starts with a wish list and works backwards: what structure could have the properties I want? The
-makes that distinction clear. A property predictor goes from structure to a prediction. A design method has to search in the opposite direction, often with several properties in tension.&lt;/p&gt;
-&lt;p&gt;I like the motif-based example from the lecture because it makes one choice visible: build from familiar pieces rather than treating every atom as an equally free decision.
-puts that sort of choice in a broader funnel. A structure that looks novel is still just a suggestion until you can make or acquire it and test the property you designed it for.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-key"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Strings&lt;/b&gt;&lt;span&gt;SMILES language models&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Graphs&lt;/b&gt;&lt;span&gt;Atoms or motifs&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Reactions&lt;/b&gt;&lt;span&gt;Allowed chemical transformations&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;3D generation&lt;/b&gt;&lt;span&gt;Poses requiring validation&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Different generators constrain the search in different ways. My first comparison would still be against accessible analogues or reaction-based enumeration.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="ranking-candidates-with-molecular-representations"&gt;Ranking candidates with molecular representations&lt;/h2&gt;
-&lt;p&gt;The
-is useful for understanding message passing. It does not settle whether a graph model will beat fingerprints on your assay. The
-is that comparison, and the
-is why two activity columns may not be one label. That requires matching the split and the information available at prediction time. If the graph has 3D context that the other model never sees, you are comparing representations as well as architectures. That&amp;rsquo;s fine, but name the comparison.&lt;/p&gt;
-&lt;p&gt;The
-offers a different check: predictions have to hold up on measurements participants haven&amp;rsquo;t seen. For a real project, I&amp;rsquo;d go one step further and ask which measurements are actually comparable. Adding data from a differently run assay can change the question rather than sharpen the answer. A stronger leaderboard score isn&amp;rsquo;t the same thing as a more useful shortlist in your setting.&lt;/p&gt;
-&lt;h2 id="spending-the-experimental-budget"&gt;Spending the experimental budget&lt;/h2&gt;
-&lt;p&gt;A cheap model can help decide where a slower calculation or an experiment is worth spending. It can also confidently steer you toward a corner of chemical space where its predictions are unreliable. The
-made me think about separating the roles: let one method suggest candidates, a second decide which are worth an expensive check, and let the measured result be the thing that settles the question.&lt;/p&gt;
-&lt;p&gt;I would build a small batch around three reasons to test: a strong predicted candidate, a candidate where methods disagree in a useful way, and a control. If they all confirm what the model already believed, you get a shortlist. If they don&amp;rsquo;t, you learn which assumption to revisit. Either outcome is more useful than running a costly method on every molecule just because you can.&lt;/p&gt;
-&lt;h2 id="the-test-i-want-to-run-on-cyp3a4"&gt;The test I want to run on CYP3A4&lt;/h2&gt;
-&lt;p&gt;For substrate prediction, I&amp;rsquo;m interested in one question: &lt;strong&gt;does receptor geometry improve the decision beyond what you can infer from the ligand alone?&lt;/strong&gt; A ligand can score well in a pocket and still present the wrong part of the molecule towards the heme. But a model could also do well simply by recognizing familiar substrate chemotypes. Those are different explanations for the same headline metric.&lt;/p&gt;
-&lt;p&gt;I&amp;rsquo;d compare three models on the same held-out compounds:&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;Model&lt;/th&gt;
-&lt;th&gt;What it gets to see&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Fingerprint baseline&lt;/td&gt;
-&lt;td&gt;Ligand substructures&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Ligand-only GNN&lt;/td&gt;
-&lt;td&gt;The ligand&amp;rsquo;s molecular graph&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Ensemble model&lt;/td&gt;
-&lt;td&gt;Ligand information plus pose and receptor context across conformers&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;Keep all poses for a compound on the same side of the split. Hold out chemical series where possible, and use the same labels and evaluation set across models. Then remove or shuffle the receptor context in the ensemble model while keeping the ligand and split fixed. That check helps distinguish a contribution from geometry from a gain you might get simply by giving a model more capacity or more chances to score a compound.&lt;/p&gt;
-&lt;p&gt;The result I&amp;rsquo;d want to show isn&amp;rsquo;t just a higher AUROC. I&amp;rsquo;d pick a fixed shortlist size, compare how many substrates each model recovers, and inspect where the models disagree: which examples does the ensemble help, which does it hurt, and where might a plausible-looking pose be misleading? That would be a &lt;strong&gt;proposed test&lt;/strong&gt;, not a result. Even if the ensemble helps classify substrates, that doesn&amp;rsquo;t by itself prove it found the correct site of metabolism. That&amp;rsquo;s another endpoint with its own validation.&lt;/p&gt;
-&lt;h2 id="watch-in-this-order"&gt;Watch in this order&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;
-, for the distinction between predicting and designing.&lt;/li&gt;
-&lt;li&gt;
-, for how graph models actually move information between atoms.&lt;/li&gt;
-&lt;li&gt;
-, for thinking about where to spend expensive evaluations.&lt;/li&gt;
-&lt;li&gt;
-, recorded talk posted in March 2026, for what changes when the test measurements are hidden.&lt;/li&gt;
-&lt;li&gt;
-, for putting generation back in the context of synthesis and testing.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;For the CYP3A4 comparison I’d reserve a few assay slots for compounds the models rank very differently, including some that the ensemble puts near the bottom. Keep those results separate from the top-ranked hit rate. If we test only the winners, the mistakes I’m most interested in will stay in the spreadsheet.&lt;/p&gt;</description></item><item><title>Sensitivity of UMAP-Based Molecular Data Splits to Random Seed Selection</title><link>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</link><pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</guid><description>&lt;p&gt;Seed 42 gives a test correlation of 0.72 in the example below. Run the same script tomorrow with the same environment and you can get 0.72 again. Across thirty choices of the embedding seed, the mean in this illustration is 0.60.&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>Sensitivity of UMAP-Based Molecular Data Splits to Random Seed Selection</title><link>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</link><pubDate>Tue, 11 Nov 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/reproducible-is-not-robust-why-one-umap-seed-isnt-enough/</guid><description>&lt;p&gt;Seed 42 gives a test correlation of 0.72 in the example below. Run the same script tomorrow with the same environment and you can get 0.72 again. Across thirty choices of the embedding seed, the mean in this illustration is 0.60.&lt;/p&gt;
 &lt;p&gt;If I were reviewing the paper, I’d want the seed that reproduces the published figure. If I were deciding whether to use the model, I’d want the other 29 results as well.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -848,8 +767,7 @@ is an enzyme information system compiled from the primary literature. The name c
 &lt;p&gt;Whichever source you choose, try writing the methods sentence for one row before downloading the rest. If it says only that the molecule was “active against the enzyme”, I’d go back for the assay description while I still have the record open.&lt;/p&gt;
 &lt;h2 id="reference"&gt;Reference&lt;/h2&gt;
 &lt;p&gt;[1] Liu, T. et al. BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data. &lt;em&gt;Nucleic Acids Research&lt;/em&gt;, 2025, 53, D1633–D1644.
-&lt;/p&gt;</description></item><item><title>Binding Affinity Prediction on PDBbind with Full-Complex and Single-Partner GNNs</title><link>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</link><pubDate>Thu, 09 Jan 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; This revision covers the GEMS split comparison and distinguishes the original preprint from the published paper.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;I went into this expecting to write about data leakage. I trained a small graph neural network on PDBbind, removed training complexes that overlapped the test set under the GEMS criteria and waited for the correlation to drop.&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>Binding Affinity Prediction on PDBbind with Full-Complex and Single-Partner GNNs</title><link>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</link><pubDate>Thu, 09 Jan 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/does-data-leakage-inflate-binding-affinity-gnns/</guid><description>&lt;p&gt;I went into this expecting to write about data leakage. I trained a small graph neural network on PDBbind, removed training complexes that overlapped the test set under the GEMS criteria and waited for the correlation to drop.&lt;/p&gt;
 &lt;p&gt;Pearson’s &lt;em&gt;r&lt;/em&gt; went up, from 0.663 to 0.677.&lt;/p&gt;
 &lt;p&gt;I wouldn’t make much of those fourteen thousandths. The number I keep coming back to is &lt;strong&gt;0.609&lt;/strong&gt;. That’s the correlation on the cleaned split when I gave the model just the protein pocket.&lt;/p&gt;
 &lt;p&gt;There’s a catch in the word &lt;em&gt;just&lt;/em&gt;. I’d used the ligand to decide which protein atoms to keep.&lt;/p&gt;
@@ -1304,8 +1222,7 @@ $$&lt;p&gt;Here, $G$ is a representation of the protein–ligand complex, for ex
 &lt;p&gt;There’s a fourth contender here, the constant correction. Estimate a constant offset from the training residuals and apply it unchanged to the test set. In a small series that can be a surprisingly demanding comparison.&lt;/p&gt;
 &lt;p&gt;Finally, count the cost of obtaining the baseline for each new molecule. If the screening collection has already been scored, that expense is behind us. If each prediction requires a new geometry optimisation, the choice of baseline may decide how many compounds we can afford to consider.&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;Further reading:&lt;/em&gt; Ramakrishnan, R. et al. (2015).
-. &lt;em&gt;Journal of Chemical Theory and Computation&lt;/em&gt;, 11, 2087–2096.&lt;/p&gt;</description></item><item><title>Interpreting Blood–Brain Barrier Classification with Molecular Descriptors and SHAP</title><link>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</link><pubDate>Wed, 24 May 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</guid><description>&lt;p class="article-revision" data-pagefind-ignore&gt;&lt;small&gt;&lt;strong&gt;Updated &lt;time datetime="2026-12-26"&gt;Dec 26, 2026&lt;/time&gt;.&lt;/strong&gt; The example now identifies the B3DB snapshot and accounts for both SHAP output formats.&lt;/small&gt;&lt;/p&gt;
-&lt;p&gt;Suppose a SHAP plot tells you that lower polar surface area helped push a compound towards BBB+. Would lowering it further improve brain exposure?&lt;/p&gt;
+. &lt;em&gt;Journal of Chemical Theory and Computation&lt;/em&gt;, 11, 2087–2096.&lt;/p&gt;</description></item><item><title>Interpreting Blood–Brain Barrier Classification with Molecular Descriptors and SHAP</title><link>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</link><pubDate>Wed, 24 May 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/</guid><description>&lt;p&gt;Suppose a SHAP plot tells you that lower polar surface area helped push a compound towards BBB+. Would lowering it further improve brain exposure?&lt;/p&gt;
 &lt;p&gt;I’d stop at the word &lt;em&gt;helped&lt;/em&gt;. It describes a contribution to a fitted classifier for this particular molecule. To turn that into a design suggestion I’d want to see measured analogues and know what the original label meant.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
@@ -1328,7 +1245,7 @@ $$&lt;p&gt;Here, $G$ is a representation of the protein–ligand complex, for ex
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; SHAP assigns each descriptor a contribution to the difference between the model’s BBB+ probability for one molecule and its baseline. Impurity importance summarizes splits across the forest. The two rankings can differ.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;This revision uses the
+&lt;p&gt;The code uses the
 of B3DB. The preprocessing code uses scikit-learn 1.2 or later.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://github.com/theochem/B3DB/raw/87240af2b4e585d56f9681a6426af6b7f2940e96/B3DB/B3DB_classification_extended.tsv.gz
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;gzip&lt;/span&gt;
