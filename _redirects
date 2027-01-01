@@ -1,6 +1,7 @@
 # Netlify redirects
 # Automatically generated
 # Documentation: https://docs.netlify.com/routing/redirects/
+/blog/stop-asking-llms-to-do-chemistry /blog/verifying-structure-activity-data-extracted-by-ai-agents/
 /blog/data-driven-chemistry-how-data-science-empowers-drug-discovery /blog/honest-qsar-models-start-with-the-assay-not-the-algorithm/
 /blog/practical-system-preparation-tips-for-molecular-dynamics-simulations /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
 /blog/molecular-dynamics-before-production /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
