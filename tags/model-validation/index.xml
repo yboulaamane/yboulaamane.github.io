@@ -227,38 +227,12 @@ $$&lt;figure class="science-plate"&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;I’d publish the split IDs alongside the seeds. It’s a small file, and it lets a colleague compare a new model on precisely the same compounds even if their UMAP installation produces a different layout.&lt;/p&gt;</description></item><item><title>Experimental Controls and Decision Criteria in Computational Chemistry</title><link>https://yboulaamane.github.io/blog/computational-chemistry-beyond-the-service-list/</link><pubDate>Wed, 15 Oct 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/computational-chemistry-beyond-the-service-list/</guid><description>&lt;p&gt;There’s room for one more synthesis this week. Two regioisomers are equally accessible, and somebody suggests docking both, running MD and checking the interaction energies with DFT.&lt;/p&gt;
-&lt;p&gt;I’d ask the team to write down which isomer they’ll make if the calculations disagree. If the answer is the same one they’d have made anyway, we’ve just freed up a fair amount of computer time.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-key"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Control&lt;/b&gt;&lt;span&gt;The simplest check that could reveal a failure&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Setup&lt;/b&gt;&lt;span&gt;The assumption most likely to change the decision&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Files&lt;/b&gt;&lt;span&gt;Inputs, software versions and scripts&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; A method earns a place in the plan when it has a control, a setup choice you can name, and a file another person can rerun. A longer list of method names does not add those three.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="which-result-would-change-the-choice"&gt;Which result would change the choice?&lt;/h2&gt;
-&lt;p&gt;If the question is what to make next, ask how the work will shrink the shortlist. If the question is which arrangement could support catalysis, ask whether the proposed structures can tell orientation from mere proximity. If you cannot name the decision, another method rarely helps.&lt;/p&gt;
-&lt;p&gt;Three details belong in the plan.&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;What is the simplest valid control?&lt;/strong&gt; For docking, that can be recovery of a relevant reference pose before any screen. The
-says when that number exists. For dynamics, it can be whether the claimed difference is larger than the spread across replicas. The
-is that check. For a learned model, it is a simple baseline on a split that matches the use. That comparison is the
-.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Where does the setup matter most?&lt;/strong&gt; A familiar force field is only part of the system. Protonation, cofactor state, and ligand parameters can be the assumptions that decide the result. For a learned potential, the question is whether the reference data cover the chemistry and the configurations you care about.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;What comes back?&lt;/strong&gt; Ask for inputs, settings, software versions, the scripts or notebooks that rebuild the figures, and a report that separates evidence, assumptions, and open questions.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2 id="when-the-calculation-earns-its-keep"&gt;When the calculation earns its keep&lt;/h2&gt;
-&lt;p&gt;Suppose one isomer fits only when a particular side chain rotates. A related co-crystal showing that rotamer would change my assessment considerably. Finding it might take ten minutes. A long simulation started in the other rotamer could spend its entire budget telling me that the starting state is locally stable.&lt;/p&gt;
-&lt;p&gt;I’d send back the overlay, the residue number and the uncertainty about that rotamer. The chemist can use all three when the next pair of regioisomers comes along.&lt;/p&gt;</description></item><item><title>Pooled and Fold-Wise ROC AUC in Molecular Cross-Validation</title><link>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</link><pubDate>Sat, 21 Dec 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</guid><description>&lt;p&gt;Both models in Figure 2 rank their held-out pair correctly. Both get an AUC of 1. Put the four predictions into one spreadsheet, calculate the AUC again and you get 0.75.&lt;/p&gt;
+&lt;p&gt;I’d publish the split IDs alongside the seeds. It’s a small file, and it lets a colleague compare a new model on precisely the same compounds even if their UMAP installation produces a different layout.&lt;/p&gt;</description></item><item><title>Pooled and Fold-Wise ROC AUC in Molecular Cross-Validation</title><link>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</link><pubDate>Sat, 21 Dec 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/two-aucs-from-the-same-five-folds/</guid><description>&lt;p&gt;Both models in Figure 2 rank their held-out pair correctly. Both get an AUC of 1. Put the four predictions into one spreadsheet, calculate the AUC again and you get 0.75.&lt;/p&gt;
 &lt;p&gt;No scores have changed. We’ve introduced two comparisons, and one goes the wrong way. That small example explains why I want to see the aggregation code when a paper quotes a five-fold AUC.&lt;/p&gt;
 &lt;p&gt;For substrate classification, the usual empirical ROC AUC is the fraction of substrate–non-substrate pairs in the correct order, giving half credit to ties. In probability notation,&lt;/p&gt;
 $$
 P(\hat{y}_{+} &gt; \hat{y}_{-}) + \tfrac{1}{2}P(\hat{y}_{+} = \hat{y}_{-}).
-$$&lt;p&gt;In the larger example there are 2,617 ligands. Here are the two operations you can perform on their held-out scores.&lt;/p&gt;
-&lt;p&gt;Mean-of-folds computes an AUC inside each fold, on about 523 ligands, then averages the five numbers. A pair counts only when both ligands were held out together. Pooled out-of-fold scoring stacks all 2,617 scores into one vector and computes one AUC. A pair counts even when the two ligands were scored by different fold-models.&lt;/p&gt;
+$$&lt;p&gt;For a five-fold experiment I can average the five held-out AUCs, giving each fold equal weight. A pair enters this calculation only if its members were held out together. Alternatively, I can pool every held-out score and compute one AUC across the whole list. Now even compounds scored by different fitted models can form a pair.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-plots duo"&gt;
@@ -306,7 +280,7 @@ $$&lt;p&gt;In the larger example there are 2,617 ligands. Here are the two opera
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Green links are the only pairs a within-fold AUC sees. Dashed links cross a fold boundary, so the two ligands were scored by different models. The pooled AUC includes both kinds.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;Take one substrate and one non-substrate. When every fold holds about the same number of each class, the non-substrate sits in the substrate&amp;rsquo;s fold one time in five. The other four comparisons cross a fold line. Mean-of-folds keeps the one. Pooled keeps all five, and those four cross-fold pairs are scored by two different models. They land in the right order only if a high score means the same thing in every fold.&lt;/p&gt;
+&lt;p&gt;Give each of five folds one substrate and one non-substrate as in Figure 1. There are five within-fold pairs and 25 pooled pairs. Twenty of the comparisons in the pooled estimate therefore cross a fold boundary. With unequal class counts, fold &lt;em&gt;i&lt;/em&gt; contributes &lt;em&gt;n&lt;/em&gt;₊ᵢ × &lt;em&gt;n&lt;/em&gt;₋ᵢ within-fold pairs. Weighting by those counts still leaves out every cross-fold comparison.&lt;/p&gt;
 &lt;h2 id="a-shared-scale-is-part-of-the-test"&gt;A shared scale is part of the test&lt;/h2&gt;
 &lt;p&gt;A model can order the ligands inside every fold and still lose rank once the scores are stacked. A substrate from a low-scoring fold falls below a non-substrate from a high-scoring fold. Mean-of-folds never makes that comparison, so the scale shift is invisible to it.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
@@ -319,12 +293,23 @@ $$&lt;p&gt;In the larger example there are 2,617 ligands. Here are the two opera
 &lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; Each fold ranks its own pair correctly. Pooling creates one inversion because the substrate at 0.3 ranks below the non-substrate at 0.7. These four scores are illustrative.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Adding a constant to all scores from one fold leaves that fold’s AUC unchanged. It can change the pooled AUC considerably. Depending on the direction of the shift and the mix of classes, pooling can raise or lower the estimate.&lt;/p&gt;
+&lt;p&gt;Here’s the whole calculation for Figure 2. Each tuple contains the negative score followed by the positive score.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;statistics&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;mean&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;auc&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;pairs&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;mean&lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="n"&gt;pos&lt;/span&gt; &lt;span class="o"&gt;&amp;gt;&lt;/span&gt; &lt;span class="n"&gt;neg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;+&lt;/span&gt; &lt;span class="mf"&gt;0.5&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;pos&lt;/span&gt; &lt;span class="o"&gt;==&lt;/span&gt; &lt;span class="n"&gt;neg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;_&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;pos&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;pairs&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;neg&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;_&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;pairs&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;folds&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[[(&lt;/span&gt;&lt;span class="mf"&gt;0.1&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mf"&gt;0.3&lt;/span&gt;&lt;span class="p"&gt;)],&lt;/span&gt; &lt;span class="p"&gt;[(&lt;/span&gt;&lt;span class="mf"&gt;0.7&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mf"&gt;0.9&lt;/span&gt;&lt;span class="p"&gt;)]]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;within&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;mean&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;auc&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;fold&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;fold&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;folds&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;pooled&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;auc&lt;/span&gt;&lt;span class="p"&gt;([&lt;/span&gt;&lt;span class="n"&gt;pair&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;fold&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;folds&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;pair&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;fold&lt;/span&gt;&lt;span class="p"&gt;])&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;assert&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;within&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;pooled&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;==&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;1.0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mf"&gt;0.75&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This tiny example has one negative for each positive. In a real dataset I’d keep separate arrays for the two classes so that all compounds enter, including those in the larger class.&lt;/p&gt;
 &lt;h2 id="which-uncertainty-did-we-estimate"&gt;Which uncertainty did we estimate?&lt;/h2&gt;
 &lt;p&gt;The five training sets overlap. Dividing the standard deviation of five fold scores by the square root of five as though the fits were independent gives me little confidence in the resulting interval.&lt;/p&gt;
 &lt;p&gt;With two scores per ligand, I can run a paired DeLong calculation [1] or resample the rows together. Those calculations treat the predictions as supplied. The usual independent-subject assumptions are problematic here because one compound’s prediction can come from a fit that included many of the others. Close chemical relatives can introduce further dependence.&lt;/p&gt;
-&lt;p&gt;The original calculation on 2,617 out-of-fold predictions returned a bootstrap interval of 0.717 to 0.754 for the pooled AUC. The difference between two pooled AUCs was 0.038, with a nominal paired DeLong &lt;em&gt;p&lt;/em&gt; of $6.7 \times 10^{-8}$. I’d treat those as descriptions of the fixed predictions. The small &lt;em&gt;p&lt;/em&gt; value gives a misleading impression of how precisely we know the advantage after retraining.&lt;/p&gt;
-&lt;p&gt;The
-is where the Q² and R² cuts for a paper live. Those cuts do not choose between these two AUCs.&lt;/p&gt;
+&lt;p&gt;For example, resampling a fixed prediction table never changes which descriptors the model selected. If descriptor choice varies between training sets, that source of variation is absent from the resulting interval. The
+shows where that selection belongs.&lt;/p&gt;
 &lt;h2 id="which-pairs-matter-for-the-application"&gt;Which pairs matter for the application?&lt;/h2&gt;
 &lt;p&gt;If the operational task ranks a single list of out-of-fold predictions, report the pooled result and check that the scores are comparable across fits. If the question is how well each fitted model orders compounds within its own test population, give the fold-specific scores and specify how they are weighted. A common threshold requires its own assessment of calibration and decision costs.&lt;/p&gt;
 &lt;p&gt;In a
@@ -397,36 +382,6 @@ is about what a quiet trace is allowed to mean.&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Mysinger, M. M.; Carchia, M.; Irwin, J. J.; Shoichet, B. K. Directory of Useful Decoys, Enhanced (DUD-E): Better Ligands and Decoys for Better Benchmarking. &lt;em&gt;J. Med. Chem.&lt;/em&gt; 2012, 55, 6582–6594. doi:
 .&lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Baseline Selection and Split Design for Molecular Machine Learning</title><link>https://yboulaamane.github.io/blog/machine-learning-cheminformatics-baselines/</link><pubDate>Fri, 10 Mar 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/machine-learning-cheminformatics-baselines/</guid><description>&lt;p&gt;My favourite column in a method comparison would list the compounds selected by the more expensive model that the baseline missed. It’s rarely the first column you see.&lt;/p&gt;
-&lt;p&gt;Two models can trade places on a benchmark and still agree on every molecule you have budget to assay. Conversely, a small change in an average score can hide the first useful hit on a new scaffold. To find out which happened, keep the predictions.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;One scaffold or time split&lt;/div&gt;&lt;div class="plate-split"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Fingerprint&lt;/b&gt;&lt;span&gt;Tree ensemble or boosting&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Graph&lt;/b&gt;&lt;span&gt;Message passing&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;div class="plate-note"&gt;Evaluate on the same held-out compounds.&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; Both models see the same held-out compounds. A gain on a random split of near-neighbors is a different result from a gain on a new series.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="what-information-does-the-task-use"&gt;What information does the task use?&lt;/h2&gt;
-&lt;p&gt;A ChEMBL activity table supports several questions. Predicting a measured pIC50 is regression. Predicting whether the same measurement clears a defined cutoff is classification. Both require labels, and feeding the original pIC50 into the classifier would give away the answer. Clustering structures by fingerprint similarity uses no activity labels. That can help define series for a split, but cluster separation alone says little about potency.&lt;/p&gt;
-&lt;h2 id="know-what-the-split-is-simulating"&gt;Know what the split is simulating&lt;/h2&gt;
-&lt;p&gt;Decide which compounds the model will face when someone uses it. Inside one series, a grouped interpolation can be the right test. For unfamiliar chemistry, hold out scaffolds or series. A chronological split fits a project that had to decide with the data available at the time. No split is magic. Report the chemical overlap.&lt;/p&gt;
-&lt;p&gt;Handle duplicate structures and noisy measurements before the split. Keep a clean test set outside the tuning. If two architectures differ by less than their spread across defensible splits, that is not an architecture result. How to report internal, cross, and external checks is the
-. A split that leaks is a separate failure, covered in the
-.&lt;/p&gt;
-&lt;h2 id="make-the-first-model-hard-to-beat-for-the-right-reasons"&gt;Make the first model hard to beat for the right reasons&lt;/h2&gt;
-&lt;p&gt;On a small activity set I start with a circular fingerprint and a random forest or a boosting model, then a few descriptors a chemist can name. Report the fingerprint and the standardization. If a graph model is supposed to add something, such as a 3D interaction the fingerprint never saw, compare it on the same rows and remove that extra information in an ablation.&lt;/p&gt;
-&lt;p&gt;Draw the
-in the test set and check the assay records behind each pair. A model may be penalised for missing a potency difference that disappears once the measurements come from the same protocol. If the difference survives, check whether the feature highlighted by the model also distinguishes other matched pairs.&lt;/p&gt;
-&lt;p&gt;Rodríguez-Pérez, Miljković, and Bajorath review machine learning in this setting [1]. The split and the baseline above are the checks I want in the paper. They are not a summary of that review.&lt;/p&gt;
-&lt;h2 id="inspecting-the-disagreements"&gt;Inspecting the disagreements&lt;/h2&gt;
-&lt;p&gt;Take the top twenty from each model if twenty is the assay budget. Count the overlap, draw the structures unique to each list and inspect their closest training neighbours. In a retrospective test, compare the actives and distinct active series in those two sets under exactly the same inclusion rules.&lt;/p&gt;
-&lt;p&gt;If the lists agree on eighteen compounds, there are four molecules to discuss. That’s a manageable medicinal chemistry meeting.&lt;/p&gt;
-&lt;h2 id="references"&gt;References&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;Rodríguez-Pérez, R.; Miljković, F.; Bajorath, J. Machine Learning in Chemoinformatics and Medicinal Chemistry. &lt;em&gt;Annu. Rev. Biomed. Data Sci.&lt;/em&gt; 2022, 5, 43–65.
-&lt;/li&gt;
 &lt;/ol&gt;</description></item><item><title>Neural Network and Graph Neural Network Training for Chemists</title><link>https://yboulaamane.github.io/blog/a-chemists-glossary-of-neural-network-and-gnn-training-terms/</link><pubDate>Fri, 17 Feb 2023 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/a-chemists-glossary-of-neural-network-and-gnn-training-terms/</guid><description>&lt;p&gt;A training log says &lt;code&gt;epoch 20&lt;/code&gt;. How many times have the weights changed? For 1,000 training molecules, batches of 32 and one update per batch, I get either 620 or 640. The difference is hidden in what the data loader does with eight molecules.&lt;/p&gt;
 &lt;p&gt;I find the vocabulary easier to remember with the training script open. Start at the data loader, follow one batch through the network, then look at what gets printed.&lt;/p&gt;
 &lt;p&gt;This note is the vocabulary. The

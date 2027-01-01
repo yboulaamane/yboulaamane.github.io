@@ -1,18 +1,27 @@
 # Netlify redirects
 # Automatically generated
 # Documentation: https://docs.netlify.com/routing/redirects/
+/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery /blog/verifying-structure-activity-data-extracted-by-ai-agents/
 /blog/stop-asking-llms-to-do-chemistry /blog/verifying-structure-activity-data-extracted-by-ai-agents/
+/blog/beyond-smiles-the-evolving-landscape-of-molecular-representations /blog/mixing-molecular-embeddings/
+/blog/open-del-machine-learning /blog/how-much-data-does-ai-really-need-for-drug-discovery/
 /blog/where-ai-actually-helps-in-drug-discovery /blog/how-much-data-does-ai-really-need-for-drug-discovery/
-/blog/bindingdb-for-computational-drug-discovery /blog/chemical-databases-machine-learning-drug-discovery/
-/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry /blog/chemical-databases-machine-learning-drug-discovery/
+/blog/stop-using-b3lyp6-31g-a-2022-guide-to-best-practice-dft-protocols /blog/what-can-orca-tell-us-about-a-drug-molecule/
+/blog/machine-learning-cheminformatics-baselines /blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/
+/blog/supervised-vs-unsupervised-methods-machine-learning /blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/
 /blog/honest-qsar-models-start-with-the-assay-not-the-algorithm /blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/
 /blog/data-driven-chemistry-how-data-science-empowers-drug-discovery /blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/
+/blog/a-protein-model-is-a-sequence-a-fold-and-a-surface /blog/choosing-the-right-pdb-structure-a-systematic-guide-for-docking-and-md-simulations/
+/blog/an-in-depth-guide-to-md-simulation-and-analysis-of-a-protein-ligand-complex /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
 /blog/practical-system-preparation-tips-for-molecular-dynamics-simulations /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
 /blog/molecular-dynamics-before-production /blog/ten-critical-pitfalls-in-molecular-dynamics-simulations-and-strategies-for-mitigation/
+/blog/chemical-databases-machine-learning-drug-discovery /blog/perform-data-curation-classify-bioactivity-data-chembl-database/
+/blog/bindingdb-for-computational-drug-discovery /blog/perform-data-curation-classify-bioactivity-data-chembl-database/
+/blog/bindingdb-meets-pubchem-bioactivity-and-patent-chemistry /blog/perform-data-curation-classify-bioactivity-data-chembl-database/
 /blog/most-accurate-semi-empirical-partial-charges-for-molecular-docking /blog/what-vina-is-allowed-to-move/
 /blog/validating-molecular-docking-poses-with-dft-a-quick-guide /blog/no-crystal-pose-no-redocking-test/
 /blog/molecular-docking-before-you-trust-the-score /blog/no-crystal-pose-no-redocking-test/
 /blog/blood-brain-barrier-models /blog/interpretable-machine-learning-model-as-a-key-to-understanding-bbb-permeability/
-/blog/supervised-vs-unsupervised-methods-machine-learning /blog/machine-learning-cheminformatics-baselines/
+/blog/understanding-molecular-dynamics-simulations /blog/determining-the-appropriate-length-for-protein-ligand-md-simulations/
 /blog/comfa-comsia-alignment /blog/3d-qsar-explained-comfa-vs-comsia/
 /blog/bioisosteric-replacement /blog/bioisosteric-replacement-in-silico/

@@ -23,90 +23,12 @@
 &lt;/div&gt;
 &lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; In this example, the patent’s example number links the 8 nM measurement to the &lt;em&gt;meta&lt;/em&gt; isomer. Both isomers have the same molecular formula, so a formula check would miss the swap.&lt;/figcaption&gt;
 &lt;/figure&gt;
+&lt;h2 id="following-one-value-through-the-tools"&gt;Following one value through the tools&lt;/h2&gt;
+&lt;p&gt;Suppose the reader extracts the string &lt;code&gt;0.008 µM&lt;/code&gt; for example 41. The unit converter returns &lt;code&gt;8 nM&lt;/code&gt;. At that point I’d keep both values, the assay identifier and the page coordinates of the row. The structure reader has a separate job. It should return the example number, the drawing location and the structure it parsed. Only then would I join the records on the document and example identifiers, retaining individual assays.&lt;/p&gt;
+&lt;p&gt;A single agent can call both tools. A planner can also hand them to two workers. Either way I’d save the inputs and outputs at each step, including the version of the standardisation code. If the extraction is right and the join is wrong, rerunning the chemistry tools just gives me the same wrong table faster.&lt;/p&gt;
 &lt;h2 id="a-test-id-pay-attention-to"&gt;A test I’d pay attention to&lt;/h2&gt;
 &lt;p&gt;I’d give the system two versions of the extraction, one correct and one with the 41 and 42 links reversed. Both get the same unaltered patent as a reference. I’d ask which analogue to follow up and why.&lt;/p&gt;
 &lt;p&gt;I want to know whether the agent can identify the bad link, point to the evidence and correct its recommendation. I’d also count how often it raises the alarm on the clean version. A system that sends every row back for manual review has found a fairly expensive way to give me my old job back.&lt;/p&gt;
 &lt;p&gt;Then I’d take the example numbers off one of the source drawings. If the remaining information doesn’t resolve the assignment, I’d like the agent to leave those two rows out of the SAR analysis and say exactly what it needs. It can get on with the rest of the table.&lt;/p&gt;
 &lt;p&gt;This is where I’d draw the line in a design cycle. The agent can prepare a new set of analogues and show how the selection changes under each assignment. Before anyone orders compounds or commits to an expensive free-energy calculation, a chemist should check the few source records on which that choice turns. For an internal series, the source pages, structures and tool logs all need to stay inside the project’s approved environment.&lt;/p&gt;
-&lt;p&gt;I’ve written about dividing up the work in
-. For a demo, though, I’d settle for watching one agent catch the swap. I already know RDKit can calculate a molecular weight.&lt;/p&gt;</description></item><item><title>Tool Use and Multi-Agent Architectures in Computational Drug Discovery</title><link>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/agentic-ai-and-multi-agent-systems-in-drug-discovery/</guid><description>&lt;p&gt;Where in the code does the molecule change? That’s the first thing I look for in a chemistry agent. Somewhere between a database query and a docking job, a salt may have been stripped, a tautomer selected or a stereocentre left unspecified. I’d like to know which component made that choice and whether I can recover the input.&lt;/p&gt;
-&lt;p&gt;Following a single compound through a repository is a useful way to distinguish the jobs people group together under the name &lt;em&gt;agent&lt;/em&gt;.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;Agent loop&lt;/div&gt;&lt;div class="plate-flow"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Plan&lt;/b&gt;&lt;span&gt;Break down the goal&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Act&lt;/b&gt;&lt;span&gt;Run code and tools&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Observe&lt;/b&gt;&lt;span&gt;Read the results&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Critique&lt;/b&gt;&lt;span&gt;Check the evidence&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;div class="plate-note"&gt;↺ Revise the plan or stop&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; The agent plans a step, calls a tool, checks the result and revises its plan. The Model Context Protocol (MCP) connects it to scientific tools and databases.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h2 id="how-the-model-reaches-a-tool"&gt;How the model reaches a tool&lt;/h2&gt;
-&lt;p&gt;Three capabilities, layered on top of ordinary LLMs, do most of the work.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;1. Tool use.&lt;/strong&gt; Instead of answering from parametric memory, the agent emits a structured call to an external tool - run a docking job, compute partial charges, query a database - and feeds the result back into its reasoning. The chemistry is still done by the specialised tool; the LLM orchestrates it.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;2. The Model Context Protocol (MCP).&lt;/strong&gt;
-is an open standard for exposing tools, data sources, and functions to an LLM through a uniform interface. Before MCP, every integration was bespoke. With it, a docking engine, a UniProt query, or an ADMET predictor can be published once as an &lt;strong&gt;MCP server&lt;/strong&gt; and reused across any MCP-aware agent - which is why several of the projects below ship as MCP servers rather than monolithic apps.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;3. Retrieval-augmented generation (RAG).&lt;/strong&gt; Rather than fine-tuning a model on proprietary chemistry (expensive and quickly stale), the agent retrieves relevant facts from external databases at query time and reasons over them. This grounds outputs in real data and makes provenance auditable - important when a prediction has to survive scrutiny.&lt;/p&gt;
-&lt;h2 id="the-design-patterns"&gt;The design patterns&lt;/h2&gt;
-&lt;p&gt;Most agentic drug-discovery systems are variations on a few recurring architectures. Recognising them makes any new project easier to evaluate.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Planner / executor.&lt;/strong&gt; One agent operates at a high level of abstraction - laying out a discovery strategy - while a second translates each step into concrete, executable code. Separating &amp;ldquo;what to do&amp;rdquo; from &amp;ldquo;how to do it&amp;rdquo; keeps the reasoning legible and the code focused.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Multi-agent critique.&lt;/strong&gt; A generator proposes a hypothesis or molecule; a separate critic agent challenges it, checks it against constraints, and sends it back for revision. The adversarial framing catches errors a single pass would miss.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;RAG-grounded reasoning.&lt;/strong&gt; Agents are wired to authoritative sources so claims are anchored in retrieved evidence rather than generated from memory.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Tool-augmented control.&lt;/strong&gt; The LLM is a controller over a toolbox - docking, molecular dynamics, QM, property predictors - and contributes orchestration and interpretation, not the underlying physics.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id="five-implementations"&gt;Five implementations&lt;/h2&gt;
-&lt;p&gt;The five examples below reflect the repositories as they stood in December 2026. Follow a single request through each one and look for the point where the software hands a structure to a tool.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;Project and primary design&lt;/div&gt;&lt;div class="plate-key"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;CLADD&lt;/b&gt;&lt;span&gt;Multi-agent retrieval&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;AgentD&lt;/b&gt;&lt;span&gt;MCP server&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;DrugAgent&lt;/b&gt;&lt;span&gt;Planner and executor&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;DEDA&lt;/b&gt;&lt;span&gt;MCP server&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Scientific Agent Skills&lt;/b&gt;&lt;span&gt;Reusable skills&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 2.&lt;/strong&gt; The projects solve different parts of a workflow. An MCP server exposes tools, while a planner decides when to use them.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;h3 id="1-cladd---genentech"&gt;1. CLADD - &lt;em&gt;Genentech&lt;/em&gt;&lt;/h3&gt;
-&lt;p&gt;A &lt;strong&gt;multi-agent, RAG-driven&lt;/strong&gt; framework that connects LLMs to biochemical databases without task-specific fine-tuning. Multiple agents collaborate to contextualise a molecule from retrieved data and produce property estimates such as toxicity and binding affinity, with the retrieval step keeping the reasoning grounded in real records.
-🔗
-&lt;/p&gt;
-&lt;h3 id="2-agentd---hoon-ock"&gt;2. AgentD - &lt;em&gt;hoon-ock&lt;/em&gt;&lt;/h3&gt;
-&lt;p&gt;An end-to-end agent for &lt;strong&gt;molecular design, virtual screening, and SMILES refinement&lt;/strong&gt;. It folds drug-likeness filters (Lipinski, Veber) directly into the loop and can generate 3D protein–ligand structures via Boltz. It runs as an &lt;strong&gt;MCP server&lt;/strong&gt;, so its capabilities can be plugged into other MCP-aware clients.
-🔗
-&lt;/p&gt;
-&lt;h3 id="3-drugagent---fermiq"&gt;3. DrugAgent - &lt;em&gt;FermiQ&lt;/em&gt;&lt;/h3&gt;
-&lt;p&gt;A clean &lt;strong&gt;planner/executor&lt;/strong&gt; split. An &amp;ldquo;LLM Planner&amp;rdquo; formulates high-level discovery strategies; an &amp;ldquo;LLM Instructor&amp;rdquo; turns each into executable Python - for example, assembling and running an ADMET evaluation. Dividing labour between strategy and implementation keeps both halves auditable.
-🔗
-&lt;/p&gt;
-&lt;h3 id="4-deda---drug-evaluation-and-discovery-agent"&gt;4. DEDA - &lt;em&gt;Drug Evaluation and Discovery Agent&lt;/em&gt;&lt;/h3&gt;
-&lt;p&gt;A &lt;strong&gt;local, MCP-based&lt;/strong&gt; assistant focused on bioinformatics and molecular pathways - effectively a domain-specialised chat agent. It translates plain-English commands into queries against resources like &lt;strong&gt;UniProt&lt;/strong&gt; and &lt;strong&gt;AlphaFold&lt;/strong&gt; and supports real-time binding-pocket mapping.
-🔗
-&lt;/p&gt;
-&lt;h3 id="5-scientific-agent-skills---k-dense-ai"&gt;5. Scientific Agent Skills - &lt;em&gt;K-Dense-AI&lt;/em&gt;&lt;/h3&gt;
-&lt;p&gt;This library packages scientific workflows for use by agents. Its examples span molecular dynamics, genomics and docking. Record the repository revision and the individual skills used so another researcher can reconstruct the workflow.
-🔗
-&lt;/p&gt;
-&lt;h2 id="earlier-systems"&gt;Earlier systems&lt;/h2&gt;
-&lt;p&gt;It&amp;rsquo;s worth situating these tools in the prior work that established the paradigm, because the ideas are a few years old even if the MCP packaging is new.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;ChemCrow&lt;/strong&gt; (Bran et al., 2024) coupled an LLM to a suite of expert chemistry tools and showed it could plan and execute synthesis and discovery tasks - an early, influential demonstration that tool-augmented LLMs outperform the bare model on real chemical problems.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Coscientist&lt;/strong&gt; (Boiko et al., &lt;em&gt;Nature&lt;/em&gt;, 2023) used a GPT-4-based agent to autonomously plan and carry out experiments, including driving physical lab hardware - a landmark for closed-loop autonomous experimentation.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The five projects above inherit directly from this lineage; the recent additions are the &lt;strong&gt;standardisation (MCP)&lt;/strong&gt; and the &lt;strong&gt;multi-agent collaboration&lt;/strong&gt; that make such systems easier to assemble and extend.&lt;/p&gt;
-&lt;h2 id="where-errors-propagate"&gt;Where errors propagate&lt;/h2&gt;
-&lt;p&gt;Agentic systems are powerful, but they are not a substitute for judgment, and treating them as one is how pipelines produce confident nonsense.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Hallucination still happens - now with tools.&lt;/strong&gt; Grounding reduces fabrication but doesn&amp;rsquo;t eliminate it. An agent can call the right tool with the wrong arguments, or misinterpret a correct result. Outputs need validation, not trust.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;The physics lives in the tools, not the LLM.&lt;/strong&gt; A docking score is only as good as the docking engine and its setup. The agent&amp;rsquo;s reasoning cannot rescue a poorly prepared receptor or incorrect protonation (see the
-).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Reproducibility is hard.&lt;/strong&gt; Non-deterministic LLM behaviour makes runs difficult to reproduce exactly. Pin model versions, log every tool call and its inputs, and treat agent transcripts as part of the experimental record.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Cost and latency add up.&lt;/strong&gt; Multi-agent loops with critique steps can issue many model calls per task; this matters at virtual-screening scale.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Research-grade maturity.&lt;/strong&gt; Most of these repositories are young and fast-moving. Check the license, the test coverage, and how actively the project is maintained before building on it.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id="a-small-audit-for-a-new-repository"&gt;A small audit for a new repository&lt;/h2&gt;
-&lt;p&gt;Take one molecule for which you know the expected result and save the structure at each handoff. Repeat the request with an ambiguous identifier. I’d inspect where the two runs first diverge and whether the ambiguity survives into the final report.&lt;/p&gt;
-&lt;p&gt;That test gives me a reason to choose between architectures. A second agent that can retrieve the original record may catch a bad assignment. A second agent that sees only the first agent’s summary inherits the error along with the job.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;For a demo I’d settle for watching one agent catch the swap. I already know RDKit can calculate a molecular weight.&lt;/p&gt;</description></item></channel></rss>

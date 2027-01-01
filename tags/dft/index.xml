@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DFT | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/dft/</link><atom:link href="https://yboulaamane.github.io/tags/dft/index.xml" rel="self" type="application/rss+xml"/><description>DFT</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Wed, 15 Apr 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>DFT</title><link>https://yboulaamane.github.io/tags/dft/</link></image><item><title>Electronic Structure Calculations for Drug-Like Molecules with ORCA</title><link>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</link><pubDate>Wed, 15 Apr 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</guid><description>&lt;p&gt;Adding one fluorine to a lead changes the activity. A calculation on the two isolated molecules gives us a difference in orbital energies, a change in the electrostatic potential and a new preferred torsion. Which of those results would you put in the SAR discussion?&lt;/p&gt;
 &lt;p&gt;I’d start with the one for which I can draw a connection to a measurement. A calculated conformational preference might suggest an NMR experiment. A proposed change in oxidation potential suggests a different calculation altogether.&lt;/p&gt;
-&lt;p&gt;
-is the electronic-structure package used for that job. Version 6.0, released in July 2024, is the rewrite described by Neese [1]. The method-choice note on this site,
-, still applies to every input below.&lt;/p&gt;
+&lt;p&gt;The examples use
+6.0 [1].&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-flow"&gt;
@@ -35,8 +34,11 @@ $$&lt;p&gt;The exponent takes a relative free energy. An electronic energy diffe
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ... atomic coordinates ...
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;*
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The &lt;code&gt;0 1&lt;/code&gt; is charge and multiplicity for a neutral closed-shell example. Both have to match the molecule in the coordinate block, and the coordinate block has to be a real structure. Harmonic frequencies then check the stationary point: a local minimum on that surface has no imaginary mode. Zero imaginary modes do not mean the structure is the global minimum. That is the conformer search.&lt;/p&gt;
-&lt;p&gt;This keyword line is a way to read an input. It is not the production default argued in the
-. That note&amp;rsquo;s objection to the old default is the missing dispersion and the small basis. D3(BJ) and a triple-zeta basis answer those two objections. They do not make B3LYP the right functional for every property. If the experiment was run in solution, the gas-phase number can dominate the error. ORCA 6 documents CPCM and an analytic SMD Hessian for implicit solvent [1]. The same note names SMD and COSMO-RS when the data are solution data.&lt;/p&gt;
+&lt;p&gt;I’d treat this input as a starting point. Adding dispersion and enlarging the basis addresses two limitations of a plain B3LYP/6-31G* calculation. Neither choice tells us whether the ordering of two closely spaced conformers is reliable in the experimental solvent.&lt;/p&gt;
+&lt;h3 id="does-the-folded-conformer-survive-a-change-of-method"&gt;Does the folded conformer survive a change of method?&lt;/h3&gt;
+&lt;p&gt;Imagine a folded conformer that brings two aromatic rings together and an extended conformer that separates them. I’d keep both geometries and calculate the difference &lt;em&gt;E&lt;/em&gt;(folded) − &lt;em&gt;E&lt;/em&gt;(extended) twice. Change only the dispersion treatment first, then repeat the comparison with a larger basis. Hold charge, multiplicity and solvent model fixed.&lt;/p&gt;
+&lt;p&gt;The compact structure can benefit from dispersion. With a small basis, nearby groups can also borrow one another’s basis functions and artificially stabilise that same contact. A change with basis size is a sensitivity check. It doesn’t isolate basis-set superposition error by itself [4].&lt;/p&gt;
+&lt;p&gt;Now reoptimise both structures and verify that they still represent distinct minima. If the sign changes only after relaxation, overlay the two pairs and look for a torsion or hydrogen bond that moved. To compare populations, I’d also need free energies at the relevant temperature and a search for other populated minima.&lt;/p&gt;
 &lt;h2 id="electrostatic-potential-is-a-map-not-an-affinity"&gt;Electrostatic potential is a map, not an affinity&lt;/h2&gt;
 &lt;p&gt;A molecular electrostatic potential (MEP) is the potential from the nuclei and the electrons, usually drawn on an electron-density isosurface. Electron-rich regions and electron-poor regions are then visible on one picture, which is a way to talk about electrostatic complementarity with a partner.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
@@ -126,6 +128,8 @@ $$&lt;p&gt;For a number you intend to compare, take $I$ and $A$ from total-energ
 &lt;/li&gt;
 &lt;li&gt;ORCA 6.0 manual, section 6.4, GOAT.
 &lt;/li&gt;
+&lt;li&gt;Bursch M, Mewes J-M, Hansen A, Grimme S.
+. &lt;em&gt;Angew Chem Int Ed&lt;/em&gt; 2022, 61, e202205735.&lt;/li&gt;
 &lt;/ol&gt;</description></item><item><title>QM Cluster and QM/MM Models of Enzyme Active Sites</title><link>https://yboulaamane.github.io/blog/qm-cluster-models-vs-qm-mm-for-enzyme-active-sites/</link><pubDate>Wed, 16 Jul 2025 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/qm-cluster-models-vs-qm-mm-for-enzyme-active-sites/</guid><description>&lt;p&gt;I’d like to move a charged residue out of the quantum region. What happens to its electric field?&lt;/p&gt;
 &lt;p&gt;In a cluster calculation I might have deleted the residue altogether, leaving a continuum to represent the surroundings. In an electrostatically embedded QM/MM calculation its MM point charges can still polarise the quantum region. Both methods sections could say that exactly the same atoms were treated with DFT.&lt;/p&gt;
 &lt;p&gt;That’s why I look for a drawing of the boundary before comparing two reported barriers.&lt;/p&gt;
@@ -186,8 +190,8 @@ $$&lt;p&gt;A subtractive scheme such as ONIOM builds the same partition by a dif
 &lt;/figure&gt;
 &lt;p&gt;The total charge follows from the protonation states and the metal oxidation state. For a transition-metal site, compute the spin states that the chemistry can occupy. One assumed multiplicity is a different model.&lt;/p&gt;
 &lt;p&gt;Then test the size. Add residues and recompute the steps that the conclusion rests on. A barrier that moves is a cluster that has not converged. Convergence with size can be slow. Liao and Thiel compared QM-only and QM/MM models of acetylene hydratase: gas-phase QM-only relative energies on their 408-atom region stayed within a mean absolute deviation of 1.7 kcal/mol of the QM/MM profile, after a smaller region had disagreed by 7.9 kcal/mol [8]. Separate QM/MM studies ask the same size question from the other side, by growing the QM region inside an MM protein [9, 10].&lt;/p&gt;
-&lt;p&gt;The DFT choices are the same ones as for any molecular calculation: a dispersion-corrected functional, a basis that can carry the property, and frequencies at the stationary points. The
-is why that old default is not the protocol to copy onto an active site.&lt;/p&gt;
+&lt;p&gt;The
+illustrates how to separate the effect of changing the energy model from that of relaxing the geometry. For an enzyme I’d repeat that comparison with the same QM boundary, charge and spin state before attributing an energy shift to the environment.&lt;/p&gt;
 &lt;h2 id="a-heme-site-shows-what-the-minimal-cluster-leaves-out"&gt;A heme site shows what the minimal cluster leaves out&lt;/h2&gt;
 &lt;p&gt;A cytochrome P450 cluster can be small and still ask a chemical question. Porphyrin, often with the side chains truncated, the iron-oxo unit of Compound I, a truncated cysteine thiolate as the axial ligand, and the substrate are enough to compare hydrogen-abstraction paths or to compute spin states.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;

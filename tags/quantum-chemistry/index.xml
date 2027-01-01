@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Quantum Chemistry | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/quantum-chemistry/</link><atom:link href="https://yboulaamane.github.io/tags/quantum-chemistry/index.xml" rel="self" type="application/rss+xml"/><description>Quantum Chemistry</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Wed, 15 Apr 2026 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Quantum Chemistry</title><link>https://yboulaamane.github.io/tags/quantum-chemistry/</link></image><item><title>Electronic Structure Calculations for Drug-Like Molecules with ORCA</title><link>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</link><pubDate>Wed, 15 Apr 2026 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/what-can-orca-tell-us-about-a-drug-molecule/</guid><description>&lt;p&gt;Adding one fluorine to a lead changes the activity. A calculation on the two isolated molecules gives us a difference in orbital energies, a change in the electrostatic potential and a new preferred torsion. Which of those results would you put in the SAR discussion?&lt;/p&gt;
 &lt;p&gt;I’d start with the one for which I can draw a connection to a measurement. A calculated conformational preference might suggest an NMR experiment. A proposed change in oxidation potential suggests a different calculation altogether.&lt;/p&gt;
-&lt;p&gt;
-is the electronic-structure package used for that job. Version 6.0, released in July 2024, is the rewrite described by Neese [1]. The method-choice note on this site,
-, still applies to every input below.&lt;/p&gt;
+&lt;p&gt;The examples use
+6.0 [1].&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
 &lt;div class="plate-flow"&gt;
@@ -35,8 +34,11 @@ $$&lt;p&gt;The exponent takes a relative free energy. An electronic energy diffe
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ... atomic coordinates ...
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;*
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The &lt;code&gt;0 1&lt;/code&gt; is charge and multiplicity for a neutral closed-shell example. Both have to match the molecule in the coordinate block, and the coordinate block has to be a real structure. Harmonic frequencies then check the stationary point: a local minimum on that surface has no imaginary mode. Zero imaginary modes do not mean the structure is the global minimum. That is the conformer search.&lt;/p&gt;
-&lt;p&gt;This keyword line is a way to read an input. It is not the production default argued in the
-. That note&amp;rsquo;s objection to the old default is the missing dispersion and the small basis. D3(BJ) and a triple-zeta basis answer those two objections. They do not make B3LYP the right functional for every property. If the experiment was run in solution, the gas-phase number can dominate the error. ORCA 6 documents CPCM and an analytic SMD Hessian for implicit solvent [1]. The same note names SMD and COSMO-RS when the data are solution data.&lt;/p&gt;
+&lt;p&gt;I’d treat this input as a starting point. Adding dispersion and enlarging the basis addresses two limitations of a plain B3LYP/6-31G* calculation. Neither choice tells us whether the ordering of two closely spaced conformers is reliable in the experimental solvent.&lt;/p&gt;
+&lt;h3 id="does-the-folded-conformer-survive-a-change-of-method"&gt;Does the folded conformer survive a change of method?&lt;/h3&gt;
+&lt;p&gt;Imagine a folded conformer that brings two aromatic rings together and an extended conformer that separates them. I’d keep both geometries and calculate the difference &lt;em&gt;E&lt;/em&gt;(folded) − &lt;em&gt;E&lt;/em&gt;(extended) twice. Change only the dispersion treatment first, then repeat the comparison with a larger basis. Hold charge, multiplicity and solvent model fixed.&lt;/p&gt;
+&lt;p&gt;The compact structure can benefit from dispersion. With a small basis, nearby groups can also borrow one another’s basis functions and artificially stabilise that same contact. A change with basis size is a sensitivity check. It doesn’t isolate basis-set superposition error by itself [4].&lt;/p&gt;
+&lt;p&gt;Now reoptimise both structures and verify that they still represent distinct minima. If the sign changes only after relaxation, overlay the two pairs and look for a torsion or hydrogen bond that moved. To compare populations, I’d also need free energies at the relevant temperature and a search for other populated minima.&lt;/p&gt;
 &lt;h2 id="electrostatic-potential-is-a-map-not-an-affinity"&gt;Electrostatic potential is a map, not an affinity&lt;/h2&gt;
 &lt;p&gt;A molecular electrostatic potential (MEP) is the potential from the nuclei and the electrons, usually drawn on an electron-density isosurface. Electron-rich regions and electron-poor regions are then visible on one picture, which is a way to talk about electrostatic complementarity with a partner.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
@@ -126,37 +128,6 @@ $$&lt;p&gt;For a number you intend to compare, take $I$ and $A$ from total-energ
 &lt;/li&gt;
 &lt;li&gt;ORCA 6.0 manual, section 6.4, GOAT.
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>Dispersion, Basis Sets and Conformer Sampling in Practical DFT Calculations</title><link>https://yboulaamane.github.io/blog/stop-using-b3lyp6-31g-a-2022-guide-to-best-practice-dft-protocols/</link><pubDate>Thu, 25 Apr 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/stop-using-b3lyp6-31g-a-2022-guide-to-best-practice-dft-protocols/</guid><description>&lt;p&gt;When two conformers differ by a folded aromatic contact, I get nervous about an energy difference of a few tenths of a kcal/mol from B3LYP/6-31G*. The calculation can be beautifully converged. The difficult part is deciding which of two errors I’m looking at.&lt;/p&gt;
-&lt;p&gt;Missing long-range dispersion can penalise the compact conformer. With a small atom-centred basis, bringing fragments together can also give them extra variational flexibility and favour that same conformer. A good answer for one pair could be remarkably fragile.&lt;/p&gt;
-&lt;figure class="science-plate"&gt;
-&lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;Review the B3LYP/6-31G* default&lt;/div&gt;&lt;div class="plate-key"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Starting geometry&lt;/b&gt;&lt;span&gt;Consider r²SCAN-3c&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Energetics&lt;/b&gt;&lt;span&gt;Dispersion and basis-set checks&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Barrier heights&lt;/b&gt;&lt;span&gt;Check the exchange treatment&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Solution&lt;/b&gt;&lt;span&gt;SMD or COSMO-RS&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Ensemble&lt;/b&gt;&lt;span&gt;Boltzmann-weight conformers&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; r²SCAN-3c is the composite alternative named for getting off B3LYP/6-31G*. Dispersion is D3(BJ) or D4, or a functional that already has nonlocal correlation. Energetics want a triple-zeta basis, or gCP if the basis has to stay small. Nothing in this drawing is a new numerical recipe.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;These are the checks I’d take from the practical recommendations of Bursch, Mewes, Hansen and Grimme [1].&lt;/p&gt;
-&lt;h2 id="starting-from-a-known-protocol"&gt;Starting from a known protocol&lt;/h2&gt;
-&lt;p&gt;For reproducing an older paper, there’s a good reason to run its original protocol. Save those geometries. They give you a common starting point for examining how much the result changes when you update the energy method.&lt;/p&gt;
-&lt;h2 id="dispersion-and-compact-conformers"&gt;Dispersion and compact conformers&lt;/h2&gt;
-&lt;p&gt;Uncorrected B3LYP lacks the correct asymptotic London dispersion interaction. Choose a dispersion correction with parameters fitted for the functional, or a method that includes an appropriate nonlocal contribution. Check whether the composite method already includes a correction before adding one.&lt;/p&gt;
-&lt;h2 id="basis-set-superposition-error"&gt;Basis-set superposition error&lt;/h2&gt;
-&lt;p&gt;6-31G* has basis set superposition error. Fragments borrow functions from each other and look more stable than they are. That artifact is one way an old protocol agrees with experiment.&lt;/p&gt;
-&lt;p&gt;Test basis convergence on representative structures. A larger basis can reduce borrowing between fragments. A validated composite scheme can include an explicit correction for the small basis used in that scheme.&lt;/p&gt;
-&lt;h2 id="geometry-and-single-point-energy"&gt;Geometry and single-point energy&lt;/h2&gt;
-&lt;p&gt;A method that optimizes geometries can still be bad for a barrier. Use an efficient composite method for the geometry. Use a higher-rung functional and a larger basis for reaction energies and barrier heights.&lt;/p&gt;
-&lt;h2 id="reaction-barriers"&gt;Reaction barriers&lt;/h2&gt;
-&lt;p&gt;A low-energy conformer benchmark tells me little about a transition state. Compare barrier heights with a suitable reference for the chemistry at hand and check the sensitivity to the exchange treatment. Verify the transition mode and which minima it connects.&lt;/p&gt;
-&lt;h2 id="solvation"&gt;Solvation&lt;/h2&gt;
-&lt;p&gt;Polar and charged systems feel this most. If the measurement was in solution, a gas-phase number can dominate the error. SMD and COSMO-RS are the implicit models named here. They are there to go past a pure electrostatic cavity.&lt;/p&gt;
-&lt;h2 id="conformer-populations"&gt;Conformer populations&lt;/h2&gt;
-&lt;p&gt;Include accessible conformers and check their relative free energies in the relevant environment. For a rapidly interconverting equilibrium ensemble, a population-weighted observable can be useful. For competing reactions, consider the interconversion and reaction rates before deciding how to average.&lt;/p&gt;
-&lt;h2 id="returning-to-the-folded-conformer"&gt;Returning to the folded conformer&lt;/h2&gt;
-&lt;p&gt;Calculate single-point energies for both structures with the updated protocol before reoptimising either. If the ordering changes at fixed geometry, we’ve learned something about the energy model. If the ordering survives until relaxation, I’d inspect which contacts moved. I’d report both comparisons when the entire mechanistic argument depends on that small gap.&lt;/p&gt;
-&lt;h2 id="reference"&gt;Reference&lt;/h2&gt;
-&lt;p&gt;Bursch, M., Mewes, J.-M., Hansen, A., &amp;amp; Grimme, S. (2022). Best-Practice DFT Protocols for Basic Molecular Computational Chemistry. &lt;em&gt;Angewandte Chemie International Edition&lt;/em&gt;, 61, e202205735.&lt;/p&gt;</description></item></channel></rss>
+&lt;li&gt;Bursch M, Mewes J-M, Hansen A, Grimme S.
+. &lt;em&gt;Angew Chem Int Ed&lt;/em&gt; 2022, 61, e202205735.&lt;/li&gt;
+&lt;/ol&gt;</description></item></channel></rss>

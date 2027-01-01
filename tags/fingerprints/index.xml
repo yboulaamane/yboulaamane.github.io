@@ -11,9 +11,9 @@
 &lt;/figure&gt;
 &lt;h2 id="what-counts-as-a-question"&gt;What counts as a question?&lt;/h2&gt;
 &lt;p&gt;The specification groups the bits into seven sections: hierarchic element counts, rings in a canonic extended smallest set of smallest rings, simple atom pairs, simple atom nearest neighbors, detailed atom neighborhoods, simple SMARTS patterns, and complex SMARTS patterns. Bit 400, in the nearest-neighbor section, is the pattern &lt;code&gt;N(~H)(:C)(:C)&lt;/code&gt;. &amp;ldquo;Bit 400 is on&amp;rdquo; is not an explanation of activity. It does point at a key you can read.&lt;/p&gt;
-&lt;p&gt;Two consequences follow. The same bit means the same question in every molecule. And two molecules can differ in a way the dictionary never asks about and still look identical to the fingerprint. The bits are answers to those questions, not a reconstruction of the structure. How a tool such as PaDEL turns a SMILES column into a matrix is a separate note, the
-. Where this dictionary sits among other representations is the
-.&lt;/p&gt;
+&lt;p&gt;Each bit has a fixed meaning, yet a change outside the dictionary can leave two fingerprints identical. The
+shows how to build a feature matrix using a different key set. The
+tests what information survives a change of representation.&lt;/p&gt;
 &lt;p&gt;The stored binary form is longer than 881 bits because of padding and a four-byte length prefix. The specification&amp;rsquo;s count of meaningful bits is still 881. The on-disk and base64 sizes are packaging, not extra chemistry.&lt;/p&gt;
 &lt;h2 id="similar-by-which-representation"&gt;Similar by which representation?&lt;/h2&gt;
 &lt;p&gt;For a binary fingerprint, the Tanimoto coefficient is the number of shared on-bits divided by the number of bits on in either molecule. Take a pair with 60 and 50 on-bits and 40 in common. The coefficient is 40/70, about 0.57. The same pair can score differently with a circular fingerprint, because those bits are different questions. A threshold chosen for one representation does not travel with the other.&lt;/p&gt;

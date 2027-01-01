@@ -1,121 +1,21 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Validation | Yassir Boulaamane</title><link>https://yboulaamane.github.io/tags/validation/</link><atom:link href="https://yboulaamane.github.io/tags/validation/index.xml" rel="self" type="application/rss+xml"/><description>Validation</description><generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Mon, 18 Nov 2024 00:00:00 +0000</lastBuildDate><image><url>https://yboulaamane.github.io/media/icon_hu_d68ddfdb40421aa2.png</url><title>Validation</title><link>https://yboulaamane.github.io/tags/validation/</link></image><item><title>Internal Fit, Cross-Validation and External Prediction in QSAR</title><link>https://yboulaamane.github.io/blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/</link><pubDate>Mon, 18 Nov 2024 00:00:00 +0000</pubDate><guid>https://yboulaamane.github.io/blog/a-practical-guide-to-qsar-model-validation-internal-cross-and-external-checks/</guid><description>&lt;p&gt;Add one log unit to every predicted pIC₅₀ in a perfect test set. The Pearson correlation stays at one. Every concentration is now wrong by a factor of ten.&lt;/p&gt;
 &lt;p&gt;When a paper reports an excellent external R², I look for the equation used to calculate it. Squared correlation survives this little experiment unchanged. A predictive coefficient based on squared residuals will penalise the offset.&lt;/p&gt;
+&lt;p&gt;Take three observed pIC₅₀ values of 5, 6 and 7. The model returns 6, 7 and 8. These three points give quite different answers to three familiar questions.&lt;/p&gt;
 &lt;figure class="science-plate"&gt;
 &lt;div class="plate-body"&gt;
-&lt;div class="plate-lead"&gt;Criteria used in this example&lt;/div&gt;&lt;div class="plate-key"&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Internal fit&lt;/b&gt;&lt;span&gt;R² ≥ 0.600 · CCC &gt; 0.800&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;Cross-validation&lt;/b&gt;&lt;span&gt;Q² &gt; 0.500 · scrambled Y near 0&lt;/span&gt;&lt;/div&gt;
-&lt;div class="pair"&gt;&lt;b&gt;External set&lt;/b&gt;&lt;span&gt;R² &gt; 0.600 · CCC &gt; 0.800&lt;/span&gt;&lt;/div&gt;
+&lt;div class="plate-key"&gt;
+&lt;div class="pair"&gt;&lt;b&gt;Pearson r = 1&lt;/b&gt;&lt;span&gt;All three compounds retain their order and spacing.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="pair"&gt;&lt;b&gt;RMSE = 1&lt;/b&gt;&lt;span&gt;Every prediction is one log unit too high.&lt;/span&gt;&lt;/div&gt;
+&lt;div class="pair"&gt;&lt;b&gt;R² = −0.5&lt;/b&gt;&lt;span&gt;Residual sum of squares is 3. The sum around the observed test mean is 2.&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; The table below gives the additional checks. Interpret these thresholds in the context of the endpoint and the test set.&lt;/figcaption&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1.&lt;/strong&gt; In this illustrative test set, R² is defined as 1 − 3/2. Squaring the correlation instead gives 1 for the same predictions.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;The most useful thing about grouping the diagnostics is seeing which predictions each one used. The numerical criteria collected here come from different validation traditions and depend on the endpoint and model class.&lt;/p&gt;
-&lt;h2 id="reading-the-validation-table"&gt;Reading the validation table&lt;/h2&gt;
-&lt;p&gt;Treat the thresholds as historical rules of thumb. In particular, a fitted example value has no standing as a requirement for a new dataset.&lt;/p&gt;
-&lt;style&gt;
-.val-table-wrap { margin: 1.5rem 0; overflow-x: auto; }
-table.val-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-family: inherit; }
-table.val-table thead tr { background: rgba(127,127,127,0.06); }
-table.val-table th { padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid; white-space: nowrap; }
-table.val-table th.int-col { border-bottom-color: #27ae60; color: #27ae60; }
-table.val-table th.cv-col { border-bottom-color: #2f80ed; color: #2f80ed; }
-table.val-table th.ext-col { border-bottom-color: #f2994a; color: #f2994a; }
-table.val-table td { padding: 8px 12px; border-bottom: 1px solid rgba(127,127,127,0.18); vertical-align: middle; line-height: 1.4; }
-table.val-table tr:last-child td { border-bottom: none; }
-table.val-table tr:hover td { background: rgba(127,127,127,0.05); }
-.param { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; }
-.tag { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 500; white-space: nowrap; }
-.tag-green { background: rgba(39,174,96,.12); color: #27ae60; }
-.tag-blue { background: rgba(47,128,237,.12); color: #2f80ed; }
-.tag-amber { background: rgba(242,153,74,.14); color: #d97a1f; }
-.tag-gray { background: rgba(127,127,127,.10); color: inherit; border: 1px solid rgba(127,127,127,.30); }
-.note-box { background: rgba(127,127,127,.06); border: 1px solid rgba(127,127,127,.25); border-radius: 12px; padding: 0.9rem 1.1rem; margin: 1.25rem 0; font-size: 13.5px; line-height: 1.65; }
-&lt;/style&gt;
-&lt;div class="val-table-wrap"&gt;
-&lt;table class="val-table"&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th class="int-col"&gt;Internal parameter&lt;/th&gt;
-&lt;th class="int-col"&gt;Example criterion&lt;/th&gt;
-&lt;th class="cv-col"&gt;Cross-validation parameter&lt;/th&gt;
-&lt;th class="cv-col"&gt;Example criterion&lt;/th&gt;
-&lt;th class="ext-col"&gt;External parameter&lt;/th&gt;
-&lt;th class="ext-col"&gt;Example criterion&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;R²&lt;sub&gt;tr&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-green"&gt;≥ 0.600&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;R²&lt;sub&gt;cv&lt;/sub&gt; (Q²&lt;sub&gt;loo&lt;/sub&gt;)&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-blue"&gt;&amp;gt; 0.500&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;RMSE&lt;sub&gt;ex&lt;/sub&gt; and MAE&lt;sub&gt;ex&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-amber"&gt;Lowest possible&lt;/span&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;R²&lt;sub&gt;adj.&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-gray"&gt;Close to R²&lt;sub&gt;tr&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;RMSE&lt;sub&gt;cv&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-amber"&gt;Lowest possible&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;R²&lt;sub&gt;ex&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-green"&gt;&amp;gt; 0.600&lt;/span&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;LOF&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-amber"&gt;Lowest possible&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;MAE&lt;sub&gt;cv&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-amber"&gt;Lowest possible&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;Q²-F1, Q²-F2, Q²-F3&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-green"&gt;&amp;gt; 0.600&lt;/span&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;CCC&lt;sub&gt;tr&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-green"&gt;&amp;gt; 0.800&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;CCC&lt;sub&gt;cv&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-blue"&gt;&amp;gt; 0.800&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;CCC&lt;sub&gt;ex&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-green"&gt;&amp;gt; 0.800&lt;/span&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;RMSE&lt;sub&gt;tr&lt;/sub&gt; and MAE&lt;sub&gt;tr&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-amber"&gt;Lowest possible&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;Q²&lt;sub&gt;LMO&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-blue"&gt;&amp;gt; 0.500&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;R²-ExPy&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-gray"&gt;0.786 (example)&lt;/span&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;ΔK&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-green"&gt;0.05 (example)&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;R²&lt;sub&gt;Yscr&lt;/sub&gt; and Q²&lt;sub&gt;Yscr&lt;/sub&gt;&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-amber"&gt;Compare with permutation distribution&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;R'&lt;sub&gt;o&lt;/sub&gt;²&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-gray"&gt;0.741 (example)&lt;/span&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;s&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-amber"&gt;Lowest possible&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="param"&gt;K'&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-gray"&gt;1&lt;/span&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;span class="param"&gt;F&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="tag tag-green"&gt;Highest possible&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;td&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;/div&gt;
-&lt;div class="note-box"&gt;Define each statistic, the compounds used to calculate it and the reference mean. Report errors in assay units alongside any dimensionless coefficients.&lt;/div&gt;
+&lt;h2 id="choosing-a-baseline-and-a-split"&gt;Choosing a baseline and a split&lt;/h2&gt;
+&lt;p&gt;If the next series will come from a different scaffold, I’d hold out whole series and inspect the nearest training neighbours of the test compounds. For the next round of an ongoing series, split on the date measurements became available. Keep duplicate measurements of the same molecule together for a test on new compounds. A random partition answers a different question if close analogues span the boundary.&lt;/p&gt;
+&lt;p&gt;I’d fit a training-mean predictor and a fingerprint nearest-neighbour model on each training partition. The mean measures how much we gain from using structure at all. The neighbour asks how far we get by simply looking up a related compound. Use the same eligible test rows for every method.&lt;/p&gt;
 &lt;h2 id="internal-fit"&gt;Internal fit&lt;/h2&gt;
 &lt;p&gt;For a linear descriptor model I’d inspect the residuals against fitted activity and then colour them by series. A consistent offset in one series is easy to miss in a good overall fit. Adjusted R² penalises additional terms, while the concordance correlation coefficient is sensitive to departures from the line of agreement. A correlation plot needs that diagonal.&lt;/p&gt;
-&lt;p&gt;In QSARINS, ΔK concerns the correlation structure of the descriptors and response. The slopes of regressions through the origin are a separate family of diagnostics.&lt;/p&gt;
 &lt;h2 id="what-did-each-held-out-compound-influence"&gt;What did each held-out compound influence?&lt;/h2&gt;
 &lt;p&gt;A surprisingly consequential line in a methods section is the one about descriptor selection. If every activity contributed to selecting ten descriptors, dropping one row and refitting those ten coefficients tells you little about how well you can repeat the selection on new data.&lt;/p&gt;
 &lt;p&gt;Repeat the selection, scaling and tuning inside each training partition. Keep close analogues together if the intended use involves new series. Leave-one-out can be quite generous when a compound has a near duplicate in training.&lt;/p&gt;
@@ -123,6 +23,9 @@ table.val-table tr:hover td { background: rgba(127,127,127,0.05); }
 &lt;h2 id="external-prediction"&gt;External prediction&lt;/h2&gt;
 &lt;p&gt;Set aside a later batch or independent series before making modelling decisions. Compare against a simple baseline on exactly those compounds, report MAE and RMSE, then inspect signed errors by series. If the external batch came from another laboratory, I’d check shared reference compounds for a shift in assay scale.&lt;/p&gt;
 &lt;p&gt;The Q²-F1, F2 and F3 definitions differ in how they normalise prediction error. Report the denominator explicitly. A narrow activity range can give an unimpressive coefficient even with modest absolute errors.&lt;/p&gt;
+&lt;h2 id="twenty-assay-slots"&gt;Twenty assay slots&lt;/h2&gt;
+&lt;p&gt;Suppose the fingerprint baseline and a graph model each nominate twenty compounds from the same held-out batch. Eighteen appear on both lists. Only four molecules can change the outcome of choosing one model over the other.&lt;/p&gt;
+&lt;p&gt;Draw those four beside their nearest training analogues. With complete retrospective assay coverage, compare how many actives and how many distinct active series the two unique pairs contribute under the same activity rule. If only one list went to the assay, the untested pair remains an open question. Calling both inactive would give the deployed model an advantage by construction.&lt;/p&gt;
 &lt;h2 id="what-id-want-with-the-manuscript"&gt;What I’d want with the manuscript&lt;/h2&gt;
 &lt;p&gt;Give me a table with one row per held-out compound, the observed and predicted values, the split assignment and a flag for extrapolation. With that file I can check the tenfold offset in the opening example, ask whether one series accounts for most of the error and decide whether the uncertainty is small enough for the proposed use.&lt;/p&gt;
 &lt;h2 id="references"&gt;References&lt;/h2&gt;
